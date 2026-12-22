@@ -1,4 +1,7 @@
-<img width="610" height="452" alt="image" src="https://github.com/user-attachments/assets/45aca701-7b34-4a4d-8030-9f81525544f7" /><img width="610" height="452" alt="image" src="https://github.com/user-attachments/assets/f17a1d35-cf0a-4010-a7cd-bcd7a13000fc" /># Figure Fight - Beta Test
+ # Figure Fight - Beta Test
+ 
+<img width="610" height="452" alt="image" src="https://github.com/user-attachments/assets/45aca701-7b34-4a4d-8030-9f81525544f7" />
+
 A local 2-player battle game developed for the Taiyaki Jams, inspired by the theme "Better Together" (:
 
 ## About the Game
