@@ -17,7 +17,8 @@ The map features clouds that con+stantly move upwards, adding movement to the en
 MORE MORE MOREEEE features and improvements will be come in the future!!!
 
 ## Controls
-Both players use the same keyboard.
+Both players use the same keyboard
+Esc: pause/play
 **Player 1**
 A: Move left
 
