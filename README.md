@@ -33,7 +33,7 @@ W: Jump (keep pressing for 0,2 seconds)
 
 C or E:shoot (if you choose the gun)
 
-q: special (in the latest update, there is only the gun's special)
+q: special (in the latest update, there is only the gun's special and chainsaw"s special)
 **Player 2**
 J: Move left
 
@@ -43,7 +43,7 @@ I: Jump (keep pressing for 0,3 seconds)
 
 [:shoot (if you choose the gun)
 
-Enter: special (in the latest update, there is only the gun's special)
+Enter: special (in the latest update, there is only the gun's special and chainsaw"s specia)
 ## Development
 This project was developed using **Godot Engine**.
 I'm still learning game development, so Figure Fight is also an opportunity for me to improve my programming skills
