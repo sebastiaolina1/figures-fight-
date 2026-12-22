@@ -10,8 +10,9 @@ The idea behind this project is to bring back that classic childhood feeling of 
 ## Current Version
 Figure Fight is still in development!
 Currently, the game has:
+we have 4 weapons: sword, scythe, chainsaw, pistol
 thow playable map(the sky map and minecraft map).
-Two playable characters with two skins.
+Two playable characters with two skins, click in your character in the menu to chage color him.
 A local multiplayer battle system.
 The map features clouds that con+stantly move upwards, adding movement to the environment while the players battle.
 MORE MORE MOREEEE features and improvements will be come in the future!!!
