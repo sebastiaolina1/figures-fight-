@@ -1,0 +1,105 @@
+extends Node2D
+
+@export var MAIN : PackedScene
+@export var player1 : Sprite2D
+@export var player2 : Sprite2D
+@export var choose1 : Sprite2D
+@export var choose2 : Sprite2D
+@export var choose3 : Sprite2D
+@export var choose4 : Sprite2D
+@export var choose12 : Sprite2D
+@export var choose22 : Sprite2D
+@export var choose32 : Sprite2D
+@export var choose42 : Sprite2D
+@export var GAME : Node2D
+@export var choose2_sprite: Sprite2D
+@export var choose3_sprite : Sprite2D
+@export var choose4_sprite : Sprite2D
+@export var choose2_sprite2: Sprite2D
+@export var choose3_sprite2 : Sprite2D
+@export var choose4_sprite2 : Sprite2D
+@export var sound : AudioStreamPlayer2D
+@export var Player1 : Script
+@export var Player2 : Script
+var chosed = 1
+var chosed2 = 1
+func _ready():
+	choose1.show()
+	choose12.show()
+func _on_button_pressed(extra_arg_0):
+	sound.play()
+	if(extra_arg_0<10):
+		if(extra_arg_0 == 1):
+			choose1.show()
+			chosed = 1
+		else:
+			choose1.hide()
+		if(extra_arg_0 == 2):
+			chosed=2
+			choose2.show()
+			choose2_sprite.show()
+		else:
+			choose2.hide()
+			choose2_sprite.hide()
+		if(extra_arg_0 == 3):
+			chosed=3
+			choose3.show()
+			choose3_sprite.show()
+		else:
+			choose3.hide()
+			choose3_sprite.hide()
+		if(extra_arg_0 == 4):
+			chosed = 4
+			choose4.show()
+			choose4_sprite.show()
+		else:
+			choose4.hide()
+			choose4_sprite.hide()
+	if(extra_arg_0>10):
+		if(extra_arg_0 == 11):
+			choose12.show()
+			chosed2 = 1
+		else:
+			choose12.hide()
+		if(extra_arg_0 == 22):
+			chosed2=2
+			choose22.show()
+			choose2_sprite2.show()
+		else:
+			choose22.hide()
+			choose2_sprite2.hide()
+		if(extra_arg_0 == 33):
+			chosed2=3
+			choose32.show()
+			choose3_sprite2.show()
+		else:
+			choose32.hide()
+			choose3_sprite2.hide()
+		if(extra_arg_0 == 44):
+			chosed2 = 4
+			choose42.show()
+			choose4_sprite2.show()
+		else:
+			choose42.hide()
+			choose4_sprite2.hide()
+func out():
+	Global.player1 = chosed
+	Global.player2 = chosed2
+
+func _on_plaer_1_pressed() -> void:
+	sound.play()
+	if player1.visible == true:
+		player1.hide()
+		Global.color1= 2
+	else:
+		Global.color1= 1
+		player1.show()
+
+func _on_plaer_2_pressed() -> void:
+	sound.play()
+	if player2.visible == true:
+		player2.hide()
+		Global.color2= 2
+	else:
+		Global.color2= 1
+		player2.show()

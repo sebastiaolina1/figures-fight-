@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cp25ae5xf4dnt"]
+
+[ext_resource type="Script" uid="uid://cfx0oc63loa8u" path="res://start.gd" id="1_ots34"]
+[ext_resource type="PackedScene" uid="uid://b0w36uufglovv" path="res://MAIN.tscn" id="2_qn1rc"]
+
+[node name="START" type="Node2D" unique_id=668246333]
+script = ExtResource("1_ots34")
+main = ExtResource("2_qn1rc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=798771122]

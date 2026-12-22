@@ -1,0 +1,521 @@
+[gd_scene format=3 uid="uid://4bmdqj41b2s5"]
+
+[ext_resource type="Script" uid="uid://c0b5rwg07hu2" path="res://select.gd" id="1_ew0dj"]
+[ext_resource type="Texture2D" uid="uid://cucb75m2ih32j" path="res://ASSETS/Captura de tela 2026-12-20 195808.png" id="1_ihe5a"]
+[ext_resource type="Script" uid="uid://yuasj86sr6ge" path="res://menu.gd" id="2_7ljfi"]
+[ext_resource type="Texture2D" uid="uid://dgb33bshjssvl" path="res://ASSETS/button start.png" id="2_ew0dj"]
+[ext_resource type="Texture2D" uid="uid://dmm0fhy4x6eqe" path="res://ASSETS/FUNDO.png" id="2_if2g3"]
+[ext_resource type="AudioStream" uid="uid://bdylrwm5ut1w" path="res://SOUNDS/universfield-punch-04-383965.mp3" id="2_q0ty2"]
+[ext_resource type="Texture2D" uid="uid://b03v8tjchh4fc" path="res://ASSETS/player test.png" id="3_if2g3"]
+[ext_resource type="Texture2D" uid="uid://cn21gbpfdgiqx" path="res://ASSETS/motosserra.png" id="4_mfa4n"]
+[ext_resource type="Script" uid="uid://b26ht4w71uhau" path="res://Player1.gd" id="4_rg2cu"]
+[ext_resource type="Texture2D" uid="uid://lxlq7mq2gd22" path="res://ASSETS/Espada.png" id="5_05dyl"]
+[ext_resource type="Texture2D" uid="uid://c8oarxlyw013w" path="res://ASSETS/FUNDO BRANCO].jpg" id="5_7ljfi"]
+[ext_resource type="Script" uid="uid://o088ffxnrsnj" path="res://Player2.gd" id="5_kfoym"]
+[ext_resource type="Texture2D" uid="uid://dvrs035nnt0ba" path="res://ASSETS/cloud.png" id="6_7ljfi"]
+[ext_resource type="Texture2D" uid="uid://duenquo1mcvy4" path="res://ASSETS/FUNDO PRETO.jpg" id="6_q0ty2"]
+[ext_resource type="Texture2D" uid="uid://bdb47f6fejqk4" path="res://ASSETS/sombra.png" id="8_88ef1"]
+[ext_resource type="Texture2D" uid="uid://da7u13yc8vmen" path="res://ASSETS/player laranja.png" id="9_2055q"]
+[ext_resource type="Script" uid="uid://bqeuvuvnh271q" path="res://dir.gd" id="9_nj8xm"]
+[ext_resource type="Script" uid="uid://dk1cc08b8bi1" path="res://esq.gd" id="10_154kf"]
+[ext_resource type="Script" uid="uid://b17ki0k33cby4" path="res://dir_2.gd" id="10_o8ycb"]
+[ext_resource type="Script" uid="uid://ceflgo4pf6dsd" path="res://esq_2.gd" id="11_v1p46"]
+[ext_resource type="Texture2D" uid="uid://b5rie5bdwcnk4" path="res://ASSETS/gun.png" id="12_1qtk0"]
+[ext_resource type="Texture2D" uid="uid://cawbfpean08q8" path="res://ASSETS/options.png" id="22_r27j7"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_05dyl"]
+load_path = "res://.godot/imported/DADO.png-212254a95d12474076b779d6633a7ddb.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7ljfi"]
+load_path = "res://.godot/imported/player test.png-7a181f08f6494349a47379a7f1141d90.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nj8xm"]
+load_path = "res://.godot/imported/motosserra.png-9c717eef67559e1f98a2be152ae4f901.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0kx03"]
+load_path = "res://.godot/imported/Espada.png-8f578ba0da77317466f344845ab4bd02.ctex"
+
+[sub_resource type="SphereMesh" id="SphereMesh_1wsn2"]
+radius = 5.0
+height = 10.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3rrgw"]
+load_path = "res://.godot/imported/cloud pres.png-0999663f6577e7f8eadf2f00a1e967b8.ctex"
+
+[node name="SELECT" type="Node2D" unique_id=2060450028 node_paths=PackedStringArray("START", "MENU", "sound")]
+script = ExtResource("1_ew0dj")
+START = NodePath("Node2D")
+MENU = NodePath("MENU")
+sound = NodePath("HIT")
+
+[node name="HIT" type="AudioStreamPlayer2D" parent="." unique_id=137097054]
+stream = ExtResource("2_q0ty2")
+volume_db = 1.375
+
+[node name="MENU" type="Node2D" parent="." unique_id=1627754064 node_paths=PackedStringArray("player1", "player2", "choose1", "choose2", "choose3", "choose4", "choose12", "choose22", "choose32", "choose42", "choose2_sprite", "choose3_sprite", "choose4_sprite", "choose2_sprite2", "choose3_sprite2", "choose4_sprite2", "sound")]
+script = ExtResource("2_7ljfi")
+player1 = NodePath("PlayerTest")
+player2 = NodePath("PlayerTest2")
+choose1 = NodePath("player 1/Button/choose")
+choose2 = NodePath("player 1/Button2/choose")
+choose3 = NodePath("player 1/Button3/choose")
+choose4 = NodePath("player 1/Button4/choose")
+choose12 = NodePath("player 2/Button/choose")
+choose22 = NodePath("player 2/Button2/choose")
+choose32 = NodePath("player 2/Button3/choose")
+choose42 = NodePath("player 2/Button4/choose")
+choose2_sprite = NodePath("player 1/Button2/Espada5")
+choose3_sprite = NodePath("player 1/Button3/Espada4")
+choose4_sprite = NodePath("player 1/Button4/Espada4")
+choose2_sprite2 = NodePath("player 2/Button2/Espada5")
+choose3_sprite2 = NodePath("player 2/Button3/Espada4")
+choose4_sprite2 = NodePath("player 2/Button4/Espada4")
+sound = NodePath("../HIT")
+Player1 = ExtResource("4_rg2cu")
+Player2 = ExtResource("5_kfoym")
+
+[node name="Sprite2D" type="Sprite2D" parent="MENU" unique_id=1034034710]
+position = Vector2(575, 461)
+scale = Vector2(1.0425725, 0.4969088)
+texture = ExtResource("2_if2g3")
+
+[node name="Sombra" type="Sprite2D" parent="MENU" unique_id=1799787303]
+position = Vector2(350, 362)
+texture = ExtResource("8_88ef1")
+
+[node name="Sombra2" type="Sprite2D" parent="MENU" unique_id=770019669]
+position = Vector2(809, 371)
+texture = ExtResource("8_88ef1")
+
+[node name="PlayerTest3" type="Sprite2D" parent="MENU" unique_id=1018064350]
+position = Vector2(350, 385)
+texture = ExtResource("9_2055q")
+
+[node name="PlayerTest" type="Sprite2D" parent="MENU" unique_id=1090984031]
+position = Vector2(350, 385)
+texture = ExtResource("3_if2g3")
+
+[node name="PlayerTest4" type="Sprite2D" parent="MENU" unique_id=1386462551]
+position = Vector2(805, 392)
+texture = ExtResource("9_2055q")
+
+[node name="PlayerTest2" type="Sprite2D" parent="MENU" unique_id=2042230593]
+position = Vector2(805, 392)
+texture = ExtResource("3_if2g3")
+
+[node name="ButtonStart" type="Sprite2D" parent="MENU" unique_id=1721521663]
+position = Vector2(580, 548)
+texture = ExtResource("2_ew0dj")
+
+[node name="FundoBranco]2" type="Sprite2D" parent="MENU" unique_id=1901237231]
+position = Vector2(1025, 332)
+scale = Vector2(0.24383876, 0.35993156)
+texture = ExtResource("5_7ljfi")
+
+[node name="FundoBranco]3" type="Sprite2D" parent="MENU" unique_id=722425192]
+position = Vector2(126, 317)
+scale = Vector2(0.23122603, 0.3432708)
+texture = ExtResource("5_7ljfi")
+
+[node name="FundoPreto" type="Sprite2D" parent="MENU" unique_id=446837520]
+position = Vector2(905, 328)
+scale = Vector2(0.0719093, 1.6736469)
+texture = ExtResource("6_q0ty2")
+
+[node name="FundoPreto3" type="Sprite2D" parent="MENU" unique_id=1314553523]
+position = Vector2(242.00002, 324)
+scale = Vector2(0.0719093, 1.6736469)
+texture = ExtResource("6_q0ty2")
+
+[node name="player 1" type="Node2D" parent="MENU" unique_id=223669827]
+
+[node name="Button" type="Button" parent="MENU/player 1" unique_id=76406344]
+offset_right = 8.0
+offset_bottom = 8.0
+scale = Vector2(14, 14)
+metadata/_edit_use_anchors_ = true
+
+[node name="Dado" type="Sprite2D" parent="MENU/player 1/Button" unique_id=571614428]
+position = Vector2(3.9999998, 4.0714283)
+scale = Vector2(0.008432539, 0.008928571)
+texture = SubResource("CompressedTexture2D_05dyl")
+
+[node name="choose" type="Sprite2D" parent="MENU/player 1/Button" unique_id=154958264]
+visible = false
+position = Vector2(6.7857146, 6.5000005)
+rotation = 0.8015411
+scale = Vector2(0.015, 0.015)
+texture = SubResource("CompressedTexture2D_7ljfi")
+
+[node name="Button2" type="Button" parent="MENU/player 1" unique_id=903268378]
+offset_left = 1.0000076
+offset_top = 117.99999
+offset_right = 9.000008
+offset_bottom = 125.99999
+scale = Vector2(14, 14)
+metadata/_edit_use_anchors_ = true
+
+[node name="Espada4" type="Sprite2D" parent="MENU/player 1/Button2" unique_id=471056359]
+position = Vector2(3.8571427, 4.0714264)
+rotation = 0.8015411
+scale = Vector2(0.042857133, 0.042857133)
+texture = SubResource("CompressedTexture2D_nj8xm")
+
+[node name="Espada5" type="Sprite2D" parent="MENU/player 1/Button2" unique_id=1460023532]
+visible = false
+position = Vector2(34.92857, 17.071426)
+rotation = 0.8015411
+scale = Vector2(0.06028531, 0.059676647)
+texture = SubResource("CompressedTexture2D_nj8xm")
+
+[node name="choose" type="Sprite2D" parent="MENU/player 1/Button2" unique_id=676325583]
+visible = false
+position = Vector2(5.9285707, 6.5)
+rotation = 0.8015411
+scale = Vector2(0.015, 0.015)
+texture = SubResource("CompressedTexture2D_7ljfi")
+
+[node name="Button3" type="Button" parent="MENU/player 1" unique_id=1747063388]
+offset_left = 114.99999
+offset_top = 4.9999995
+offset_right = 122.99999
+offset_bottom = 13.0
+scale = Vector2(14, 14)
+metadata/_edit_use_anchors_ = true
+
+[node name="Espada3" type="Sprite2D" parent="MENU/player 1/Button3" unique_id=199176495]
+position = Vector2(4, 3.999999)
+rotation = 0.8015411
+scale = Vector2(0.04285714, 0.04285714)
+texture = SubResource("CompressedTexture2D_0kx03")
+
+[node name="Espada4" type="Sprite2D" parent="MENU/player 1/Button3" unique_id=184736485]
+visible = false
+position = Vector2(26.857141, 25.214283)
+rotation = 0.8015411
+scale = Vector2(0.05434517, 0.0549589)
+texture = SubResource("CompressedTexture2D_0kx03")
+
+[node name="choose" type="Sprite2D" parent="MENU/player 1/Button3" unique_id=2053765159]
+visible = false
+position = Vector2(5.8571424, 6.428571)
+rotation = 0.8015411
+scale = Vector2(0.015, 0.015)
+texture = ExtResource("3_if2g3")
+
+[node name="Button4" type="Button" parent="MENU/player 1" unique_id=1505043178]
+offset_left = 115.0
+offset_top = 120.00001
+offset_right = 123.0
+offset_bottom = 128.0
+scale = Vector2(14, 14)
+metadata/_edit_use_anchors_ = true
+
+[node name="Espada3" type="Sprite2D" parent="MENU/player 1/Button4" unique_id=878749528]
+position = Vector2(4.142857, 4.071429)
+rotation = 1.069099
+scale = Vector2(0.038607314, 0.04015907)
+texture = ExtResource("12_1qtk0")
+flip_h = true
+
+[node name="Espada4" type="Sprite2D" parent="MENU/player 1/Button4" unique_id=445005363]
+visible = false
+position = Vector2(27.92857, 18)
+rotation = 1.1068856
+scale = Vector2(0.05434517, 0.0549589)
+texture = ExtResource("12_1qtk0")
+flip_h = true
+
+[node name="choose" type="Sprite2D" parent="MENU/player 1/Button4" unique_id=1867890613]
+visible = false
+position = Vector2(5.8571424, 6.428571)
+rotation = 0.8015411
+scale = Vector2(0.015, 0.015)
+texture = ExtResource("3_if2g3")
+
+[node name="player 2" type="Node2D" parent="MENU" unique_id=647191324]
+
+[node name="Button" type="Button" parent="MENU/player 2" unique_id=987591846]
+offset_left = 1029.0
+offset_top = 5.0000005
+offset_right = 1037.0
+offset_bottom = 13.000002
+scale = Vector2(14, 14)
+
+[node name="Dado" type="Sprite2D" parent="MENU/player 2/Button" unique_id=1826400955]
+position = Vector2(3.9999998, 4.0714283)
+scale = Vector2(0.008432539, 0.008928571)
+texture = SubResource("CompressedTexture2D_05dyl")
+
+[node name="choose" type="Sprite2D" parent="MENU/player 2/Button" unique_id=1619818422]
+visible = false
+position = Vector2(6.7857146, 6.5000005)
+rotation = 0.8015411
+scale = Vector2(0.015, 0.015)
+texture = SubResource("CompressedTexture2D_7ljfi")
+
+[node name="Button2" type="Button" parent="MENU/player 2" unique_id=2051427118]
+offset_left = 1030.0
+offset_top = 122.99999
+offset_right = 1038.0
+offset_bottom = 131.0
+scale = Vector2(14, 14)
+
+[node name="Espada4" type="Sprite2D" parent="MENU/player 2/Button2" unique_id=708370448]
+position = Vector2(3.8571427, 4.0714264)
+rotation = -0.6034752
+scale = Vector2(0.042857133, 0.042857133)
+texture = SubResource("CompressedTexture2D_nj8xm")
+flip_h = true
+
+[node name="Espada5" type="Sprite2D" parent="MENU/player 2/Button2" unique_id=1243801062]
+visible = false
+position = Vector2(-26.214287, 17.071426)
+rotation = -0.75049156
+scale = Vector2(0.06028531, 0.059676647)
+texture = SubResource("CompressedTexture2D_nj8xm")
+flip_h = true
+
+[node name="choose" type="Sprite2D" parent="MENU/player 2/Button2" unique_id=2086304621]
+visible = false
+position = Vector2(5.9285707, 6.5)
+rotation = 0.8015411
+scale = Vector2(0.015, 0.015)
+texture = SubResource("CompressedTexture2D_7ljfi")
+
+[node name="Button3" type="Button" parent="MENU/player 2" unique_id=1520776366]
+offset_left = 916.0
+offset_top = 5.0000005
+offset_right = 924.0
+offset_bottom = 13.0
+scale = Vector2(14, 14)
+
+[node name="Espada3" type="Sprite2D" parent="MENU/player 2/Button3" unique_id=167301007]
+position = Vector2(4, 3.999999)
+rotation = -0.6206645
+scale = Vector2(0.04285714, 0.04285714)
+texture = SubResource("CompressedTexture2D_0kx03")
+
+[node name="Espada4" type="Sprite2D" parent="MENU/player 2/Button3" unique_id=1457983260]
+visible = false
+position = Vector2(-18.000002, 25.214287)
+rotation = -0.80110615
+scale = Vector2(0.05434517, 0.0549589)
+texture = SubResource("CompressedTexture2D_0kx03")
+
+[node name="choose" type="Sprite2D" parent="MENU/player 2/Button3" unique_id=1263066561]
+visible = false
+position = Vector2(5.8571424, 6.428571)
+rotation = 0.8015411
+scale = Vector2(0.015, 0.015)
+texture = ExtResource("3_if2g3")
+
+[node name="Button4" type="Button" parent="MENU/player 2" unique_id=754076132]
+offset_left = 921.0
+offset_top = 123.99999
+offset_right = 929.0
+offset_bottom = 132.0
+scale = Vector2(14, 14)
+
+[node name="Espada3" type="Sprite2D" parent="MENU/player 2/Button4" unique_id=1661390969]
+position = Vector2(3.7142859, 4.1428576)
+rotation = -0.94111
+scale = Vector2(0.03968264, 0.037971336)
+texture = ExtResource("12_1qtk0")
+
+[node name="Espada4" type="Sprite2D" parent="MENU/player 2/Button4" unique_id=1107566256]
+visible = false
+position = Vector2(-18.928574, 17.785715)
+rotation = -1.1101608
+scale = Vector2(0.05434517, 0.0549589)
+texture = ExtResource("12_1qtk0")
+
+[node name="choose" type="Sprite2D" parent="MENU/player 2/Button4" unique_id=768394533]
+visible = false
+position = Vector2(5.8571424, 6.428571)
+rotation = 0.8015411
+scale = Vector2(0.015, 0.015)
+texture = ExtResource("3_if2g3")
+
+[node name="Button" type="Button" parent="MENU" unique_id=1626150489]
+visibility_layer = 0
+offset_left = 431.0
+offset_top = 496.0
+offset_right = 728.0
+offset_bottom = 600.0
+metadata/_edit_use_anchors_ = true
+
+[node name="olhos" type="Node2D" parent="MENU" unique_id=1136299342]
+position = Vector2(585, 401)
+
+[node name="dir" type="Node2D" parent="MENU/olhos" unique_id=689742856]
+position = Vector2(-214, -13)
+
+[node name="pupila_dir" type="MeshInstance2D" parent="MENU/olhos/dir" unique_id=1066239155]
+position = Vector2(10, -1)
+scale = Vector2(1.2, 1.2)
+mesh = SubResource("SphereMesh_1wsn2")
+script = ExtResource("9_nj8xm")
+
+[node name="esq" type="Node2D" parent="MENU/olhos" unique_id=1561309527]
+position = Vector2(-260, -14)
+
+[node name="pupila_esq" type="MeshInstance2D" parent="MENU/olhos/esq" unique_id=449947178]
+position = Vector2(10, -1)
+scale = Vector2(1.2, 1.2)
+mesh = SubResource("SphereMesh_1wsn2")
+script = ExtResource("10_154kf")
+
+[node name="esq2" type="Node2D" parent="MENU/olhos" unique_id=1675923164]
+position = Vector2(195, -7)
+
+[node name="pupila_esq2" type="MeshInstance2D" parent="MENU/olhos/esq2" unique_id=41832934]
+position = Vector2(10, 0)
+scale = Vector2(1.2, 1.2)
+mesh = SubResource("SphereMesh_1wsn2")
+script = ExtResource("11_v1p46")
+
+[node name="dir2" type="Node2D" parent="MENU/olhos" unique_id=1110943736]
+position = Vector2(242, -6)
+
+[node name="pupila_dir2" type="MeshInstance2D" parent="MENU/olhos/dir2" unique_id=1939517235]
+position = Vector2(9, 0)
+scale = Vector2(1.2, 1.2)
+mesh = SubResource("SphereMesh_1wsn2")
+script = ExtResource("10_o8ycb")
+
+[node name="plaer 1" type="Button" parent="MENU" unique_id=186868622]
+visibility_layer = 0
+offset_left = 301.0
+offset_top = 335.0
+offset_right = 400.0
+offset_bottom = 434.0
+metadata/_edit_use_anchors_ = true
+
+[node name="plaer 2" type="Button" parent="MENU" unique_id=823582732]
+visibility_layer = 0
+offset_left = 755.0
+offset_top = 341.0
+offset_right = 854.0
+offset_bottom = 440.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Node2D" type="Node2D" parent="." unique_id=110742062]
+
+[node name="CapturaDeTela20261220195808" type="Sprite2D" parent="Node2D" unique_id=51817546]
+position = Vector2(578.5, 322.99997)
+scale = Vector2(5, 4.841)
+texture = ExtResource("1_ihe5a")
+
+[node name="Button" type="Button" parent="Node2D" unique_id=499293047]
+visibility_layer = 0
+offset_left = 424.0
+offset_top = 469.0
+offset_right = 721.0
+offset_bottom = 573.0
+
+[node name="ButtonStart" type="Sprite2D" parent="Node2D" unique_id=1094746812]
+position = Vector2(573, 520)
+texture = ExtResource("2_ew0dj")
+
+[node name="PlayerTest" type="Sprite2D" parent="Node2D" unique_id=528493100]
+position = Vector2(267, 298)
+texture = ExtResource("3_if2g3")
+
+[node name="PlayerTest2" type="Sprite2D" parent="Node2D" unique_id=1519986907]
+position = Vector2(883, 305)
+texture = ExtResource("3_if2g3")
+
+[node name="Motosserra" type="Sprite2D" parent="Node2D" unique_id=1889690019]
+position = Vector2(436.99997, 299.99997)
+rotation = 1.5325572
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("4_mfa4n")
+
+[node name="Espada" type="Sprite2D" parent="Node2D" unique_id=678782915]
+position = Vector2(729.99994, 309)
+rotation = -1.4577426
+scale = Vector2(0.8088351, 0.7546616)
+texture = ExtResource("5_05dyl")
+
+[node name="CloudPres" type="Sprite2D" parent="Node2D" unique_id=930297461]
+position = Vector2(259, 361)
+texture = SubResource("CompressedTexture2D_3rrgw")
+
+[node name="CloudPres2" type="Sprite2D" parent="Node2D" unique_id=1372561876]
+position = Vector2(881, 365)
+texture = SubResource("CompressedTexture2D_3rrgw")
+
+[node name="Cloud" type="Sprite2D" parent="Node2D" unique_id=2085373268]
+position = Vector2(598, 137)
+texture = ExtResource("6_7ljfi")
+
+[node name="Cloud2" type="Sprite2D" parent="Node2D" unique_id=352604589]
+position = Vector2(280, 555)
+texture = ExtResource("6_7ljfi")
+
+[node name="Cloud3" type="Sprite2D" parent="Node2D" unique_id=1667091248]
+position = Vector2(214, 141)
+texture = ExtResource("6_7ljfi")
+
+[node name="Cloud4" type="Sprite2D" parent="Node2D" unique_id=1314419249]
+position = Vector2(832, 52)
+texture = ExtResource("6_7ljfi")
+
+[node name="Cloud5" type="Sprite2D" parent="Node2D" unique_id=1481982395]
+position = Vector2(959, 555)
+texture = ExtResource("6_7ljfi")
+
+[node name="Cloud6" type="Sprite2D" parent="Node2D" unique_id=2022049229]
+position = Vector2(1007, 415)
+texture = ExtResource("6_7ljfi")
+
+[node name="Cloud7" type="Sprite2D" parent="Node2D" unique_id=358532146]
+position = Vector2(365, 404)
+texture = ExtResource("6_7ljfi")
+
+[node name="Cloud8" type="Sprite2D" parent="Node2D" unique_id=366364960]
+position = Vector2(132, 393)
+texture = ExtResource("6_7ljfi")
+
+[node name="Cloud9" type="Sprite2D" parent="Node2D" unique_id=1291249863]
+position = Vector2(714, 394)
+texture = ExtResource("6_7ljfi")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Node2D" unique_id=1788100851]
+position = Vector2(298, 301)
+mesh = SubResource("SphereMesh_1wsn2")
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="Node2D" unique_id=2028564088]
+position = Vector2(253, 299)
+mesh = SubResource("SphereMesh_1wsn2")
+
+[node name="MeshInstance2D3" type="MeshInstance2D" parent="Node2D" unique_id=586851137]
+position = Vector2(896.98865, 308)
+scale = Vector2(2, 2)
+mesh = SubResource("SphereMesh_1wsn2")
+
+[node name="MeshInstance2D4" type="MeshInstance2D" parent="Node2D" unique_id=532743231]
+position = Vector2(851.98865, 306)
+scale = Vector2(2, 2)
+mesh = SubResource("SphereMesh_1wsn2")
+
+[node name="Options" type="Sprite2D" parent="Node2D" unique_id=1747875589]
+position = Vector2(1079, 74)
+texture = ExtResource("22_r27j7")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=486547474]
+position = Vector2(577, 324)
+
+[connection signal="pressed" from="MENU/player 1/Button" to="MENU" method="_on_button_pressed" binds= [1]]
+[connection signal="pressed" from="MENU/player 1/Button2" to="MENU" method="_on_button_pressed" binds= [2]]
+[connection signal="pressed" from="MENU/player 1/Button3" to="MENU" method="_on_button_pressed" binds= [3]]
+[connection signal="pressed" from="MENU/player 1/Button4" to="MENU" method="_on_button_pressed" binds= [4]]
+[connection signal="pressed" from="MENU/player 2/Button" to="MENU" method="_on_button_pressed" binds= [11]]
+[connection signal="pressed" from="MENU/player 2/Button2" to="MENU" method="_on_button_pressed" binds= [22]]
+[connection signal="pressed" from="MENU/player 2/Button3" to="MENU" method="_on_button_pressed" binds= [33]]
+[connection signal="pressed" from="MENU/player 2/Button4" to="MENU" method="_on_button_pressed" binds= [44]]
+[connection signal="button_down" from="MENU/Button" to="." method="_on_button_button_down"]
+[connection signal="pressed" from="MENU/plaer 1" to="MENU" method="_on_plaer_1_pressed"]
+[connection signal="pressed" from="MENU/plaer 2" to="MENU" method="_on_plaer_2_pressed"]
+[connection signal="pressed" from="Node2D/Button" to="." method="_on_button_pressed"]

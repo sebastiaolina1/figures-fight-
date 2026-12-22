@@ -1,0 +1,27 @@
+extends Node2D
+
+
+@export var sound : AudioStreamPlayer2D
+@export var Skymap : Sprite2D
+@export var Lockedmap : Sprite2D
+var map = 2
+func _on_button_pressed():
+	sound.play()
+	map +=1
+
+func _on_button_2_pressed() -> void:
+	sound.play()
+	map +=1
+func _process(_delta):
+	if map >=3:
+		map = 1
+	if map==1:
+		Skymap.show()
+		Global.map = 1
+	else:
+		Skymap.hide()
+	if map == 2:
+		Global.map=2
+		Lockedmap.show()
+	else:
+		Lockedmap.hide()
