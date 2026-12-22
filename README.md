@@ -19,6 +19,7 @@ MORE MORE MOREEEE features and improvements will be come in the future!!!
 ## Controls
 Both players use the same keyboard
 Esc: pause/play
+click on your character to change its color!! (by the way, it took a long time to make because even the hand that holds each weapon changes color too, so use it lol)
 **Player 1**
 A: Move left
 
@@ -26,7 +27,9 @@ D: Move right
 
 W: Jump
 
-C:shoot (if you choose the gun)
+C or E:shoot (if you choose the gun)
+
+q: special (in the latest update, there is only the gun's special)
 **Player 2**
 J: Move left
 
@@ -35,6 +38,8 @@ L: Move right
 I: Jump
 
 [:shoot (if you choose the gun)
+
+Enter: special (in the latest update, there is only the gun's special)
 ## Development
 This project was developed using **Godot Engine**.
 I'm still learning game development, so Figure Fight is also an opportunity for me to improve my programming skills
