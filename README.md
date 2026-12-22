@@ -2,7 +2,7 @@
  
 <img width="610" height="452" alt="image" src="https://github.com/user-attachments/assets/45aca701-7b34-4a4d-8030-9f81525544f7" />
 
-A local 2-player battle game developed for the Taiyaki Jams, inspired by the theme "Better Together" (:
+A local 2-player battle game developed for the Taiyaki, inspired by the theme "Better Together" (:
 
 ## About the Game
 Do you remember when you invited a friend to your house just to play video games together? When you had to share the same cellphone, sit next to each other, and compete on the same screen?
