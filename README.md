@@ -12,15 +12,24 @@ The idea behind this project is to bring back that classic childhood feeling of 
 
 ## Current Version
 Figure Fight is still in development!
+this game updates all its files on itch io every day, but since it takes a long time to update the files here on github, I prefer to update them only every 3 days
 Currently, the game has:
 we have 4 weapons: sword, scythe, chainsaw, pistol
-thow playable map(the sky map and minecraft map).
+tree playable map(the sky map, minecraft map and the water map).
 Two playable characters with two skins, click in your character in the menu to chage color him.
 A local multiplayer battle system.
-The map features clouds that con+stantly move upwards, adding movement to the environment while the players battle.
+The map features clouds that constantly move upwards, adding movement to the environment while the players battle.
 MORE MORE MOREEEE features and improvements will be come in the future!!!
+## SPECIALS
+SWORD: When the sword turns blue, you can give a boost in the direction you're looking,this is the special with the fastest recharge, it recharges every about 5 seconds!
 
+GUN: When the gun turns red, you can use the special that will fire multiple shots upwards, and right after that, a rain of bullets falls (the rain of bullets only hits the opposing player)
+
+CHAINSAW: When the chainsaw blade turns orange, you can use the special to make yourself 25% faster, the chainsaw will grow 50% bigger and deal 75% more damage! It lasts 15 seconds
+
+SCYTHE: Wen the scythe blade turns white, you can use the special, when activated a ghost is generated, the ghost goes towards the opponent player and deals 50 damage (each player has 100 health), also, for 10 seconds after using the special, you recover 150% more health with each hit, but your damage is reduced by 50%
 ## Controls
+on the main menu, there's a gear icon where you can change whether the gun bullets collide with blocks, and adjust the game's background music volume
 Both players use the same keyboard
 Esc: pause/play
 click on your character to change its color!! (by the way, it took a long time to make because even the hand that holds each weapon changes color too, so use it lol)
@@ -33,17 +42,17 @@ W: Jump (keep pressing for 0,2 seconds)
 
 C or E:shoot (if you choose the gun)
 
-q: special (in the latest update, there is only the gun's special and chainsaw"s special)
+q: special
 **Player 2**
 J: Move left
 
 L: Move right
 
-I: Jump (keep pressing for 0,3 seconds)
+I: Jump (keep pressing for 0,2 seconds)
 
 [:shoot (if you choose the gun)
 
-Enter: special (in the latest update, there is only the gun's special and chainsaw"s specia)
+Enter: special
 ## Development
 This project was developed using **Godot Engine**.
 I'm still learning game development, so Figure Fight is also an opportunity for me to improve my programming skills
