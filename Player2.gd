@@ -7,6 +7,7 @@ var jumps = 0
 var afogado = false
 var impulsionado = false
 var dan = 5
+@export var JOYSTICK2 : Control
 @export var PALHAÇO : Sprite2D
 @export var CABELUDO : Node2D
 @export var SMILE : Sprite2D
@@ -87,22 +88,10 @@ func _physics_process(delta: float) -> void:
 		jumps = 0
 	if not impulsionado:
 		var direction := Input.get_axis("ui_left2", "ui_right2")
-		if direction != 0:
-			if direction != ultima_direcao:
-				tempo_movimento = 0.0
-			tempo_movimento += delta
-			if tempo_movimento >= 0.2:
-				velocity.x = direction * SPEED
-			else:
-				velocity.x = 0
-			ultima_direcao = direction
-		else:
-			tempo_movimento = 0.0
-			ultima_direcao = 0
-			velocity.x = move_toward(velocity.x, 0, SPEED)
-
+		if JOYSTICK2 != null and abs(JOYSTICK2.direcao.x) > 0.1:
+			direction = JOYSTICK2.direcao.x
+		velocity.x = direction * SPEED
 	move_and_slide()
-
 
 func reset():
 	position = Vector2(position.x, -700)

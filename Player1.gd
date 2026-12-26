@@ -8,6 +8,7 @@ var jumps = 0
 var afogado = false
 var impulsionado = false
 var dan = 5
+@export var JOYSTICK1 : Control
 @export var CHAPEU : Sprite2D
 @export var NERD : Sprite2D
 @export var CABELUDO : Sprite2D
@@ -89,6 +90,8 @@ func _physics_process(delta: float) -> void:
 		jumps = 0
 	if not impulsionado:
 		var direction := Input.get_axis("ui_left", "ui_right")
+		if JOYSTICK1.direcao.x != 0:
+			direction = JOYSTICK1.direcao.x
 		if direction != 0:
 			if direction != ultima_direcao:
 				tempo_movimento = 0.0
