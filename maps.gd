@@ -4,17 +4,20 @@ extends Node2D
 @export var sound : AudioStreamPlayer2D
 @export var Skymap : Sprite2D
 @export var Lockedmap : Sprite2D
-var map = 2
+@export var Watermap : Sprite2D
+var map = 3
 func _on_button_pressed():
 	sound.play()
-	map +=1
+	map -=1
 
 func _on_button_2_pressed() -> void:
 	sound.play()
 	map +=1
 func _process(_delta):
-	if map >=3:
+	if map >=4:
 		map = 1
+	if map <=0:
+		map = 3
 	if map==1:
 		Skymap.show()
 		Global.map = 1
@@ -25,3 +28,8 @@ func _process(_delta):
 		Lockedmap.show()
 	else:
 		Lockedmap.hide()
+	if map == 3:
+		Global.map=3
+		Watermap.show()
+	else:
+		Watermap.hide()

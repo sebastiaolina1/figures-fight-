@@ -2,6 +2,7 @@ extends Area2D
 
 var on : bool = false
 var time = 0
+var x=3
 @export var ENEMY : CharacterBody2D
 func _on_body_entered(body) :
 	if body.name == "PLAYER 1":
@@ -14,4 +15,4 @@ func _process(delta):
 	if(time >= 8):
 		time = 0
 	if(on && time == 4):
-		ENEMY.dano(3)
+		ENEMY.dano(x)

@@ -1,6 +1,7 @@
 extends Node2D
 @export var START : Node2D
 @export var MENU : Node2D
+@export var MAPA3 : Node2D
 @export var MENUU : Node2D
 @export var sound : AudioStreamPlayer2D
 @export var GAME : Node2D
@@ -8,16 +9,21 @@ extends Node2D
 @export var CLOUDS : Node2D
 @export var PLAYER1: CharacterBody2D
 @export var PLAYER2: CharacterBody2D
+@export var plataforma : AnimatableBody2D
+
 func _on_button_pressed():
 	sound.play()
 	START.hide()
 	MENU.show()
-
-
+func _ready():
+	PLAYER1.process_mode = Node.PROCESS_MODE_DISABLED
+	PLAYER2.process_mode = Node.PROCESS_MODE_DISABLED
 func _on_button_button_down():
 	MENU.out()
 	play()
 	sound.play()
+	PLAYER2.process_mode = Node.PROCESS_MODE_INHERIT
+	PLAYER1.process_mode = Node.PROCESS_MODE_INHERIT
 func play():
 	if Global.map==1:
 		hide()
@@ -40,3 +46,15 @@ func play():
 	else:
 		MAPA2.hide()
 		MAPA2.process_mode = Node.PROCESS_MODE_DISABLED
+	if Global.map==3:
+		plataforma.mover()
+		hide()
+		MAPA3.show()
+		PLAYER1.show()
+		PLAYER2.show()
+		MAPA3.process_mode = Node.PROCESS_MODE_INHERIT
+		PLAYER1.new()
+	else:
+		plataforma.voltar()
+		MAPA3.hide()
+		MAPA3.process_mode = Node.PROCESS_MODE_DISABLED

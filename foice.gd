@@ -1,0 +1,36 @@
+extends Node2D
+
+const RAIO = 100
+const VELOCIDADE = 12.0
+var angulo_destino = 90.0
+var time = 0
+@export var especiall : Area2D
+@export var foice_especial : Sprite2D
+@export var carregado :Sprite2D
+func especial():
+	especiall.ativar()
+	foice_especial.show()
+	$Area2D.dan = 6
+	$Area2D.cura = 15
+	await get_tree().create_timer(10).timeout
+	$Area2D.dan = 10
+	$Area2D.cura = 8
+	foice_especial.hide()
+	time = 0
+func _process(delta):
+	if time >2000:
+		carregado.show()
+	else:
+		carregado.hide()
+	if Input.is_action_just_pressed("especial") && Global.player1 == 5 && time>2000:
+		especial()
+		time = 0
+	time+=1
+	if time>10000:
+		time = 10000
+	var direcao = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	if direcao != Vector2.ZERO:
+		angulo_destino = direcao.angle()
+	rotation = rotate_toward(rotation, angulo_destino, VELOCIDADE * delta)
+	position = Vector2.RIGHT.rotated(rotation) * RAIO
+	
