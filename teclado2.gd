@@ -69,9 +69,8 @@ func _process(delta):
 		time = 10000
 	if(time2 >=100000):
 		time2 = 10000
-	var direcao = Input.get_vector("ui_left2", "ui_right2", "ui_up2", "ui_down2")
-	if direcao != Vector2.ZERO:
+	var direcao = Player2.JOYSTICK2.direcao
+	if direcao.length() > 0.1:
 		angulo_destino = direcao.angle()
-	if Input.get_vector("ui_left2", "ui_right2", "ui_up2", "ui_down2"):
 		rotation = rotate_toward(rotation, angulo_destino, VELOCIDADE * delta)
-	position = Vector2.RIGHT.rotated(rotation) * RAIO
+		position = Vector2.RIGHT.rotated(rotation) * RAIO

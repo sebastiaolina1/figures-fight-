@@ -8,6 +8,7 @@ var direcao = Vector2.ZERO
 var puxando = false
 var toque_id = -1
 var posicao_inicial: Vector2
+var ex =0
 func _ready():
 	posicao_inicial = centro.position
 func _gui_input(event):
@@ -47,7 +48,7 @@ func _process(delta: float) -> void:
 	else:
 		Input.action_release("ui_right")
 	
-	if direcao.y < -0.4:
+	if direcao.y < -0.85:
 		Input.action_press("ui_accept")
 	else:
 		Input.action_release("ui_accept")

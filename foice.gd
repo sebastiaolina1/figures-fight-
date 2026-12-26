@@ -7,6 +7,7 @@ var time = 0
 @export var especiall : Area2D
 @export var foice_especial : Sprite2D
 @export var carregado :Sprite2D
+@export var player1 : CharacterBody2D
 func especial():
 	especiall.ativar()
 	foice_especial.show()
@@ -28,9 +29,9 @@ func _process(delta):
 	time+=1
 	if time>10000:
 		time = 10000
-	var direcao = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-	if direcao != Vector2.ZERO:
+	var direcao = player1.JOYSTICK1.direcao
+	if direcao.length() >1:
 		angulo_destino = direcao.angle()
-	rotation = rotate_toward(rotation, angulo_destino, VELOCIDADE * delta)
-	position = Vector2.RIGHT.rotated(rotation) * RAIO
+		rotation = rotate_toward(rotation, angulo_destino, VELOCIDADE * delta)
+		position = Vector2.RIGHT.rotated(rotation) * RAIO
 	
