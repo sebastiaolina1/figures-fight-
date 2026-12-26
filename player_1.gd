@@ -25,7 +25,7 @@ func _on_button_pressed() -> void:
 		Global.menu1 = 1
 		button.visible = true
 		sound.play()
-		destino = origem - Vector2(-275, 0)
+		destino = origem - Vector2(-425, 0)
 		arrastando = true
 func OUT() -> void:
 	if Global.menu1 == 1:

@@ -19,23 +19,29 @@ func _gui_input(event):
 				direcao = Vector2.ZERO
 				centro.position = posicao_inicial
 	if event is InputEventMouseMotion and puxando:
-		var diferenca = event.position - posicao_inicial
+		var diferenca = event.position-posicao_inicial
 		diferenca = diferenca.limit_length(RAIO)
-		centro.position = posicao_inicial + diferenca
-		direcao = diferenca / RAIO
+		centro.position = posicao_inicial+diferenca
+		direcao = diferenca/RAIO
 	if event is InputEventScreenTouch:
-		if not event.pressed and puxando:
-			Input.action_press("ui_accept")
-			Input.action_release("ui_accept")
-		puxando = event.pressed
+		if event.pressed and toque_id==1:
+			toque_id = event.index
+			puxando = true
+		elif not event.pressed() and event.index == toque_id:
+			Input.action_press("especial")
+			Input.action_release("especial")
+			toque_id = -1
+			puxando = false
+			direcao = Vector2.ZERO
+			centro.position = posicao_inicial
 		if not puxando:
 			direcao = Vector2.ZERO
 			centro.position = posicao_inicial
-	if event is InputEventScreenDrag and puxando:
-		var diferenca = event.position - posicao_inicial
+	if event is InputEventScreenDrag and event.index == toque_id:
+		var diferenca = event.position -posicao_inicial
 		diferenca = diferenca.limit_length(RAIO)
-		centro.position = posicao_inicial + diferenca
-		direcao = diferenca / RAIO
+		centro.position = posicao_inicial+diferenca
+		direcao = diferenca/RAIO
 
 func _process(delta: float) -> void:
 	if direcao.x < -0.4:

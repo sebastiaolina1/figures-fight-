@@ -15,7 +15,7 @@ func _process(delta):
 		current = 4
 	number.text = str(current)
 	if current == 1:
-		namee.text = "MONUME ARCADE"
+		namee.text = "MONUME ARCADE\n"
 		if player.stream != music1:
 			player.stream = music1
 			player.play()
@@ -27,7 +27,7 @@ func _process(delta):
 			player.play()
 
 	if current == 3:
-		namee.text = "MONKEYS SPINNING"
+		namee.text = "MONKEYS SPINNING MONKEYS"
 		if player.stream != music3:
 			player.stream = music3
 			player.play()
