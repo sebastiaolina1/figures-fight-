@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-var SPEED = 200.0
+var SPEED = 150.0
 const JUMP_VELOCITY = -600.0
 
 var vida = 100
@@ -329,9 +329,9 @@ func cura(c):
 	Barra.value = vida
 func especial_motosserra():
 	print("working")
-	SPEED = 250
-	await get_tree().create_timer(15).timeout
 	SPEED = 200
+	await get_tree().create_timer(15).timeout
+	SPEED = 250
 func afogou(damage):
 	dan = damage
 	velocity.y = JUMP_VELOCITY+200

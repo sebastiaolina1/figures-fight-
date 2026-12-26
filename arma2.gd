@@ -54,7 +54,7 @@ func _process(delta):
 		carregado.show()
 	else:
 		carregado.hide()
-	if time > 40 && Global.player2==4:
+	if time > 65 && Global.player2==4:
 		shoot()
 		time = 0
 	if Input.is_action_just_pressed("especial2") && time2 > 1500 && Global.player2==4:

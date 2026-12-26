@@ -11,11 +11,11 @@ var time = 0
 func especial():
 	especiall.ativar()
 	foice_especial.show()
-	$Area2D.dan = 6
-	$Area2D.cura = 15
+	$Area2D.dan = 3
+	$Area2D.cura = 10
 	await get_tree().create_timer(10).timeout
-	$Area2D.dan = 10
-	$Area2D.cura = 8
+	$Area2D.dan = 7
+	$Area2D.cura = 5
 	foice_especial.hide()
 	time = 0
 func _process(delta):

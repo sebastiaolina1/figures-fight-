@@ -1,12 +1,13 @@
 extends CharacterBody2D
 
-var SPEED = 200.0
+var SPEED = 150.0
 var vida = 100
 const JUMP_VELOCITY = -600.0
 var jumps = 0
 var afogado = false
 var impulsionado = false
 var dan = 5
+@export var arco : Node2D
 @export var JOYSTICK2 : Control
 @export var PALHAÇO : Sprite2D
 @export var CABELUDO : Node2D
@@ -23,6 +24,7 @@ var dan = 5
 @export var SPRITE3hands : Sprite2D
 @export var SPRITE3handf : Sprite2D
 @export var SPRITE3handk : Sprite2D
+@export var SPRITE3handa : Sprite2D
 @export var katana : Node2D
 @export var katana_Area : Area2D
 @export var ENEMY : CharacterBody2D
@@ -156,7 +158,7 @@ func tool(t):
 	else:
 		SMILE.hide()
 	if t == 1:
-		t = randi_range(2, 7)
+		t = randi_range(2, 8)
 		Global.player2 = t
 	if t == 3:
 		if Global.color2 == 2:
@@ -175,6 +177,7 @@ func tool(t):
 		teclado.hide()
 		katana.hide()
 		katana_Area.monitoring = false
+		arco.hide()
 	if t == 2:
 		if Global.color2 == 2:
 			SPRITE3handm.show()
@@ -192,6 +195,7 @@ func tool(t):
 		teclado.hide()
 		katana.hide()
 		katana_Area.monitoring = false
+		arco.hide()
 	if t == 4:
 		if Global.color2 == 2:
 			SPRITE3hand.show()
@@ -209,6 +213,7 @@ func tool(t):
 		teclado.hide()
 		katana.hide()
 		katana_Area.monitoring = false
+		arco.hide()
 	if t == 5:
 		if Global.color2 == 2:
 			SPRITE3handf.show()
@@ -226,6 +231,7 @@ func tool(t):
 		teclado.hide()
 		katana.hide()
 		katana_Area.monitoring = false
+		arco.hide()
 	if t == 6:
 		if Global.color2 == 2:
 			SPRITE3handt.show()
@@ -243,6 +249,7 @@ func tool(t):
 		espada_Area.monitoring = false
 		katana.hide()
 		katana_Area.monitoring = false
+		arco.hide()
 	if t == 7:
 		if Global.color2 == 2:
 			SPRITE3handk.show()
@@ -260,15 +267,34 @@ func tool(t):
 		espada.hide()
 		motosserra_Area.monitoring = false
 		espada_Area.monitoring = false
+		arco.hide()
+	if t == 8:
+		if Global.color2 == 2:
+			SPRITE3handa.show()
+		else:
+			SPRITE3handa.hide()
+		arco.show()
+		katana.hide()
+		katana_Area.monitoring = false
+		teclado.hide()
+		teclado_Area.monitoring = false
+		foice.hide()
+		foice_Area.monitoring = false
+		arma.hide()
+		arma_Area.monitoring = false
+		motosserra.hide()
+		espada.hide()
+		motosserra_Area.monitoring = false
+		espada_Area.monitoring = false
 func cura(c):
 	if(vida>100):
 		vida = 100
 	vida+= c
 	Barra.value = vida
 func especial_motosserra():
-	SPEED = 250
-	await get_tree().create_timer(15).timeout
 	SPEED = 200
+	await get_tree().create_timer(15).timeout
+	SPEED = 150
 func afogou(damage):
 	dan = damage
 	velocity.y = JUMP_VELOCITY+200

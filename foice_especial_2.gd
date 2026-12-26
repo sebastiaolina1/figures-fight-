@@ -2,7 +2,7 @@ extends Area2D
 
 @export var seguir : Node2D
 @export var destino : Node2D
-@export var velocidade = 125.0
+@export var velocidade = 135.0
 var ativa = false
 func _physics_process(delta):
 	if ativa and seguir:
@@ -22,5 +22,5 @@ func desativar():
 	
 func _on_body_entered(body):
 	if body.name == "PLAYER 1":
-		body.dano(50)
+		body.dano(40)
 		desativar()

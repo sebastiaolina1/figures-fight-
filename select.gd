@@ -7,6 +7,7 @@ extends Node2D
 @export var GAME : Node2D
 @export var MAPA2 : Node2D
 @export var CLOUDS : Node2D
+@export var MAPA4 : Node2D
 @export var PLAYER1: CharacterBody2D
 @export var PLAYER2: CharacterBody2D
 @export var plataforma : AnimatableBody2D
@@ -58,3 +59,14 @@ func play():
 		plataforma.voltar()
 		MAPA3.hide()
 		MAPA3.process_mode = Node.PROCESS_MODE_DISABLED
+	if Global.map==4:
+		hide()
+		MAPA4.show()
+		PLAYER1.show()
+		PLAYER2.show()
+		MAPA4.process_mode = Node.PROCESS_MODE_INHERIT
+		PLAYER1.new()
+	else:
+		MAPA4.hide()
+		MAPA4.process_mode = Node.PROCESS_MODE_DISABLED
+	

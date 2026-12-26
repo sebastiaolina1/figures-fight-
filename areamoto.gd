@@ -12,7 +12,7 @@ func _on_body_exited(body: Node2D):
 		on = false
 func _process(delta):
 	time+=1
-	if(time >= 8):
+	if(time >= 10):
 		time = 0
 	if(on && time == 4):
 		ENEMY.dano(x)

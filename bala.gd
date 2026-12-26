@@ -3,10 +3,10 @@ extends Area2D
 var can = true
 func _on_body_entered(body):
 	if body.name == "PLAYER 1":
-		body.dano(17)
+		body.dano(10)
 		hide()
 	if body.name == "PLAYER 2":
-		body.dano(17)
+		body.dano(10)
 		hide()
 	if body is RigidBody2D and !can:
 		hide()

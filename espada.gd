@@ -9,7 +9,7 @@ var Player1 : CharacterBody2D = player1
 @export var carregado :Sprite2D
 @export var JOYSTICK1 : Control
 func _process(delta):
-	if time >250:
+	if time >200:
 		carregado.show()
 	else:
 		carregado.hide()

@@ -7,7 +7,7 @@ var time = 0
 @export var player2 : CharacterBody2D
 @export var carregado :Sprite2D
 func _process(delta):
-	if time >250:
+	if time >200:
 		carregado.show()
 	else:
 		carregado.hide()

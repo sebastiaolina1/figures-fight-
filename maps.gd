@@ -5,6 +5,7 @@ extends Node2D
 @export var Skymap : Sprite2D
 @export var Lockedmap : Sprite2D
 @export var Watermap : Sprite2D
+@export var Planmap : Sprite2D
 var map = 3
 func _on_button_pressed():
 	sound.play()
@@ -14,7 +15,7 @@ func _on_button_2_pressed() -> void:
 	sound.play()
 	map +=1
 func _process(_delta):
-	if map >=4:
+	if map >=5:
 		map = 1
 	if map <=0:
 		map = 3
@@ -33,3 +34,8 @@ func _process(_delta):
 		Watermap.show()
 	else:
 		Watermap.hide()
+	if map == 4:
+		Global.map=4
+		Planmap.show()
+	else:
+		Planmap.hide()

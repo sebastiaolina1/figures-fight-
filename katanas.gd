@@ -1,7 +1,7 @@
 extends Node2D
 
 const RAIO = 150
-const VELOCIDADE = 12.0
+const VELOCIDADE = 20.0
 var angulo_destino = 90.0
 var time = 0
 @export var Player1 : CharacterBody2D

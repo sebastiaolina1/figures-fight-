@@ -1,7 +1,7 @@
 extends Node2D
 
 const RAIO = 40
-const VELOCIDADE = 12.0
+const VELOCIDADE = 15.0
 var angulo_destino = 90.0
 @export var spawn : Node2D
 @export var flecha :Area2D 
@@ -23,7 +23,7 @@ func shoot():
 	flecha.global_rotation = spawn.global_rotation
 	flecha.global_position = spawn.global_position
 func _process(delta):
-	if time >45 && Global.player1 == 8:
+	if time >60 && Global.player1 == 8:
 		bow2.show()
 		bow1.hide()
 		hand2a.show()
@@ -37,7 +37,7 @@ func _process(delta):
 		hand1a.show()
 		bow1.show()
 		bow2.hide()
-	if time > 60 && Global.player1==8:
+	if time > 80 && Global.player1==8:
 		shoot()
 		time = 0
 	
