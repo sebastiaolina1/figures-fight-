@@ -8,6 +8,7 @@ var jumps = 0
 var afogado = false
 var impulsionado = false
 var dan = 5
+@export var arco : Node2D
 @export var JOYSTICK1 : Control
 @export var CHAPEU : Sprite2D
 @export var NERD : Sprite2D
@@ -25,6 +26,7 @@ var dan = 5
 @export var SPRITE3hands : Sprite2D
 @export var SPRITE3handt : Sprite2D
 @export var SPRITE3handk : Sprite2D
+@export var SPRITE3handa : Sprite2D
 @export var ENEMY : CharacterBody2D
 @export var CLOUDS : Node2D
 @export var PLACAR : Label
@@ -181,7 +183,7 @@ func tool(t):
 	else:
 		SMILE.hide()
 	if t == 1:
-		t = randi_range(2, 7)
+		t = randi_range(2, 8)
 		Global.player1 = t
 	if t == 3:
 		if Global.color1 == 2:
@@ -200,6 +202,7 @@ func tool(t):
 		teclado.hide()
 		katana.hide()
 		katana_Area.monitoring = false
+		arco.hide()
 	if t == 2:
 		if Global.color1 == 2:
 			SPRITE3handm.show()
@@ -217,6 +220,7 @@ func tool(t):
 		teclado.hide()
 		katana.hide()
 		katana_Area.monitoring = false
+		arco.hide()
 	if t == 4:
 		if Global.color1 == 2:
 			SPRITE3hand.show()
@@ -234,6 +238,7 @@ func tool(t):
 		teclado.hide()
 		katana.hide()
 		katana_Area.monitoring = false
+		arco.hide()
 	if t == 5:
 		if Global.color1 == 2:
 			SPRITE3handf.show()
@@ -251,6 +256,7 @@ func tool(t):
 		teclado.hide()
 		katana.hide()
 		katana_Area.monitoring = false
+		arco.hide()
 	if t == 6:
 		if Global.color1 == 2:
 			SPRITE3handt.show()
@@ -268,6 +274,7 @@ func tool(t):
 		espada_Area.monitoring = false
 		katana.hide()
 		katana_Area.monitoring = false
+		arco.hide()
 	if t == 7:
 		if Global.color1 == 2:
 			SPRITE3handk.show()
@@ -275,6 +282,25 @@ func tool(t):
 			SPRITE3handk.hide()
 		katana.show()
 		katana_Area.monitoring = true
+		teclado.hide()
+		teclado_Area.monitoring = false
+		foice.hide()
+		foice_Area.monitoring = false
+		arma.hide()
+		arma_Area.monitoring = false
+		motosserra.hide()
+		espada.hide()
+		motosserra_Area.monitoring = false
+		espada_Area.monitoring = false
+		arco.hide()
+	if t == 8:
+		if Global.color1 == 2:
+			SPRITE3handa.show()
+		else:
+			SPRITE3handa.hide()
+		arco.show()
+		katana.hide()
+		katana_Area.monitoring = false
 		teclado.hide()
 		teclado_Area.monitoring = false
 		foice.hide()
