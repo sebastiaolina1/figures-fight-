@@ -9,6 +9,7 @@ var angulo_destino = 90.0
 @export var sound : AudioStreamPlayer2D
 @export var ESPECIAL : Node2D
 @export var carregado :Sprite2D
+@export var Player1 : CharacterBody2D
 var time = 0
 var pode = true
 var time2 =0
@@ -65,11 +66,11 @@ func _process(delta):
 		time = 10000
 	if(time2 >=100000):
 		time2 = 10000
-	var direcao = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-	if direcao != Vector2.ZERO:
+	var direcao = Player1.JOYSTICK1.direcao
+	if direcao.length() > 0.1 && pode:
 		angulo_destino = direcao.angle()
-	if Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down") && pode:
 		rotation = rotate_toward(rotation, angulo_destino, VELOCIDADE * delta)
+		position = Vector2.RIGHT.rotated(rotation) * RAIO
 	if !pode:
 		rotation = rotate_toward(rotation, deg_to_rad(-90), VELOCIDADE * delta)
 	position = Vector2.RIGHT.rotated(rotation) * RAIO

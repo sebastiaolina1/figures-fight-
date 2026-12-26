@@ -5,12 +5,13 @@ const VELOCIDADE = 5.0
 var angulo_destino = 90.0
 var time = 0
 @export var player1 : CharacterBody2D
+@export var JOYSTICK1 : Control
 @export var area : Area2D
 @export var sprite : Sprite2D
 @onready var area_col : CollisionShape2D = $"Area2D/SERRA COL"
 @export var musica : AudioStreamPlayer2D
 @export var carregado :Sprite2D
-
+var Player1 : CharacterBody2D= player1
 func especial():
 	player1.especial_motosserra()
 	area.x = 10
@@ -34,9 +35,8 @@ func _process(delta):
 	time+=1
 	if(time >= 11000):
 		time = 10000
-	var direcao = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-	if direcao != Vector2.ZERO:
+	var direcao = JOYSTICK1.direcao
+	if direcao.length() > 0.1:
 		angulo_destino = direcao.angle()
-	if Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down"):
 		rotation = rotate_toward(rotation, angulo_destino, VELOCIDADE * delta)
-	position = Vector2.RIGHT.rotated(rotation) * RAIO
+		position = Vector2.RIGHT.rotated(rotation) * RAIO

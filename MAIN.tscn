@@ -3977,11 +3977,12 @@ texture_progress = ExtResource("50_j8dgi")
 position = Vector2(1.5, 1.5)
 shape = SubResource("RectangleShape2D_rf5wo")
 
-[node name="MOTOSSERRA" type="Node2D" parent="PLAYER 1/PLAYER 1" unique_id=895234620 node_paths=PackedStringArray("player1", "area", "sprite", "musica", "carregado")]
+[node name="MOTOSSERRA" type="Node2D" parent="PLAYER 1/PLAYER 1" unique_id=895234620 node_paths=PackedStringArray("player1", "JOYSTICK1", "area", "sprite", "musica", "carregado")]
 visible = false
 position = Vector2(163.33333, -15)
 script = ExtResource("15_g514o")
 player1 = NodePath("..")
+JOYSTICK1 = NodePath("../../../controls/JOYSTICK1")
 area = NodePath("Area2D")
 sprite = NodePath("MOTOSSERRA")
 musica = NodePath("../../../shoot4")
@@ -4019,7 +4020,7 @@ ENEMY = NodePath("../../../../PLAYER 2/PLAYER 2")
 position = Vector2(118.12497, -3.333313)
 shape = SubResource("RectangleShape2D_a8dnc")
 
-[node name="ARMA" type="Node2D" parent="PLAYER 1/PLAYER 1" unique_id=68379054 node_paths=PackedStringArray("spawn", "bullet", "bala", "sound", "ESPECIAL", "carregado")]
+[node name="ARMA" type="Node2D" parent="PLAYER 1/PLAYER 1" unique_id=68379054 node_paths=PackedStringArray("spawn", "bullet", "bala", "sound", "ESPECIAL", "carregado", "Player1")]
 visible = false
 position = Vector2(116.66669, 3.333332)
 script = ExtResource("19_ckkog")
@@ -4029,6 +4030,7 @@ bala = NodePath("../../../BULLET/Area2D")
 sound = NodePath("../../../shoot")
 ESPECIAL = NodePath("../../../arma especial")
 carregado = NodePath("arma2")
+Player1 = NodePath("..")
 
 [node name="arma" type="Sprite2D" parent="PLAYER 1/PLAYER 1/ARMA" unique_id=1797974616]
 position = Vector2(95, 3.3333225)
@@ -4068,12 +4070,13 @@ shape = SubResource("RectangleShape2D_a8dnc")
 [node name="SPAWN" type="Node2D" parent="PLAYER 1/PLAYER 1/ARMA" unique_id=1658301189]
 position = Vector2(183.33333, -28.333332)
 
-[node name="ESPADA" type="Node2D" parent="PLAYER 1/PLAYER 1" unique_id=942610654 node_paths=PackedStringArray("player1", "carregado")]
+[node name="ESPADA" type="Node2D" parent="PLAYER 1/PLAYER 1" unique_id=942610654 node_paths=PackedStringArray("player1", "carregado", "JOYSTICK1")]
 visible = false
 position = Vector2(163.33333, -15)
 script = ExtResource("18_uocqw")
 player1 = NodePath("..")
 carregado = NodePath("espada2")
+JOYSTICK1 = NodePath("../../../controls/JOYSTICK1")
 
 [node name="espada" type="Sprite2D" parent="PLAYER 1/PLAYER 1/ESPADA" unique_id=1390499880]
 position = Vector2(53.333332, 1.6666546)
@@ -4267,9 +4270,10 @@ stream = ExtResource("139_q3ttk")
 [node name="nota7" type="AudioStreamPlayer2D" parent="PLAYER 1/PLAYER 1/TECLADO" unique_id=474286720]
 stream = ExtResource("137_lor7d")
 
-[node name="KATANAS" type="Node2D" parent="PLAYER 1/PLAYER 1" unique_id=727216949]
+[node name="KATANAS" type="Node2D" parent="PLAYER 1/PLAYER 1" unique_id=727216949 node_paths=PackedStringArray("Player1")]
 position = Vector2(163.33333, -15)
 script = ExtResource("133_t06vq")
+Player1 = NodePath("..")
 
 [node name="sprite" type="Sprite2D" parent="PLAYER 1/PLAYER 1/KATANAS" unique_id=491371540]
 position = Vector2(-1.3332963, 11.000032)

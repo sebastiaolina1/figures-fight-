@@ -86,11 +86,8 @@ func _physics_process(delta: float) -> void:
 		jumps = 1
 	elif not is_on_floor() and jumps == 1:
 		jumps = 0
-	if not impulsionado:
-		var direction := Input.get_axis("ui_left2", "ui_right2")
-		if JOYSTICK2 != null and abs(JOYSTICK2.direcao.x) > 0.1:
-			direction = JOYSTICK2.direcao.x
-		velocity.x = direction * SPEED
+	if JOYSTICK2.direcao.length() > 0.1:
+		motosserra.rotation = JOYSTICK2.direcao.angle()
 	move_and_slide()
 
 func reset():

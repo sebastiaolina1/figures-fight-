@@ -89,22 +89,8 @@ func _physics_process(delta: float) -> void:
 	elif not is_on_floor() and jumps == 1:
 		jumps = 0
 	if not impulsionado:
-		var direction := Input.get_axis("ui_left", "ui_right")
-		if JOYSTICK1.direcao.x != 0:
-			direction = JOYSTICK1.direcao.x
-		if direction != 0:
-			if direction != ultima_direcao:
-				tempo_movimento = 0.0
-			tempo_movimento += delta
-			if tempo_movimento >= 0.2:
-				velocity.x = direction * SPEED
-			else:
-				velocity.x = 0
-			ultima_direcao = direction
-		else:
-			tempo_movimento = 0.0
-			ultima_direcao = 0
-			velocity.x = move_toward(velocity.x, 0, SPEED)
+		var direcao = JOYSTICK1.direcao
+		velocity.x = direcao.x * SPEED
 	move_and_slide()
 
 

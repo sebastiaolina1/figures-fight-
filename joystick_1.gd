@@ -23,6 +23,9 @@ func _gui_input(event):
 		centro.position = posicao_inicial + diferenca
 		direcao = diferenca / RAIO
 	if event is InputEventScreenTouch:
+		if not event.pressed and puxando:
+			Input.action_press("ui_accept")
+			Input.action_release("ui_accept")
 		puxando = event.pressed
 		if not puxando:
 			direcao = Vector2.ZERO
@@ -32,3 +35,24 @@ func _gui_input(event):
 		diferenca = diferenca.limit_length(RAIO)
 		centro.position = posicao_inicial + diferenca
 		direcao = diferenca / RAIO
+
+func _process(delta: float) -> void:
+	if direcao.x < -0.4:
+		Input.action_press("ui_left")
+	else:
+		Input.action_release("ui_left")
+
+	if direcao.x > 0.4:
+		Input.action_press("ui_right")
+	else:
+		Input.action_release("ui_right")
+	
+	if direcao.y < -0.4:
+		Input.action_press("ui_accept")
+	else:
+		Input.action_release("ui_accept")
+		
+	if direcao.y > 0.4:
+		Input.action_press("ui_down")
+	else:
+		Input.action_release("ui_down")
