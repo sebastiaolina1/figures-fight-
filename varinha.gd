@@ -12,18 +12,27 @@ var angulo_destino = 90.0
 @export var sprite_teleport : Sprite2D
 @export var sprite_escudo : Sprite2D
 @export var sprite_tiro : Sprite2D
+@export var especial_teleport : Node2D
 var tip = 1
 var time = 0
 var time2 =0
-var H = 1
+var H = randi_range(1,2)
 func _ready():
 	domo.hide()
+func especialteleport():
+	especial_teleport.global_position = spawn.global_position
+	especial_teleport.global_rotation = spawn.global_rotation
+	especial_teleport.show()
+	await get_tree().create_timer(0.8).timeout
+	especial_teleport.hide()
+	Player1.global_position = especial_teleport.global_position
+	H = randi_range(1,2)
 func especial():
 	time2= 0
 	domo_Area.monitoring = true
-	Player1.ivulnerabilidade(8)
+	Player1.ivulnerabilidade(5.5)
 	domo_Area.Show()
-	await  get_tree().create_timer(6).timeout
+	await  get_tree().create_timer(3.5).timeout
 	domo.hide()
 	await  get_tree().create_timer(0.3).timeout
 	domo.show()
@@ -38,17 +47,23 @@ func especial():
 	await  get_tree().create_timer(0.3).timeout
 	domo.hide()
 	domo_Area.monitoring = false
+	H = randi_range(1,2)
 func _process(delta):
 	if Input.is_action_just_pressed("especial") && time2 > 350 && Global.player1==9:
-		especial()
+		time2=0
+		if H == 1:especial()
+		if H == 2:especialteleport()
 	time+=1
 	time2+=1
 	if time2>350:
 		if H ==1:
-			sprite.hide()
 			sprite_escudo.show()
+		else:
+			sprite_escudo.hide()
+		if H ==2:
+			sprite_teleport.show()
+		else:
 			sprite_teleport.hide()
-			sprite_tiro.hide()
 	else:
 		sprite.show()
 		sprite_escudo.hide()

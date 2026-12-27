@@ -12,6 +12,7 @@ var angulo_destino = 90.0
 @export var sprite_teleport : Sprite2D
 @export var sprite_escudo : Sprite2D
 @export var sprite_tiro : Sprite2D
+@export var especial_teleport : Node2D
 var tip = 1
 var time = 0
 var H =1

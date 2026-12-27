@@ -185,6 +185,11 @@
 [ext_resource type="Script" uid="uid://c02r8xxksldlq" path="res://arrow.gd" id="163_d8icf"]
 [ext_resource type="Script" uid="uid://82t3814w4gqv" path="res://arrow_2.gd" id="165_tomwg"]
 [ext_resource type="AudioStream" uid="uid://b1r0evrvexr8m" path="res://SOUNDS/dennish18-arrow-wood-impact-146418.mp3" id="166_ck8gd"]
+[ext_resource type="Script" uid="uid://burr14savu7e3" path="res://teleport.gd" id="181_7p67c"]
+[ext_resource type="Texture2D" uid="uid://cfx7hjlpd0sm5" path="res://ASSETS/teleport orb.png" id="181_c7xyb"]
+[ext_resource type="Script" uid="uid://cgkoqkjxpclpe" path="res://dano.gd" id="181_y1vgd"]
+[ext_resource type="Script" uid="uid://diu1ab5f7vk0y" path="res://dano2.gd" id="183_onj1q"]
+[ext_resource type="Script" uid="uid://dcyiwi1suiu87" path="res://teleport_2.gd" id="184_nb615"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_q0ty2"]
 load_path = "res://.godot/imported/cloud pres.png-0999663f6577e7f8eadf2f00a1e967b8.ctex"
@@ -231,6 +236,9 @@ size = Vector2(360, 35)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6o50x"]
 size = Vector2(1152, 54)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_11ggo"]
+size = Vector2(69, 1225.0015)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5nayf"]
 size = Vector2(23.333618, 89.16666)
@@ -314,6 +322,12 @@ size = Vector2(34, 34)
 [sub_resource type="CircleShape2D" id="CircleShape2D_fxvr3"]
 radius = 242.73
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v4143"]
+size = Vector2(146, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h0fgo"]
+size = Vector2(154, 144)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_avqqc"]
 animations = [{
 "frames": [{
@@ -331,11 +345,8 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3igmh"]
 size = Vector2(133, 188)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_h0fgo"]
-size = Vector2(154, 144)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_v4143"]
-size = Vector2(146, 12)
+[sub_resource type="CircleShape2D" id="CircleShape2D_11ggo"]
+radius = 11.5
 
 [node name="MAIN" type="Node2D" unique_id=2046274540 node_paths=PackedStringArray("PLAYER1", "PLAYER2")]
 script = ExtResource("1_8he2f")
@@ -1081,6 +1092,7 @@ scale = Vector2(1.8, 0.7)
 texture = ExtResource("21_gj6u7")
 
 [node name="MAPA4" type="Node2D" parent="." unique_id=471223164]
+visible = false
 script = ExtResource("26_fbkyv")
 
 [node name="Sprite2D" type="Sprite2D" parent="MAPA4" unique_id=109484384]
@@ -1096,6 +1108,25 @@ freeze = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MAPA4/CHÃO" unique_id=1815270008]
 position = Vector2(573, 624)
 shape = SubResource("RectangleShape2D_6o50x")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="MAPA4" unique_id=1855280013]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MAPA4/RigidBody2D" unique_id=1888145303]
+position = Vector2(-36.5, 344.5)
+shape = SubResource("RectangleShape2D_11ggo")
+debug_color = Color(0, 0, 0, 0.41960785)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="MAPA4/RigidBody2D" unique_id=2035715752]
+position = Vector2(1187, 331)
+shape = SubResource("RectangleShape2D_11ggo")
+debug_color = Color(0, 0, 0, 0.41960785)
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="MAPA4/RigidBody2D" unique_id=1322648131]
+position = Vector2(560.48486, -32.061302)
+rotation = 1.5682927
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_11ggo")
+debug_color = Color(0, 0, 0, 0.41960785)
 
 [node name="BULLET" type="Node2D" parent="." unique_id=516725592]
 position = Vector2(2005, 254)
@@ -3895,7 +3926,7 @@ visible = false
 position = Vector2(-166.00005, 3.999939)
 rotation = 3.1415927
 script = ExtResource("58_47n3o")
-especiall = NodePath("../../../foice especial2")
+especiall = NodePath("../../../ESPECIALS/foice especial2")
 foice_especial = NodePath("espada2")
 carregado = NodePath("espada3")
 player2 = NodePath("..")
@@ -3970,7 +4001,7 @@ sound4 = NodePath("nota4")
 sound5 = NodePath("nota5")
 sound6 = NodePath("nota6")
 sound7 = NodePath("nota7")
-especialNode = NodePath("../../../teclado especial2")
+especialNode = NodePath("../../../ESPECIALS/teclado especial2")
 Player2 = NodePath("..")
 
 [node name="sprite" type="Sprite2D" parent="PLAYER 2/PLAYER 2/TECLADO" unique_id=1768194379]
@@ -4112,7 +4143,7 @@ position = Vector2(-94.00006, -4.000042)
 rotation = -3.1221647
 script = ExtResource("133_qh1an")
 spawn = NodePath("SPAWN")
-flecha = NodePath("../../../ARROW2")
+flecha = NodePath("../../../ESPECIALS/ARROW2")
 sound = NodePath("AudioStreamPlayer2D")
 bow1 = NodePath("arma")
 bow2 = NodePath("arma2")
@@ -4182,7 +4213,7 @@ position = Vector2(1.3333282, 0.66666794)
 stream = ExtResource("139_lfxk7")
 volume_db = -11.476
 
-[node name="VARINHA" type="Node2D" parent="PLAYER 2/PLAYER 2" unique_id=1946701641 node_paths=PackedStringArray("sound", "Player2", "domo", "domo_Area", "sprite", "sprite_teleport", "sprite_escudo", "sprite_tiro")]
+[node name="VARINHA" type="Node2D" parent="PLAYER 2/PLAYER 2" unique_id=1946701641 node_paths=PackedStringArray("sound", "Player2", "domo", "domo_Area", "sprite", "sprite_teleport", "sprite_escudo", "sprite_tiro", "especial_teleport")]
 position = Vector2(116.66669, 3.333332)
 script = ExtResource("139_fxvr3")
 sound = NodePath("../../../PLAYER 1/HIT")
@@ -4193,6 +4224,7 @@ sprite = NodePath("arma")
 sprite_teleport = NodePath("arma3")
 sprite_escudo = NodePath("arma2")
 sprite_tiro = NodePath("arma4")
+especial_teleport = NodePath("../../../ESPECIALS/teleport2")
 
 [node name="arma" type="Sprite2D" parent="PLAYER 2/PLAYER 2/VARINHA" unique_id=1651713800]
 position = Vector2(42.407837, -10.25878)
@@ -4482,7 +4514,7 @@ visible = false
 position = Vector2(116.66669, 3.333332)
 script = ExtResource("137_6owe0")
 spawn = NodePath("SPAWN")
-flecha = NodePath("../../../ARROW")
+flecha = NodePath("../../../ESPECIALS/ARROW")
 sound = NodePath("AudioStreamPlayer2D")
 bow1 = NodePath("arma")
 bow2 = NodePath("arma2")
@@ -4552,7 +4584,7 @@ position = Vector2(1.3333282, 0.66666794)
 stream = ExtResource("139_lfxk7")
 volume_db = -11.476
 
-[node name="VARINHA" type="Node2D" parent="PLAYER 1/PLAYER 1" unique_id=1215222637 node_paths=PackedStringArray("sound", "Player1", "domo", "domo_Area", "sprite", "sprite_teleport", "sprite_escudo", "sprite_tiro")]
+[node name="VARINHA" type="Node2D" parent="PLAYER 1/PLAYER 1" unique_id=1215222637 node_paths=PackedStringArray("sound", "Player1", "domo", "domo_Area", "sprite", "sprite_teleport", "sprite_escudo", "sprite_tiro", "especial_teleport")]
 position = Vector2(116.66669, 3.333332)
 script = ExtResource("144_byrew")
 sound = NodePath("../../HIT")
@@ -4563,6 +4595,7 @@ sprite = NodePath("arma")
 sprite_teleport = NodePath("arma3")
 sprite_escudo = NodePath("arma2")
 sprite_tiro = NodePath("arma4")
+especial_teleport = NodePath("../../../ESPECIALS/teleport")
 
 [node name="arma" type="Sprite2D" parent="PLAYER 1/PLAYER 1/VARINHA" unique_id=1792220575]
 position = Vector2(42.407837, -10.25878)
@@ -4672,7 +4705,7 @@ texture = ExtResource("22_yojje")
 visible = false
 position = Vector2(163.33333, -15)
 script = ExtResource("64_hmch6")
-especiall = NodePath("../../../foice especial")
+especiall = NodePath("../../../ESPECIALS/foice especial")
 foice_especial = NodePath("espada2")
 carregado = NodePath("espada3")
 player1 = NodePath("..")
@@ -4743,7 +4776,7 @@ carregado = NodePath("sprite2")
 nota = NodePath("../../../NOTA")
 nota2 = NodePath("../../../NOTA2")
 Player1 = NodePath("..")
-especialNode = NodePath("../../../teclado especial")
+especialNode = NodePath("../../../ESPECIALS/teclado especial")
 sound1 = NodePath("nota1")
 sound2 = NodePath("nota2")
 sound3 = NodePath("nota3")
@@ -4926,199 +4959,247 @@ stream = ExtResource("94_80c3y")
 autoplay = true
 parameters/looping = true
 
-[node name="foice especial" type="Area2D" parent="." unique_id=1928930814 node_paths=PackedStringArray("seguir", "destino")]
-position = Vector2(-677, 133)
-script = ExtResource("110_avqqc")
-seguir = NodePath("../PLAYER 2/PLAYER 2/COLISSION")
-destino = NodePath("../PLAYER 1/PLAYER 1/FOICE/Area2D")
+[node name="ESPECIALS" type="Node2D" parent="." unique_id=558896854]
+position = Vector2(560.48486, -32.061302)
+rotation = 1.5682927
+scale = Vector2(0.9999999, 0.9999999)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="foice especial" unique_id=867202240]
-scale = Vector2(0.4, 0.4)
-sprite_frames = SubResource("SpriteFrames_avqqc")
-frame_progress = 0.78800505
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="foice especial" unique_id=1792621709]
-position = Vector2(-0.5, -4)
-scale = Vector2(0.4, 0.4)
-shape = SubResource("RectangleShape2D_3igmh")
-
-[node name="foice especial2" type="Area2D" parent="." unique_id=68292603 node_paths=PackedStringArray("seguir", "destino")]
-position = Vector2(-677, 133)
-script = ExtResource("113_3igmh")
-seguir = NodePath("../PLAYER 1/PLAYER 1/COLISSION")
-destino = NodePath("../PLAYER 2/PLAYER 2/FOICE/Area2D")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="foice especial2" unique_id=546279724]
-scale = Vector2(0.4, 0.4)
-sprite_frames = SubResource("SpriteFrames_avqqc")
-frame_progress = 0.5110996
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="foice especial2" unique_id=1694542207]
-position = Vector2(-0.5, -4)
-scale = Vector2(0.4, 0.4)
-shape = SubResource("RectangleShape2D_3igmh")
-
-[node name="teclado especial2" type="Node2D" parent="." unique_id=310625763]
-position = Vector2(1728, 841)
-scale = Vector2(0.5, 0.5)
-script = ExtResource("154_q8tr0")
-
-[node name="NOTAS" type="Area2D" parent="teclado especial2" unique_id=816500786 node_paths=PackedStringArray("seguir")]
-visible = false
-script = ExtResource("155_fwolu")
-seguir = NodePath("../../PLAYER 1/PLAYER 1")
-
-[node name="Sprite2D" type="Sprite2D" parent="teclado especial2/NOTAS" unique_id=1396425749]
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("25_ei2v5")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="teclado especial2/NOTAS" unique_id=2139028850]
-position = Vector2(-1, 0)
-shape = SubResource("RectangleShape2D_h0fgo")
-
-[node name="NOTAS3" type="Area2D" parent="teclado especial2" unique_id=832888031 node_paths=PackedStringArray("seguir")]
-visible = false
-position = Vector2(0, 288)
-script = ExtResource("156_oopkx")
-seguir = NodePath("../../PLAYER 1/PLAYER 1")
-
-[node name="Sprite2D" type="Sprite2D" parent="teclado especial2/NOTAS3" unique_id=300711780]
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("25_ei2v5")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="teclado especial2/NOTAS3" unique_id=522317883]
-position = Vector2(-1, 0)
-shape = SubResource("RectangleShape2D_h0fgo")
-
-[node name="NOTAS2" type="Area2D" parent="teclado especial2" unique_id=1547372950 node_paths=PackedStringArray("seguir")]
-visible = false
-position = Vector2(-158, 140)
-script = ExtResource("157_oq3hg")
-seguir = NodePath("../../PLAYER 1/PLAYER 1")
-
-[node name="Sprite2D" type="Sprite2D" parent="teclado especial2/NOTAS2" unique_id=958759589]
-position = Vector2(0, 1.1920929e-07)
-scale = Vector2(0.059, 0.059)
-texture = ExtResource("38_1qt52")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="teclado especial2/NOTAS2" unique_id=1698736736]
-position = Vector2(-1, 0)
-shape = SubResource("RectangleShape2D_h0fgo")
-
-[node name="NOTAS4" type="Area2D" parent="teclado especial2" unique_id=1151063400 node_paths=PackedStringArray("seguir")]
-visible = false
-position = Vector2(158, 146)
-script = ExtResource("158_lqnn3")
-seguir = NodePath("../../PLAYER 1/PLAYER 1")
-
-[node name="Sprite2D" type="Sprite2D" parent="teclado especial2/NOTAS4" unique_id=49036528]
-position = Vector2(0, 1.1920929e-07)
-scale = Vector2(0.059, 0.059)
-texture = ExtResource("38_1qt52")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="teclado especial2/NOTAS4" unique_id=809435820]
-position = Vector2(-1, 0)
-shape = SubResource("RectangleShape2D_h0fgo")
-
-[node name="teclado especial" type="Node2D" parent="." unique_id=871464774]
-position = Vector2(1728, 841)
-scale = Vector2(0.5, 0.5)
-script = ExtResource("154_ypjwu")
-
-[node name="NOTAS" type="Area2D" parent="teclado especial" unique_id=139543460 node_paths=PackedStringArray("seguir")]
-visible = false
-script = ExtResource("155_yqh2f")
-seguir = NodePath("../../PLAYER 2/PLAYER 2")
-
-[node name="Sprite2D" type="Sprite2D" parent="teclado especial/NOTAS" unique_id=682601548]
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("25_ei2v5")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="teclado especial/NOTAS" unique_id=1155892480]
-position = Vector2(-1, 0)
-shape = SubResource("RectangleShape2D_h0fgo")
-
-[node name="NOTAS3" type="Area2D" parent="teclado especial" unique_id=941418759 node_paths=PackedStringArray("seguir")]
-visible = false
-position = Vector2(0, 288)
-script = ExtResource("156_57d1l")
-seguir = NodePath("../../PLAYER 2/PLAYER 2")
-
-[node name="Sprite2D" type="Sprite2D" parent="teclado especial/NOTAS3" unique_id=1745070435]
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("25_ei2v5")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="teclado especial/NOTAS3" unique_id=484714337]
-position = Vector2(-1, 0)
-shape = SubResource("RectangleShape2D_h0fgo")
-
-[node name="NOTAS2" type="Area2D" parent="teclado especial" unique_id=836869459 node_paths=PackedStringArray("seguir")]
-visible = false
-position = Vector2(-158, 140)
-script = ExtResource("157_6owe0")
-seguir = NodePath("../../PLAYER 2/PLAYER 2")
-
-[node name="Sprite2D" type="Sprite2D" parent="teclado especial/NOTAS2" unique_id=232538257]
-position = Vector2(0, 1.1920929e-07)
-scale = Vector2(0.059, 0.059)
-texture = ExtResource("38_1qt52")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="teclado especial/NOTAS2" unique_id=1766478930]
-position = Vector2(-1, 0)
-shape = SubResource("RectangleShape2D_h0fgo")
-
-[node name="NOTAS4" type="Area2D" parent="teclado especial" unique_id=2018933622 node_paths=PackedStringArray("seguir")]
-visible = false
-position = Vector2(158, 146)
-script = ExtResource("158_v4143")
-seguir = NodePath("../../PLAYER 2/PLAYER 2")
-
-[node name="Sprite2D" type="Sprite2D" parent="teclado especial/NOTAS4" unique_id=815446376]
-position = Vector2(0, 1.1920929e-07)
-scale = Vector2(0.059, 0.059)
-texture = ExtResource("38_1qt52")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="teclado especial/NOTAS4" unique_id=426686654]
-position = Vector2(-1, 0)
-shape = SubResource("RectangleShape2D_h0fgo")
-
-[node name="ARROW" type="Area2D" parent="." unique_id=281096808 node_paths=PackedStringArray("sound")]
-position = Vector2(-360, 1279)
-scale = Vector2(0.5, 0.5)
-gravity_point_center = Vector2(0, 10)
-gravity_direction = Vector2(0, 10)
-script = ExtResource("163_d8icf")
-sound = NodePath("IMPACTO")
-
-[node name="Sprite2D" type="Sprite2D" parent="ARROW" unique_id=1212113640]
-position = Vector2(72, 14)
-texture = ExtResource("71_57d1l")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ARROW" unique_id=1481778011]
-position = Vector2(75, 0)
-shape = SubResource("RectangleShape2D_v4143")
-
-[node name="IMPACTO" type="AudioStreamPlayer2D" parent="ARROW" unique_id=608829057]
-stream = ExtResource("166_ck8gd")
-
-[node name="ARROW2" type="Area2D" parent="." unique_id=1553564008 node_paths=PackedStringArray("sound")]
-position = Vector2(-661, 1199)
-scale = Vector2(0.5, 0.5)
+[node name="ARROW2" type="Area2D" parent="ESPECIALS" unique_id=1553564008 node_paths=PackedStringArray("sound")]
+position = Vector2(1227.9995, 1224.5634)
+rotation = -1.5682927
+scale = Vector2(0.50000006, 0.50000006)
 gravity_point_center = Vector2(0, 10)
 gravity_direction = Vector2(0, 10)
 script = ExtResource("165_tomwg")
 sound = NodePath("IMPACTO")
 
-[node name="Sprite2D" type="Sprite2D" parent="ARROW2" unique_id=500740413]
+[node name="Sprite2D" type="Sprite2D" parent="ESPECIALS/ARROW2" unique_id=500740413]
 position = Vector2(72, 14)
 texture = ExtResource("71_57d1l")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ARROW2" unique_id=1618239227]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ESPECIALS/ARROW2" unique_id=1618239227]
 position = Vector2(75, 0)
 shape = SubResource("RectangleShape2D_v4143")
 
-[node name="IMPACTO" type="AudioStreamPlayer2D" parent="ARROW2" unique_id=1065828894]
+[node name="IMPACTO" type="AudioStreamPlayer2D" parent="ESPECIALS/ARROW2" unique_id=1065828894]
 stream = ExtResource("166_ck8gd")
+
+[node name="ARROW" type="Area2D" parent="ESPECIALS" unique_id=281096808 node_paths=PackedStringArray("sound")]
+position = Vector2(1308.7529, 923.7645)
+rotation = -1.5682927
+scale = Vector2(0.50000006, 0.50000006)
+gravity_point_center = Vector2(0, 10)
+gravity_direction = Vector2(0, 10)
+script = ExtResource("163_d8icf")
+sound = NodePath("IMPACTO")
+
+[node name="Sprite2D" type="Sprite2D" parent="ESPECIALS/ARROW" unique_id=1212113640]
+position = Vector2(72, 14)
+texture = ExtResource("71_57d1l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ESPECIALS/ARROW" unique_id=1481778011]
+position = Vector2(75, 0)
+shape = SubResource("RectangleShape2D_v4143")
+
+[node name="IMPACTO" type="AudioStreamPlayer2D" parent="ESPECIALS/ARROW" unique_id=608829057]
+stream = ExtResource("166_ck8gd")
+
+[node name="teclado especial" type="Node2D" parent="ESPECIALS" unique_id=871464774]
+position = Vector2(875.9816, -1165.3259)
+rotation = -1.5682927
+scale = Vector2(0.50000006, 0.50000006)
+script = ExtResource("154_ypjwu")
+
+[node name="NOTAS" type="Area2D" parent="ESPECIALS/teclado especial" unique_id=139543460 node_paths=PackedStringArray("seguir")]
+visible = false
+script = ExtResource("155_yqh2f")
+seguir = NodePath("../../../PLAYER 2/PLAYER 2")
+
+[node name="Sprite2D" type="Sprite2D" parent="ESPECIALS/teclado especial/NOTAS" unique_id=682601548]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("25_ei2v5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ESPECIALS/teclado especial/NOTAS" unique_id=1155892480]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_h0fgo")
+
+[node name="NOTAS3" type="Area2D" parent="ESPECIALS/teclado especial" unique_id=941418759 node_paths=PackedStringArray("seguir")]
+visible = false
+position = Vector2(0, 288)
+script = ExtResource("156_57d1l")
+seguir = NodePath("../../../PLAYER 2/PLAYER 2")
+
+[node name="Sprite2D" type="Sprite2D" parent="ESPECIALS/teclado especial/NOTAS3" unique_id=1745070435]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("25_ei2v5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ESPECIALS/teclado especial/NOTAS3" unique_id=484714337]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_h0fgo")
+
+[node name="NOTAS2" type="Area2D" parent="ESPECIALS/teclado especial" unique_id=836869459 node_paths=PackedStringArray("seguir")]
+visible = false
+position = Vector2(-158, 140)
+script = ExtResource("157_6owe0")
+seguir = NodePath("../../../PLAYER 2/PLAYER 2")
+
+[node name="Sprite2D" type="Sprite2D" parent="ESPECIALS/teclado especial/NOTAS2" unique_id=232538257]
+position = Vector2(0, 1.1920929e-07)
+scale = Vector2(0.059, 0.059)
+texture = ExtResource("38_1qt52")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ESPECIALS/teclado especial/NOTAS2" unique_id=1766478930]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_h0fgo")
+
+[node name="NOTAS4" type="Area2D" parent="ESPECIALS/teclado especial" unique_id=2018933622 node_paths=PackedStringArray("seguir")]
+visible = false
+position = Vector2(158, 146)
+script = ExtResource("158_v4143")
+seguir = NodePath("../../../PLAYER 2/PLAYER 2")
+
+[node name="Sprite2D" type="Sprite2D" parent="ESPECIALS/teclado especial/NOTAS4" unique_id=815446376]
+position = Vector2(0, 1.1920929e-07)
+scale = Vector2(0.059, 0.059)
+texture = ExtResource("38_1qt52")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ESPECIALS/teclado especial/NOTAS4" unique_id=426686654]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_h0fgo")
+
+[node name="teclado especial2" type="Node2D" parent="ESPECIALS" unique_id=310625763]
+position = Vector2(875.9816, -1165.3259)
+rotation = -1.5682927
+scale = Vector2(0.50000006, 0.50000006)
+script = ExtResource("154_q8tr0")
+
+[node name="NOTAS" type="Area2D" parent="ESPECIALS/teclado especial2" unique_id=816500786 node_paths=PackedStringArray("seguir")]
+visible = false
+script = ExtResource("155_fwolu")
+seguir = NodePath("../../../PLAYER 1/PLAYER 1")
+
+[node name="Sprite2D" type="Sprite2D" parent="ESPECIALS/teclado especial2/NOTAS" unique_id=1396425749]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("25_ei2v5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ESPECIALS/teclado especial2/NOTAS" unique_id=2139028850]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_h0fgo")
+
+[node name="NOTAS3" type="Area2D" parent="ESPECIALS/teclado especial2" unique_id=832888031 node_paths=PackedStringArray("seguir")]
+visible = false
+position = Vector2(0, 288)
+script = ExtResource("156_oopkx")
+seguir = NodePath("../../../PLAYER 1/PLAYER 1")
+
+[node name="Sprite2D" type="Sprite2D" parent="ESPECIALS/teclado especial2/NOTAS3" unique_id=300711780]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("25_ei2v5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ESPECIALS/teclado especial2/NOTAS3" unique_id=522317883]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_h0fgo")
+
+[node name="NOTAS2" type="Area2D" parent="ESPECIALS/teclado especial2" unique_id=1547372950 node_paths=PackedStringArray("seguir")]
+visible = false
+position = Vector2(-158, 140)
+script = ExtResource("157_oq3hg")
+seguir = NodePath("../../../PLAYER 1/PLAYER 1")
+
+[node name="Sprite2D" type="Sprite2D" parent="ESPECIALS/teclado especial2/NOTAS2" unique_id=958759589]
+position = Vector2(0, 1.1920929e-07)
+scale = Vector2(0.059, 0.059)
+texture = ExtResource("38_1qt52")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ESPECIALS/teclado especial2/NOTAS2" unique_id=1698736736]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_h0fgo")
+
+[node name="NOTAS4" type="Area2D" parent="ESPECIALS/teclado especial2" unique_id=1151063400 node_paths=PackedStringArray("seguir")]
+visible = false
+position = Vector2(158, 146)
+script = ExtResource("158_lqnn3")
+seguir = NodePath("../../../PLAYER 1/PLAYER 1")
+
+[node name="Sprite2D" type="Sprite2D" parent="ESPECIALS/teclado especial2/NOTAS4" unique_id=49036528]
+position = Vector2(0, 1.1920929e-07)
+scale = Vector2(0.059, 0.059)
+texture = ExtResource("38_1qt52")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ESPECIALS/teclado especial2/NOTAS4" unique_id=809435820]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_h0fgo")
+
+[node name="foice especial2" type="Area2D" parent="ESPECIALS" unique_id=68292603 node_paths=PackedStringArray("seguir", "destino")]
+position = Vector2(161.96266, 1237.8944)
+rotation = -1.5682927
+scale = Vector2(1.0000001, 1.0000001)
+script = ExtResource("113_3igmh")
+seguir = NodePath("../../PLAYER 1/PLAYER 1/COLISSION")
+destino = NodePath("../../PLAYER 2/PLAYER 2/FOICE/Area2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="ESPECIALS/foice especial2" unique_id=546279724]
+scale = Vector2(0.4, 0.4)
+sprite_frames = SubResource("SpriteFrames_avqqc")
+frame_progress = 0.5110996
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ESPECIALS/foice especial2" unique_id=1694542207]
+position = Vector2(-0.5, -4)
+scale = Vector2(0.4, 0.4)
+shape = SubResource("RectangleShape2D_3igmh")
+
+[node name="foice especial" type="Area2D" parent="ESPECIALS" unique_id=1928930814 node_paths=PackedStringArray("seguir", "destino")]
+position = Vector2(161.96266, 1237.8944)
+rotation = -1.5682927
+scale = Vector2(1.0000001, 1.0000001)
+script = ExtResource("110_avqqc")
+seguir = NodePath("../../PLAYER 2/PLAYER 2/COLISSION")
+destino = NodePath("../../PLAYER 1/PLAYER 1/FOICE/Area2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="ESPECIALS/foice especial" unique_id=867202240]
+scale = Vector2(0.4, 0.4)
+sprite_frames = SubResource("SpriteFrames_avqqc")
+frame_progress = 0.78800505
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ESPECIALS/foice especial" unique_id=1792621709]
+position = Vector2(-0.5, -4)
+scale = Vector2(0.4, 0.4)
+shape = SubResource("RectangleShape2D_3igmh")
+
+[node name="teleport" type="Node2D" parent="ESPECIALS" unique_id=2063220483]
+position = Vector2(484.4084, 1459.7023)
+script = ExtResource("181_7p67c")
+
+[node name="dano" type="Area2D" parent="ESPECIALS/teleport" unique_id=1406372369]
+scale = Vector2(1.0000001, 1.0000001)
+script = ExtResource("181_y1vgd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ESPECIALS/teleport/dano" unique_id=1064098797]
+position = Vector2(1.9999936, 0.0050072074)
+shape = SubResource("CircleShape2D_11ggo")
+
+[node name="Sprite2D" type="Sprite2D" parent="ESPECIALS/teleport" unique_id=523912794]
+position = Vector2(2.9999914, 0.0075109005)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("181_c7xyb")
+
+[node name="teleport2" type="Node2D" parent="ESPECIALS" unique_id=77074052]
+position = Vector2(483.2156, 1536.6996)
+script = ExtResource("184_nb615")
+
+[node name="dano" type="Area2D" parent="ESPECIALS/teleport2" unique_id=1381794894]
+position = Vector2(0.9999969, 0.0025035872)
+scale = Vector2(1.0000001, 1.0000001)
+script = ExtResource("183_onj1q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ESPECIALS/teleport2/dano" unique_id=402211466]
+position = Vector2(0.9974932, 1.0025004)
+shape = SubResource("CircleShape2D_11ggo")
+
+[node name="Sprite2D" type="Sprite2D" parent="ESPECIALS/teleport2" unique_id=144318757]
+position = Vector2(2.9999914, 0.0075109005)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("181_c7xyb")
 
 [node name="controls" type="CanvasLayer" parent="." unique_id=459655029 node_paths=PackedStringArray("player1")]
 visible = false
@@ -5311,15 +5392,17 @@ texture = ExtResource("156_314x1")
 [connection signal="body_entered" from="PLAYER 1/PLAYER 1/TECLADO/Area2D" to="PLAYER 1/PLAYER 1/TECLADO/Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="PLAYER 1/PLAYER 1/KATANAS/Area2D" to="PLAYER 1/PLAYER 1/KATANAS/Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="PLAYER 1/PLAYER 1/ESCUDO" to="PLAYER 1/PLAYER 1/ESCUDO" method="_on_body_entered"]
-[connection signal="body_entered" from="foice especial" to="foice especial" method="_on_body_entered"]
-[connection signal="body_entered" from="foice especial2" to="foice especial2" method="_on_body_entered"]
-[connection signal="body_entered" from="teclado especial2/NOTAS" to="teclado especial2/NOTAS" method="_on_body_entered"]
-[connection signal="body_entered" from="teclado especial2/NOTAS3" to="teclado especial2/NOTAS3" method="_on_body_entered"]
-[connection signal="body_entered" from="teclado especial2/NOTAS2" to="teclado especial2/NOTAS2" method="_on_body_entered"]
-[connection signal="body_entered" from="teclado especial2/NOTAS4" to="teclado especial2/NOTAS4" method="_on_body_entered"]
-[connection signal="body_entered" from="teclado especial/NOTAS" to="teclado especial/NOTAS" method="_on_body_entered"]
-[connection signal="body_entered" from="teclado especial/NOTAS3" to="teclado especial/NOTAS3" method="_on_body_entered"]
-[connection signal="body_entered" from="teclado especial/NOTAS2" to="teclado especial/NOTAS2" method="_on_body_entered"]
-[connection signal="body_entered" from="teclado especial/NOTAS4" to="teclado especial/NOTAS4" method="_on_body_entered"]
-[connection signal="body_entered" from="ARROW" to="ARROW" method="_on_body_entered"]
-[connection signal="body_entered" from="ARROW2" to="ARROW2" method="_on_body_entered"]
+[connection signal="body_entered" from="ESPECIALS/ARROW2" to="ESPECIALS/ARROW2" method="_on_body_entered"]
+[connection signal="body_entered" from="ESPECIALS/ARROW" to="ESPECIALS/ARROW" method="_on_body_entered"]
+[connection signal="body_entered" from="ESPECIALS/teclado especial/NOTAS" to="ESPECIALS/teclado especial/NOTAS" method="_on_body_entered"]
+[connection signal="body_entered" from="ESPECIALS/teclado especial/NOTAS3" to="ESPECIALS/teclado especial/NOTAS3" method="_on_body_entered"]
+[connection signal="body_entered" from="ESPECIALS/teclado especial/NOTAS2" to="ESPECIALS/teclado especial/NOTAS2" method="_on_body_entered"]
+[connection signal="body_entered" from="ESPECIALS/teclado especial/NOTAS4" to="ESPECIALS/teclado especial/NOTAS4" method="_on_body_entered"]
+[connection signal="body_entered" from="ESPECIALS/teclado especial2/NOTAS" to="ESPECIALS/teclado especial2/NOTAS" method="_on_body_entered"]
+[connection signal="body_entered" from="ESPECIALS/teclado especial2/NOTAS3" to="ESPECIALS/teclado especial2/NOTAS3" method="_on_body_entered"]
+[connection signal="body_entered" from="ESPECIALS/teclado especial2/NOTAS2" to="ESPECIALS/teclado especial2/NOTAS2" method="_on_body_entered"]
+[connection signal="body_entered" from="ESPECIALS/teclado especial2/NOTAS4" to="ESPECIALS/teclado especial2/NOTAS4" method="_on_body_entered"]
+[connection signal="body_entered" from="ESPECIALS/foice especial2" to="ESPECIALS/foice especial2" method="_on_body_entered"]
+[connection signal="body_entered" from="ESPECIALS/foice especial" to="ESPECIALS/foice especial" method="_on_body_entered"]
+[connection signal="body_entered" from="ESPECIALS/teleport/dano" to="ESPECIALS/teleport/dano" method="_on_body_entered"]
+[connection signal="body_entered" from="ESPECIALS/teleport2/dano" to="ESPECIALS/teleport2/dano" method="_on_body_entered"]

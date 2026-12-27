@@ -18,18 +18,24 @@ func _gui_input(event):
 			if not puxando:
 				direcao = Vector2.ZERO
 				centro.position = posicao_inicial
+				Input.action_press("especial")
+				await get_tree().process_frame
+				Input.action_release("especial")
+				print("soltou")
 	if event is InputEventMouseMotion and puxando:
 		var diferenca = event.position-posicao_inicial
 		diferenca = diferenca.limit_length(RAIO)
 		centro.position = posicao_inicial+diferenca
 		direcao = diferenca/RAIO
 	if event is InputEventScreenTouch:
-		if event.pressed and toque_id==1:
+		if event.pressed and toque_id==-1:
 			toque_id = event.index
 			puxando = true
-		elif not event.pressed() and event.index == toque_id:
+		elif not event.pressed and event.index == toque_id:
 			Input.action_press("especial")
+			await get_tree().process_frame
 			Input.action_release("especial")
+			print("soltou")
 			toque_id = -1
 			puxando = false
 			direcao = Vector2.ZERO
