@@ -18,7 +18,7 @@ func _process(_delta):
 	if map >=5:
 		map = 1
 	if map <=0:
-		map = 3
+		map = 4
 	if map==1:
 		Skymap.show()
 		Global.map = 1

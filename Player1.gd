@@ -44,6 +44,9 @@ var dan = 5
 @export var SPRITE3handf : Sprite2D
 @export var katana : Node2D
 @export var katana_Area : Area2D
+@export var varinha : Node2D
+@export var varinha_Area : Area2D
+@export var SPRITE3handv : Sprite2D
 var one = 0
 var two = 0
 var X
@@ -183,7 +186,7 @@ func tool(t):
 	else:
 		SMILE.hide()
 	if t == 1:
-		t = randi_range(2, 8)
+		t = randi_range(2, 9)
 		Global.player1 = t
 	if t == 3:
 		if Global.color1 == 2:
@@ -203,6 +206,8 @@ func tool(t):
 		katana.hide()
 		katana_Area.monitoring = false
 		arco.hide()
+		varinha_Area.monitoring = false
+		varinha.hide()
 	if t == 2:
 		if Global.color1 == 2:
 			SPRITE3handm.show()
@@ -221,6 +226,8 @@ func tool(t):
 		katana.hide()
 		katana_Area.monitoring = false
 		arco.hide()
+		varinha_Area.monitoring = false
+		varinha.hide()
 	if t == 4:
 		if Global.color1 == 2:
 			SPRITE3hand.show()
@@ -239,6 +246,8 @@ func tool(t):
 		katana.hide()
 		katana_Area.monitoring = false
 		arco.hide()
+		varinha_Area.monitoring = false
+		varinha.hide()
 	if t == 5:
 		if Global.color1 == 2:
 			SPRITE3handf.show()
@@ -257,6 +266,8 @@ func tool(t):
 		katana.hide()
 		katana_Area.monitoring = false
 		arco.hide()
+		varinha_Area.monitoring = false
+		varinha.hide()
 	if t == 6:
 		if Global.color1 == 2:
 			SPRITE3handt.show()
@@ -275,6 +286,8 @@ func tool(t):
 		katana.hide()
 		katana_Area.monitoring = false
 		arco.hide()
+		varinha_Area.monitoring = false
+		varinha.hide()
 	if t == 7:
 		if Global.color1 == 2:
 			SPRITE3handk.show()
@@ -293,12 +306,36 @@ func tool(t):
 		motosserra_Area.monitoring = false
 		espada_Area.monitoring = false
 		arco.hide()
+		varinha_Area.monitoring = false
+		varinha.hide()
 	if t == 8:
 		if Global.color1 == 2:
 			SPRITE3handa.show()
 		else:
 			SPRITE3handa.hide()
 		arco.show()
+		katana.hide()
+		katana_Area.monitoring = false
+		teclado.hide()
+		teclado_Area.monitoring = false
+		foice.hide()
+		foice_Area.monitoring = false
+		arma.hide()
+		arma_Area.monitoring = false
+		motosserra.hide()
+		espada.hide()
+		motosserra_Area.monitoring = false
+		espada_Area.monitoring = false
+		varinha_Area.monitoring = false
+		varinha.hide()
+	if t == 9:
+		if Global.color1 == 2:
+			SPRITE3handv.show()
+		else:
+			SPRITE3handv.hide()
+		varinha_Area.monitoring = true
+		varinha.show()
+		arco.hide()
 		katana.hide()
 		katana_Area.monitoring = false
 		teclado.hide()
