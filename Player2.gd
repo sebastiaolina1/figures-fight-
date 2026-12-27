@@ -44,12 +44,11 @@ var dan = 5
 @export var SPRITE3handt : Sprite2D
 var X
 var Y
-
 var tempo_pulo = 0.0
 var pulou = false
 var tempo_movimento = 0.0
 var ultima_direcao = 0
-
+var ivulneravel = false
 
 func _ready():
 	tool(Global.player2)
@@ -118,9 +117,10 @@ func efeito_dano():
 		SPRITE2.hide()
 
 func dano(x):
+	if ivulneravel == true:
+		return
 	HIT.play()
 	vida -= x
-
 	if vida <= 0:
 		vida = 100
 		print("morreu 2")
@@ -343,3 +343,7 @@ func impulso(direcao: Vector2):
 	velocity = direcao.normalized() * 600
 	await get_tree().create_timer(0.4).timeout
 	impulsionado = false
+func ivulnerabilidade(h):
+	ivulneravel = true
+	await get_tree().create_timer(h).timeout
+	ivulneravel = false

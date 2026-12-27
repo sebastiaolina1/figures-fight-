@@ -137,6 +137,8 @@
 [ext_resource type="Texture2D" uid="uid://d2bd7bohoet5m" path="res://ASSETS/foice carregada.png" id="101_ftpt8"]
 [ext_resource type="Script" uid="uid://5bn7as1aahpc" path="res://teclado2.gd" id="101_x5xoh"]
 [ext_resource type="Script" uid="uid://hya38fnrhj7a" path="res://areateclado2.gd" id="103_ei2v5"]
+[ext_resource type="Texture2D" uid="uid://dk26eo653kdfm" path="res://ASSETS/domo.png" id="107_7tssy"]
+[ext_resource type="Script" uid="uid://dji8esc6q1ovg" path="res://escudo.gd" id="107_v5pot"]
 [ext_resource type="Texture2D" uid="uid://chiqocjirvx7u" path="res://ASSETS/spirito2.png" id="110_2hjv5"]
 [ext_resource type="Script" uid="uid://bcn8px68xew2g" path="res://foice_especial.gd" id="110_avqqc"]
 [ext_resource type="Texture2D" uid="uid://6fybfsnr88rs" path="res://ASSETS/spirito.png" id="111_3lhk4"]
@@ -161,6 +163,9 @@
 [ext_resource type="Script" uid="uid://b1k1h0h2gg2fr" path="res://areavarinha2.gd" id="140_7tssy"]
 [ext_resource type="Script" uid="uid://c0yu6qqe0p4l7" path="res://varinha.gd" id="144_byrew"]
 [ext_resource type="Script" uid="uid://c7jtmlqp0l18i" path="res://areavarinha.gd" id="145_yllkt"]
+[ext_resource type="Texture2D" uid="uid://bhvxtfw0dqsm8" path="res://ASSETS/varinha_escudo.png" id="149_11ggo"]
+[ext_resource type="Texture2D" uid="uid://msl0bg73u8tv" path="res://ASSETS/varinha_teleport.png" id="150_c7xyb"]
+[ext_resource type="Texture2D" uid="uid://be3wup2wku04i" path="res://ASSETS/varinha_tiro.png" id="151_y1vgd"]
 [ext_resource type="Script" uid="uid://c1mea00j7swy3" path="res://controls.gd" id="154_fwolu"]
 [ext_resource type="Script" uid="uid://da2iv76fk582w" path="res://joystick_1.gd" id="154_q3ttk"]
 [ext_resource type="Script" uid="uid://d18s6bo74okhf" path="res://teclado_especial_2.gd" id="154_q8tr0"]
@@ -176,6 +181,7 @@
 [ext_resource type="Script" uid="uid://cy1vdiluppd6n" path="res://notas44.gd" id="158_lqnn3"]
 [ext_resource type="Script" uid="uid://dy5coi4bdqg1f" path="res://notas_4.gd" id="158_v4143"]
 [ext_resource type="Texture2D" uid="uid://davhk77k1li1m" path="res://ASSETS/joystik centro.png" id="159_oq3hg"]
+[ext_resource type="Script" uid="uid://bhsmv8rdunfxp" path="res://escudo2.gd" id="160_yt3ra"]
 [ext_resource type="Script" uid="uid://c02r8xxksldlq" path="res://arrow.gd" id="163_d8icf"]
 [ext_resource type="Script" uid="uid://82t3814w4gqv" path="res://arrow_2.gd" id="165_tomwg"]
 [ext_resource type="AudioStream" uid="uid://b1r0evrvexr8m" path="res://SOUNDS/dennish18-arrow-wood-impact-146418.mp3" id="166_ck8gd"]
@@ -304,6 +310,9 @@ gravity = Vector3(0, 98, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_brfp5"]
 size = Vector2(34, 34)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fxvr3"]
+radius = 242.73
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_avqqc"]
 animations = [{
@@ -1072,7 +1081,6 @@ scale = Vector2(1.8, 0.7)
 texture = ExtResource("21_gj6u7")
 
 [node name="MAPA4" type="Node2D" parent="." unique_id=471223164]
-visible = false
 script = ExtResource("26_fbkyv")
 
 [node name="Sprite2D" type="Sprite2D" parent="MAPA4" unique_id=109484384]
@@ -4174,17 +4182,47 @@ position = Vector2(1.3333282, 0.66666794)
 stream = ExtResource("139_lfxk7")
 volume_db = -11.476
 
-[node name="VARINHA" type="Node2D" parent="PLAYER 2/PLAYER 2" unique_id=1946701641 node_paths=PackedStringArray("sound", "Player2")]
+[node name="VARINHA" type="Node2D" parent="PLAYER 2/PLAYER 2" unique_id=1946701641 node_paths=PackedStringArray("sound", "Player2", "domo", "domo_Area", "sprite", "sprite_teleport", "sprite_escudo", "sprite_tiro")]
 position = Vector2(116.66669, 3.333332)
 script = ExtResource("139_fxvr3")
 sound = NodePath("../../../PLAYER 1/HIT")
 Player2 = NodePath("..")
+domo = NodePath("../ESCUDO/Sprite2D4")
+domo_Area = NodePath("../ESCUDO")
+sprite = NodePath("arma")
+sprite_teleport = NodePath("arma3")
+sprite_escudo = NodePath("arma2")
+sprite_tiro = NodePath("arma4")
 
 [node name="arma" type="Sprite2D" parent="PLAYER 2/PLAYER 2/VARINHA" unique_id=1651713800]
 position = Vector2(42.407837, -10.25878)
 rotation = 1.5914772
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("75_6o50x")
+flip_h = true
+
+[node name="arma2" type="Sprite2D" parent="PLAYER 2/PLAYER 2/VARINHA" unique_id=154188933]
+visible = false
+position = Vector2(42.407837, -10.25878)
+rotation = 1.5914772
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("149_11ggo")
+flip_h = true
+
+[node name="arma3" type="Sprite2D" parent="PLAYER 2/PLAYER 2/VARINHA" unique_id=669288285]
+visible = false
+position = Vector2(42.407837, -10.25878)
+rotation = 1.5914772
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("150_c7xyb")
+flip_h = true
+
+[node name="arma4" type="Sprite2D" parent="PLAYER 2/PLAYER 2/VARINHA" unique_id=246182907]
+visible = false
+position = Vector2(42.407837, -10.25878)
+rotation = 1.5914772
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("151_y1vgd")
 flip_h = true
 
 [node name="azul" type="Sprite2D" parent="PLAYER 2/PLAYER 2/VARINHA" unique_id=1917038365]
@@ -4213,6 +4251,18 @@ script = ExtResource("140_7tssy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PLAYER 2/PLAYER 2/VARINHA/Area2D" unique_id=2105283341]
 shape = SubResource("RectangleShape2D_brfp5")
+
+[node name="ESCUDO" type="Area2D" parent="PLAYER 2/PLAYER 2" unique_id=482031591 node_paths=PackedStringArray("domo")]
+script = ExtResource("107_v5pot")
+domo = NodePath("Sprite2D4")
+
+[node name="Sprite2D4" type="Sprite2D" parent="PLAYER 2/PLAYER 2/ESCUDO" unique_id=588663089]
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("107_7tssy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PLAYER 2/PLAYER 2/ESCUDO" unique_id=53274997]
+scale = Vector2(0.65, 0.65)
+shape = SubResource("CircleShape2D_fxvr3")
 
 [node name="HIT2" type="AudioStreamPlayer2D" parent="PLAYER 2" unique_id=86711320]
 position = Vector2(0, 6.1035156e-05)
@@ -4502,17 +4552,47 @@ position = Vector2(1.3333282, 0.66666794)
 stream = ExtResource("139_lfxk7")
 volume_db = -11.476
 
-[node name="VARINHA" type="Node2D" parent="PLAYER 1/PLAYER 1" unique_id=1215222637 node_paths=PackedStringArray("sound", "Player1")]
+[node name="VARINHA" type="Node2D" parent="PLAYER 1/PLAYER 1" unique_id=1215222637 node_paths=PackedStringArray("sound", "Player1", "domo", "domo_Area", "sprite", "sprite_teleport", "sprite_escudo", "sprite_tiro")]
 position = Vector2(116.66669, 3.333332)
 script = ExtResource("144_byrew")
 sound = NodePath("../../HIT")
 Player1 = NodePath("..")
+domo = NodePath("../ESCUDO/Sprite2D4")
+domo_Area = NodePath("../ESCUDO")
+sprite = NodePath("arma")
+sprite_teleport = NodePath("arma3")
+sprite_escudo = NodePath("arma2")
+sprite_tiro = NodePath("arma4")
 
 [node name="arma" type="Sprite2D" parent="PLAYER 1/PLAYER 1/VARINHA" unique_id=1792220575]
 position = Vector2(42.407837, -10.25878)
 rotation = 1.5914772
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("75_6o50x")
+flip_h = true
+
+[node name="arma2" type="Sprite2D" parent="PLAYER 1/PLAYER 1/VARINHA" unique_id=1860225283]
+visible = false
+position = Vector2(42.407837, -10.25878)
+rotation = 1.5914772
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("149_11ggo")
+flip_h = true
+
+[node name="arma3" type="Sprite2D" parent="PLAYER 1/PLAYER 1/VARINHA" unique_id=255338924]
+visible = false
+position = Vector2(42.407837, -10.25878)
+rotation = 1.5914772
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("150_c7xyb")
+flip_h = true
+
+[node name="arma4" type="Sprite2D" parent="PLAYER 1/PLAYER 1/VARINHA" unique_id=31806964]
+visible = false
+position = Vector2(42.407837, -10.25878)
+rotation = 1.5914772
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("151_y1vgd")
 flip_h = true
 
 [node name="azul" type="Sprite2D" parent="PLAYER 1/PLAYER 1/VARINHA" unique_id=181343087]
@@ -4824,6 +4904,18 @@ scale = Vector2(10.491034, 10.062488)
 mesh = SubResource("SphereMesh_4sgve")
 script = ExtResource("22_0e8f2")
 JOYSTICK1 = NodePath("../../../../controls/JOYSTICK1")
+
+[node name="ESCUDO" type="Area2D" parent="PLAYER 1/PLAYER 1" unique_id=1718727771 node_paths=PackedStringArray("domo")]
+script = ExtResource("160_yt3ra")
+domo = NodePath("Sprite2D4")
+
+[node name="Sprite2D4" type="Sprite2D" parent="PLAYER 1/PLAYER 1/ESCUDO" unique_id=1060486665]
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("107_7tssy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PLAYER 1/PLAYER 1/ESCUDO" unique_id=1873620006]
+scale = Vector2(0.65, 0.65)
+shape = SubResource("CircleShape2D_fxvr3")
 
 [node name="HIT" type="AudioStreamPlayer2D" parent="PLAYER 1" unique_id=1676751982]
 stream = ExtResource("20_p6x64")
@@ -5208,6 +5300,7 @@ texture = ExtResource("156_314x1")
 [connection signal="body_entered" from="PLAYER 2/PLAYER 2/TECLADO/Area2D" to="PLAYER 2/PLAYER 2/TECLADO/Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="PLAYER 2/PLAYER 2/KATANAS/Area2D" to="PLAYER 2/PLAYER 2/KATANAS/Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="PLAYER 2/PLAYER 2/VARINHA/Area2D" to="PLAYER 2/PLAYER 2/VARINHA/Area2D" method="_on_body_entered"]
+[connection signal="body_entered" from="PLAYER 2/PLAYER 2/ESCUDO" to="PLAYER 2/PLAYER 2/ESCUDO" method="_on_body_entered"]
 [connection signal="body_entered" from="PLAYER 2/Area2D" to="PLAYER 2/Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="PLAYER 1/PLAYER 1/MOTOSSERRA/Area2D" to="PLAYER 1/PLAYER 1/MOTOSSERRA/Area2D" method="_on_body_entered"]
 [connection signal="body_exited" from="PLAYER 1/PLAYER 1/MOTOSSERRA/Area2D" to="PLAYER 1/PLAYER 1/MOTOSSERRA/Area2D" method="_on_body_exited"]
@@ -5217,6 +5310,7 @@ texture = ExtResource("156_314x1")
 [connection signal="body_entered" from="PLAYER 1/PLAYER 1/FOICE/Area2D" to="PLAYER 1/PLAYER 1/FOICE/Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="PLAYER 1/PLAYER 1/TECLADO/Area2D" to="PLAYER 1/PLAYER 1/TECLADO/Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="PLAYER 1/PLAYER 1/KATANAS/Area2D" to="PLAYER 1/PLAYER 1/KATANAS/Area2D" method="_on_body_entered"]
+[connection signal="body_entered" from="PLAYER 1/PLAYER 1/ESCUDO" to="PLAYER 1/PLAYER 1/ESCUDO" method="_on_body_entered"]
 [connection signal="body_entered" from="foice especial" to="foice especial" method="_on_body_entered"]
 [connection signal="body_entered" from="foice especial2" to="foice especial2" method="_on_body_entered"]
 [connection signal="body_entered" from="teclado especial2/NOTAS" to="teclado especial2/NOTAS" method="_on_body_entered"]

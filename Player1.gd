@@ -51,7 +51,7 @@ var one = 0
 var two = 0
 var X
 var Y
-
+var ivulneravel = false
 var tempo_pulo = 0.0
 var pulou = false
 var tempo_movimento = 0.0
@@ -120,9 +120,11 @@ func efeito_dano():
 
 
 func dano(x):
+	if ivulneravel == true:
+		return
 	HIT.play()
 	vida -= x
-
+	
 	if vida <= 0:
 		chef.retry()
 		vida = 100
@@ -381,3 +383,7 @@ func impulso(direcao: Vector2):
 	velocity = direcao.normalized() * 600
 	await get_tree().create_timer(0.4).timeout
 	impulsionado = false
+func ivulnerabilidade(h):
+	ivulneravel = true
+	await get_tree().create_timer(h).timeout
+	ivulneravel = false
