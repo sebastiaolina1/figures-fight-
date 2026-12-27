@@ -12,29 +12,29 @@ The idea behind this project is to bring back that classic childhood feeling of 
 
 ## Current Version
 Figure Fight is still in development!
-this game updates all its files on itch io every day, but since it takes a long time to update the files here on github, I prefer to update them only every 3 days
 this game updates all its files on itch io every day
 Currently, the game has:
 We have five types of looks: smile, clown, hat, hairy, and nerd
-We have 5 weapons: sword, scythe, chainsaw, pistol, piano and katana
-tree playable map(the sky map, minecraft map and the water map).
+We have 8 weapons: sword, scythe, chainsaw, pistol, piano, katana, bow and magical wand
+for playable map(the sky map, minecraft map,the water map and the plan map).
 Two playable characters with two skins, click in your character in the menu to chage color him.
 A local multiplayer battle system.
-
+## SPECIALS
 CHAINSAW: When the chainsaw blade turns orange, you can use the special to make yourself 25% faster, the chainsaw will grow 50% bigger and deal 75% more damage! It lasts 15 seconds
 
 SCYTHE: Wen the scythe blade turns white, you can use the special, when activated a ghost is generated, the ghost goes towards the opponent player and deals 50 damage (each player has 100 health), also, for 10 seconds after using the special, you recover 150% more health with each hit, but your damage is reduced by 50%
 
 PIANO: When the piano turns gray you can sweat the special that generates 4 musical notes that deal 10 damage each!!
+
+PISTOL: When the pistol turns red, you can he fires several shots upwards that explode causing a lot of damage
+
+MAGICAL WAND: It's a weapon made up only of specials, it has three: a red shot that deals considerable damage, a pink shot that after waiting 2 seconds teleports you to the shot's position, and a blue shield that makes you invincible to any kind of damage for a few seconds when used. When the Varinha is charged, it will change to the color of the special (random).
+
 ## Controls
+click on your character in the menu to change their color (:
 on the main menu, there's a gear icon where you can change whether the gun bullets collide with blocks, and adjust the game's background music volume
-Both players use the same keyboard
+Each player uses their joystick and the selected weapon will point in the direction of the joystick. If you try to go up for more than 0.2 seconds, the character jumps, and when you release the joystick button, the character uses the weapon's special if it has one.
 
-I: Jump (keep pressing for 0,2 seconds)
-
-[:shoot (if you choose the gun,if you choose the piano, the shoot is automatic)
-
-Enter: special
 ## Development
 This project was developed using **Godot Engine**.
 I'm still learning game development, so Figure Fight is also an opportunity for me to improve my programming skills
