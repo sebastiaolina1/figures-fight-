@@ -1,8 +1,7 @@
 extends CharacterBody2D
 
-var SPEED = 150.0
-const JUMP_VELOCITY = -600.0
-
+var SPEED = 175.0
+const JUMP_VELOCITY = -300.0
 var vida = 100
 var jumps = 0
 var afogado = false
@@ -77,7 +76,7 @@ func _physics_process(delta: float) -> void:
 	if afogado:
 		dano(dan)
 	if not is_on_floor():
-		velocity += get_gravity() * delta
+		velocity += get_gravity() * delta *0.3
 	if velocity.y > 230:
 		velocity.y = 230
 	if Input.is_action_pressed("ui_accept"):

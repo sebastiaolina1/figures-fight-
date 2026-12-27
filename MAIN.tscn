@@ -190,6 +190,11 @@
 [ext_resource type="Script" uid="uid://cgkoqkjxpclpe" path="res://dano.gd" id="181_y1vgd"]
 [ext_resource type="Script" uid="uid://diu1ab5f7vk0y" path="res://dano2.gd" id="183_onj1q"]
 [ext_resource type="Script" uid="uid://dcyiwi1suiu87" path="res://teleport_2.gd" id="184_nb615"]
+[ext_resource type="Script" uid="uid://ccckfufqadqgk" path="res://red.gd" id="186_pfqn4"]
+[ext_resource type="Texture2D" uid="uid://bte6sua3d1vy3" path="res://ASSETS/orb.png" id="187_admoi"]
+[ext_resource type="Script" uid="uid://c3k0khevl8pdx" path="res://areared.gd" id="187_m2wt6"]
+[ext_resource type="Script" uid="uid://0n3rheaojdjc" path="res://red_2.gd" id="188_m2wt6"]
+[ext_resource type="Script" uid="uid://y1f5kqcene8u" path="res://areared2.gd" id="190_vfenj"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_q0ty2"]
 load_path = "res://.godot/imported/cloud pres.png-0999663f6577e7f8eadf2f00a1e967b8.ctex"
@@ -347,6 +352,16 @@ size = Vector2(133, 188)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_11ggo"]
 radius = 11.5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vfenj"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_m2wt6"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 0, 0)
+scale_min = 0.049999997
+scale_max = 0.07
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fkors"]
 
 [node name="MAIN" type="Node2D" unique_id=2046274540 node_paths=PackedStringArray("PLAYER1", "PLAYER2")]
 script = ExtResource("1_8he2f")
@@ -1092,7 +1107,6 @@ scale = Vector2(1.8, 0.7)
 texture = ExtResource("21_gj6u7")
 
 [node name="MAPA4" type="Node2D" parent="." unique_id=471223164]
-visible = false
 script = ExtResource("26_fbkyv")
 
 [node name="Sprite2D" type="Sprite2D" parent="MAPA4" unique_id=109484384]
@@ -1101,15 +1115,19 @@ scale = Vector2(0.46, 0.46)
 texture = ExtResource("27_r8o1k")
 
 [node name="CHÃO" type="RigidBody2D" parent="MAPA4" unique_id=12141386]
+position = Vector2(-10, -24)
 gravity_scale = 0.0
 lock_rotation = true
 freeze = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MAPA4/CHÃO" unique_id=1815270008]
-position = Vector2(573, 624)
+position = Vector2(582, 651)
 shape = SubResource("RectangleShape2D_6o50x")
 
 [node name="RigidBody2D" type="RigidBody2D" parent="MAPA4" unique_id=1855280013]
+collision_layer = 3
+lock_rotation = true
+freeze = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MAPA4/RigidBody2D" unique_id=1888145303]
 position = Vector2(-36.5, 344.5)
@@ -4584,7 +4602,7 @@ position = Vector2(1.3333282, 0.66666794)
 stream = ExtResource("139_lfxk7")
 volume_db = -11.476
 
-[node name="VARINHA" type="Node2D" parent="PLAYER 1/PLAYER 1" unique_id=1215222637 node_paths=PackedStringArray("sound", "Player1", "domo", "domo_Area", "sprite", "sprite_teleport", "sprite_escudo", "sprite_tiro", "especial_teleport")]
+[node name="VARINHA" type="Node2D" parent="PLAYER 1/PLAYER 1" unique_id=1215222637 node_paths=PackedStringArray("sound", "Player1", "domo", "domo_Area", "sprite", "sprite_teleport", "sprite_escudo", "sprite_tiro", "especial_teleport", "especial_tiro")]
 position = Vector2(116.66669, 3.333332)
 script = ExtResource("144_byrew")
 sound = NodePath("../../HIT")
@@ -4596,6 +4614,7 @@ sprite_teleport = NodePath("arma3")
 sprite_escudo = NodePath("arma2")
 sprite_tiro = NodePath("arma4")
 especial_teleport = NodePath("../../../ESPECIALS/teleport")
+especial_tiro = NodePath("../../../ESPECIALS/RED")
 
 [node name="arma" type="Sprite2D" parent="PLAYER 1/PLAYER 1/VARINHA" unique_id=1792220575]
 position = Vector2(42.407837, -10.25878)
@@ -5201,6 +5220,53 @@ position = Vector2(2.9999914, 0.0075109005)
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("181_c7xyb")
 
+[node name="RED" type="Node2D" parent="ESPECIALS" unique_id=746715971]
+position = Vector2(-76.17288, 892.2972)
+rotation = -1.5682927
+scale = Vector2(1.0000002, 1.0000002)
+script = ExtResource("186_pfqn4")
+
+[node name="Area2D" type="Area2D" parent="ESPECIALS/RED" unique_id=585801688]
+script = ExtResource("187_m2wt6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ESPECIALS/RED/Area2D" unique_id=1966945389]
+position = Vector2(-0.9998778, -7.6293936e-06)
+shape = SubResource("RectangleShape2D_vfenj")
+
+[node name="Sprite2D" type="Sprite2D" parent="ESPECIALS/RED/Area2D" unique_id=29204932]
+position = Vector2(0.00012207029, -7.629393e-06)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("187_admoi")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="ESPECIALS/RED" unique_id=818458179]
+position = Vector2(0.00012207031, -7.6293945e-06)
+amount = 5
+texture = ExtResource("187_admoi")
+lifetime = 0.3
+process_material = SubResource("ParticleProcessMaterial_m2wt6")
+
+[node name="RED2" type="Node2D" parent="ESPECIALS" unique_id=544193625]
+position = Vector2(-74.02768, 834.3023)
+rotation = -1.5682927
+scale = Vector2(1.0000002, 1.0000002)
+script = ExtResource("188_m2wt6")
+
+[node name="Area2D" type="Area2D" parent="ESPECIALS/RED2" unique_id=2103733244]
+script = ExtResource("190_vfenj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ESPECIALS/RED2/Area2D" unique_id=1326774639]
+position = Vector2(-0.99993885, -7.6293936e-06)
+shape = SubResource("RectangleShape2D_fkors")
+
+[node name="Sprite2D" type="Sprite2D" parent="ESPECIALS/RED2/Area2D" unique_id=1560975000]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("187_admoi")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="ESPECIALS/RED2" unique_id=1176298987]
+position = Vector2(0.00012207031, -7.6293945e-06)
+texture = ExtResource("187_admoi")
+process_material = SubResource("ParticleProcessMaterial_m2wt6")
+
 [node name="controls" type="CanvasLayer" parent="." unique_id=459655029 node_paths=PackedStringArray("player1")]
 visible = false
 script = ExtResource("154_fwolu")
@@ -5406,3 +5472,5 @@ texture = ExtResource("156_314x1")
 [connection signal="body_entered" from="ESPECIALS/foice especial" to="ESPECIALS/foice especial" method="_on_body_entered"]
 [connection signal="body_entered" from="ESPECIALS/teleport/dano" to="ESPECIALS/teleport/dano" method="_on_body_entered"]
 [connection signal="body_entered" from="ESPECIALS/teleport2/dano" to="ESPECIALS/teleport2/dano" method="_on_body_entered"]
+[connection signal="body_entered" from="ESPECIALS/RED/Area2D" to="ESPECIALS/RED/Area2D" method="_on_body_entered"]
+[connection signal="body_entered" from="ESPECIALS/RED2/Area2D" to="ESPECIALS/RED2/Area2D" method="_on_body_entered"]

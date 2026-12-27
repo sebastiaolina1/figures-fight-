@@ -13,12 +13,18 @@ var angulo_destino = 90.0
 @export var sprite_escudo : Sprite2D
 @export var sprite_tiro : Sprite2D
 @export var especial_teleport : Node2D
+@export var especial_tiro : Node2D
 var tip = 1
 var time = 0
 var time2 =0
-var H = randi_range(1,2)
+var H = randi_range(1,3)
 func _ready():
 	domo.hide()
+func especialtiro():
+	especial_tiro.global_position = spawn.global_position
+	especial_tiro.global_rotation = spawn.global_rotation
+	especial_tiro.show()
+	H = randi_range(1,3)
 func especialteleport():
 	especial_teleport.global_position = spawn.global_position
 	especial_teleport.global_rotation = spawn.global_rotation
@@ -26,7 +32,7 @@ func especialteleport():
 	await get_tree().create_timer(0.8).timeout
 	especial_teleport.hide()
 	Player1.global_position = especial_teleport.global_position
-	H = randi_range(1,2)
+	H = randi_range(1,3)
 func especial():
 	time2= 0
 	domo_Area.monitoring = true
@@ -47,12 +53,13 @@ func especial():
 	await  get_tree().create_timer(0.3).timeout
 	domo.hide()
 	domo_Area.monitoring = false
-	H = randi_range(1,2)
+	H = randi_range(1,3)
 func _process(delta):
 	if Input.is_action_just_pressed("especial") && time2 > 350 && Global.player1==9:
 		time2=0
 		if H == 1:especial()
 		if H == 2:especialteleport()
+		if H== 3:especialtiro()
 	time+=1
 	time2+=1
 	if time2>350:
@@ -64,6 +71,10 @@ func _process(delta):
 			sprite_teleport.show()
 		else:
 			sprite_teleport.hide()
+		if H ==3:
+			sprite_tiro.show()
+		else:
+			sprite_tiro.hide()
 	else:
 		sprite.show()
 		sprite_escudo.hide()
