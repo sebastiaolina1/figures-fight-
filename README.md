@@ -60,3 +60,35 @@ This project is still in development, and I'm REALLY happy with what I've manage
 # TO PLAY
 YouTube video for you to watch the game's gameplay (: https://youtu.be/n4z6qpMMU8c
 ahh, you want to play? REALLY? MY GOSHHH, PLAY HERE PLIS https://guilhermesantoss.itch.io/figures-fight
+## CREDITS!!
+### MUSICS
+
+Lunatics - Crazy Bonkers Silly Goofy — melodyayresgriffiths
+
+Monkeys Spinning Monkeys — Kevin MacLeod
+
+Retro Arcade Game Music — monume
+
+Vodevil — sergequadrado
+
+Sneaky Snitch — Kevin MacLeod
+
+### SOUNDS EFFECTS
+
+Chainsaw Cutting Long — bubba4827
+
+Arrow Wood Impact — dennish18
+
+Crossbow Firing — Freesound Community
+
+Do — Freesound Community
+
+Fa — Freesound Community
+
+Re — Freesound Community
+
+Si — Freesound Community
+
+Sol — Freesound Community
+
+Punch 04 — universfield
