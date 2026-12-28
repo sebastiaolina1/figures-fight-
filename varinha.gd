@@ -22,11 +22,13 @@ var H = randi_range(1,3)
 func _ready():
 	domo.hide()
 func especialtiro():
+	especial_tiro.on = true
 	especial_tiro.global_position = spawn.global_position
 	especial_tiro.global_rotation = spawn.global_rotation
 	especial_tiro.show()
 	H = randi_range(1,3)
 func especialteleport():
+	especial_teleport.on = true
 	especial_teleport.global_position = spawn.global_position
 	especial_teleport.global_rotation = spawn.global_rotation
 	especial_teleport.show()

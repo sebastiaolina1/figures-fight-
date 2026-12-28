@@ -382,9 +382,9 @@ func cura(c):
 	Barra.value = vida
 func especial_motosserra():
 	print("working")
-	SPEED = 200
+	SPEED = 225
 	await get_tree().create_timer(15).timeout
-	SPEED = 250
+	SPEED = 175
 func afogou(damage):
 	dan = damage
 	velocity.y = JUMP_VELOCITY+200

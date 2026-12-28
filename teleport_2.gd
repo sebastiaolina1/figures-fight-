@@ -1,5 +1,7 @@
 extends Node2D
 @export var SPEED : int = 300
+var on = false
 func _process(delta):
-	var direcao = Vector2.RIGHT.rotated(rotation)
-	position += direcao * SPEED * delta
+	if on:
+		var direcao = Vector2.RIGHT.rotated(rotation)
+		position += direcao * SPEED * delta
