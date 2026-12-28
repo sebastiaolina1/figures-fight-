@@ -403,7 +403,7 @@ func ivulnerabilidade(h):
 	ivulneravel = false
 
 func arcoo(direcao):
-	velocity = direcao.normalized() * -145
+	velocity = direcao.normalized() * -125
 	
 func lentidao(tempo, potencia):
 	SPEED *= potencia

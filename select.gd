@@ -6,6 +6,7 @@ extends Node2D
 @export var sound : AudioStreamPlayer2D
 @export var GAME : Node2D
 @export var MAPA2 : Node2D
+@export var MAPA5 : Node2D
 @export var CLOUDS : Node2D
 @export var MAPA4 : Node2D
 @export var PLAYER1: CharacterBody2D
@@ -69,4 +70,14 @@ func play():
 	else:
 		MAPA4.hide()
 		MAPA4.process_mode = Node.PROCESS_MODE_DISABLED
+	if Global.map==5:
+		hide()
+		MAPA5.show()
+		PLAYER1.show()
+		PLAYER2.show()
+		MAPA5.process_mode = Node.PROCESS_MODE_INHERIT
+		PLAYER1.new()
+	else:
+		MAPA5.hide()
+		MAPA5.process_mode = Node.PROCESS_MODE_DISABLED
 	

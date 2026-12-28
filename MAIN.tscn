@@ -52,7 +52,11 @@
 [ext_resource type="Script" uid="uid://b6n10x4gnu8q5" path="res://mesh_instance_2d.gd" id="27_hhat6"]
 [ext_resource type="Texture2D" uid="uid://bfdfa22grf15g" path="res://ASSETS/fundo mapa 4.png" id="27_r8o1k"]
 [ext_resource type="Script" uid="uid://fkf5mipm5ej5" path="res://mesh_instance_2d_2.gd" id="28_bxseg"]
+[ext_resource type="Script" uid="uid://2gckjydtchb7" path="res://mapa_5.gd" id="28_rloac"]
 [ext_resource type="Texture2D" uid="uid://dv56k78ktaeo4" path="res://ASSETS/slect slot.png" id="29_0xwl6"]
+[ext_resource type="Texture2D" uid="uid://cbjhwwotc4iuf" path="res://ASSETS/fundo vulcão.png" id="29_siqrw"]
+[ext_resource type="Texture2D" uid="uid://de5owp8mlcg41" path="res://ASSETS/vulcão.png" id="30_05g3n"]
+[ext_resource type="Texture2D" uid="uid://d34agc74xvb8v" path="res://ASSETS/pedra.png" id="30_7grmy"]
 [ext_resource type="Texture2D" uid="uid://c3musx775oo7u" path="res://ASSETS/chapeu.png" id="30_hslqa"]
 [ext_resource type="Texture2D" uid="uid://clmdb0mi1qfig" path="res://ASSETS/DADO.png" id="31_s51s6"]
 [ext_resource type="Texture2D" uid="uid://sbsrjfwyxibr" path="res://ASSETS/slot.png" id="31_sur2o"]
@@ -132,6 +136,7 @@
 [ext_resource type="Script" uid="uid://chiv0bffmidr6" path="res://bulletespecial2.gd" id="81_kircl"]
 [ext_resource type="Texture2D" uid="uid://cawbfpean08q8" path="res://ASSETS/options.png" id="83_vocq3"]
 [ext_resource type="Texture2D" uid="uid://taoh2j8jkffo" path="res://ASSETS/foice especial.png" id="86_6utrd"]
+[ext_resource type="Texture2D" uid="uid://cpxglo663ljdu" path="res://ASSETS/map4.png" id="89_05g3n"]
 [ext_resource type="Texture2D" uid="uid://drn18sfs12qki" path="res://ASSETS/motossserra carregada.png" id="92_gqil8"]
 [ext_resource type="AudioStream" uid="uid://nbnh15rvr66" path="res://SOUNDS/monume-retro-arcade-game-music-629809.mp3" id="94_80c3y"]
 [ext_resource type="Texture2D" uid="uid://bju5obny4bp81" path="res://ASSETS/arma carregada.png" id="95_h2lio"]
@@ -248,6 +253,18 @@ size = Vector2(1152, 54)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_11ggo"]
 size = Vector2(69, 1225.0015)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rw8wy"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(100, 0, 0)
+use_rotation_3d = true
+gravity = Vector3(0, -100, 0)
+scale_min = 0.19999999
+scale_max = 0.19999999
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7grmy"]
+size = Vector2(1178, 46)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5nayf"]
 size = Vector2(23.333618, 89.16666)
@@ -1127,6 +1144,7 @@ scale = Vector2(1.8, 0.7)
 texture = ExtResource("21_gj6u7")
 
 [node name="MAPA4" type="Node2D" parent="." unique_id=471223164]
+visible = false
 script = ExtResource("26_fbkyv")
 
 [node name="Sprite2D" type="Sprite2D" parent="MAPA4" unique_id=109484384]
@@ -1165,6 +1183,39 @@ rotation = 1.5682927
 scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_11ggo")
 debug_color = Color(0, 0, 0, 0.41960785)
+
+[node name="MAPA5" type="Node2D" parent="." unique_id=384548826]
+process_mode = 4
+script = ExtResource("28_rloac")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="MAPA5" unique_id=1613956624]
+
+[node name="Sprite2D" type="Sprite2D" parent="MAPA5/StaticBody2D" unique_id=328169590]
+position = Vector2(598, 255)
+scale = Vector2(0.5, 0.529)
+texture = ExtResource("27_r8o1k")
+
+[node name="Sprite2D2" type="Sprite2D" parent="MAPA5/StaticBody2D" unique_id=867324258]
+position = Vector2(575.00006, 281)
+scale = Vector2(0.97457623, 1.032258)
+texture = ExtResource("29_siqrw")
+
+[node name="Sprite2D3" type="Sprite2D" parent="MAPA5/StaticBody2D" unique_id=196369270]
+position = Vector2(582, 305)
+texture = ExtResource("30_05g3n")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="MAPA5/StaticBody2D" unique_id=1751477558]
+position = Vector2(581, 17)
+amount = 5
+texture = ExtResource("30_7grmy")
+lifetime = 4.22
+process_material = SubResource("ParticleProcessMaterial_rw8wy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MAPA5/StaticBody2D" unique_id=730925817]
+position = Vector2(577, 636)
+shape = SubResource("RectangleShape2D_7grmy")
+
+[node name="ROCKS" type="Node2D" parent="MAPA5" unique_id=372981779]
 
 [node name="BULLET" type="Node2D" parent="." unique_id=516725592]
 position = Vector2(2005, 254)
@@ -1998,7 +2049,7 @@ position = Vector2(-3.3333333, 1.6666666)
 scale = Vector2(0.02, 0.02)
 texture = ExtResource("38_1qt52")
 
-[node name="GAME" type="Node2D" parent="." unique_id=2060450028 node_paths=PackedStringArray("START", "MENU", "MAPA3", "MENUU", "sound", "GAME", "MAPA2", "CLOUDS", "MAPA4", "PLAYER1", "PLAYER2", "plataforma")]
+[node name="GAME" type="Node2D" parent="." unique_id=2060450028 node_paths=PackedStringArray("START", "MENU", "MAPA3", "MENUU", "sound", "GAME", "MAPA2", "MAPA5", "CLOUDS", "MAPA4", "PLAYER1", "PLAYER2", "plataforma")]
 visible = false
 script = ExtResource("48_aj2fk")
 START = NodePath("Node2D")
@@ -2008,6 +2059,7 @@ MENUU = NodePath("../MENU")
 sound = NodePath("HIT")
 GAME = NodePath("../MENU")
 MAPA2 = NodePath("../MAPA2")
+MAPA5 = NodePath("../MAPA5")
 CLOUDS = NodePath("../MENU/CLOUDS")
 MAPA4 = NodePath("../MAPA4")
 PLAYER1 = NodePath("../PLAYER 1/PLAYER 1")
@@ -2019,7 +2071,6 @@ stream = ExtResource("20_p6x64")
 volume_db = 1.375
 
 [node name="MENU" type="Node2D" parent="GAME" unique_id=1627754064 node_paths=PackedStringArray("inicial", "player1", "player2", "choose1", "choose2", "choose3", "choose4", "choose5", "choose6", "choose7", "choose8", "choose9", "choose7_sprite", "choose6_sprite", "choose8_sprite", "choose9_sprite", "choose12", "choose22", "choose32", "choose42", "choose52", "choose62", "choose72", "choose82", "choose92", "choose6_sprite2", "choose7_sprite2", "choose2_sprite", "choose3_sprite", "choose4_sprite", "choose5_sprite", "choose2_sprite2", "choose3_sprite2", "choose4_sprite2", "choose5_sprite2", "choose8_sprite2", "choose9_sprite2", "sound")]
-visible = false
 script = ExtResource("49_igr3p")
 inicial = NodePath("../Node2D")
 player1 = NodePath("PlayerTest")
@@ -3349,13 +3400,14 @@ offset_right = 854.0
 offset_bottom = 440.0
 metadata/_edit_use_anchors_ = true
 
-[node name="maps" type="Node2D" parent="GAME/MENU" unique_id=793535206 node_paths=PackedStringArray("sound", "Skymap", "Lockedmap", "Watermap", "Planmap")]
+[node name="maps" type="Node2D" parent="GAME/MENU" unique_id=793535206 node_paths=PackedStringArray("sound", "Skymap", "Lockedmap", "Watermap", "Planmap", "Vulcanmap")]
 script = ExtResource("59_wr76j")
 sound = NodePath("../../HIT")
 Skymap = NodePath("SkyMap")
 Lockedmap = NodePath("LockedMap")
 Watermap = NodePath("watermap")
 Planmap = NodePath("PlanMap")
+Vulcanmap = NodePath("VulcanMap")
 
 [node name="Sprite2D" type="Sprite2D" parent="GAME/MENU/maps" unique_id=2081911340]
 position = Vector2(774, 128)
@@ -3377,6 +3429,11 @@ texture = ExtResource("60_hxn53")
 position = Vector2(578, 125)
 scale = Vector2(0.11640627, 0.14)
 texture = ExtResource("27_r8o1k")
+
+[node name="VulcanMap" type="Sprite2D" parent="GAME/MENU/maps" unique_id=1201620977]
+position = Vector2(578, 125)
+scale = Vector2(0.26, 0.313)
+texture = ExtResource("89_05g3n")
 
 [node name="LockedMap" type="Sprite2D" parent="GAME/MENU/maps" unique_id=1310023143]
 position = Vector2(578, 125)
@@ -3519,6 +3576,7 @@ texture = ExtResource("77_quo7n")
 flip_h = true
 
 [node name="Node2D" type="Node2D" parent="GAME" unique_id=110742062]
+visible = false
 script = ExtResource("60_bqhab")
 
 [node name="CapturaDeTela20261220195808" type="Sprite2D" parent="GAME/Node2D" unique_id=51817546]
