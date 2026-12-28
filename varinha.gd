@@ -14,6 +14,7 @@ var angulo_destino = 90.0
 @export var sprite_tiro : Sprite2D
 @export var especial_teleport : Node2D
 @export var especial_tiro : Node2D
+
 var tip = 1
 var time = 0
 var time2 =0
@@ -71,7 +72,7 @@ func _process(delta):
 			sprite_teleport.show()
 		else:
 			sprite_teleport.hide()
-		if H ==3:
+		if H == 3:
 			sprite_tiro.show()
 		else:
 			sprite_tiro.hide()

@@ -23,9 +23,7 @@ var time = 0
 var time2 =0
 func especial():
 	time2= 0
-	
 	especialNode.now()
-	print("working20")
 	especialNode.global_position = Player1.global_position
 func shoot(h):
 	if h == 1:

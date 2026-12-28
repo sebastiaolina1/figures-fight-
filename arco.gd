@@ -37,9 +37,6 @@ func _process(delta):
 		hand1a.show()
 		bow1.show()
 		bow2.hide()
-	if time > 80 && Global.player1==8:
-		shoot()
-		time = 0
 	
 	time+=1
 	time2+=1
@@ -48,6 +45,10 @@ func _process(delta):
 	if(time2 >=100000):
 		time2 = 10000
 	var direcao = Player1.JOYSTICK1.direcao
+	if time > 80 && Global.player1==8:
+		Player1.arcoo(direcao)
+		shoot()
+		time = 0
 	if direcao.length() > 0.1:
 		angulo_destino = direcao.angle()
 		rotation = rotate_toward(rotation, angulo_destino, VELOCIDADE * delta)

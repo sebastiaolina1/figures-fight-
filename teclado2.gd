@@ -49,7 +49,6 @@ func shoot(h):
 func especial():
 	time2= 0
 	especialNode.now()
-	print("working20")
 	especialNode.global_position = Player2.global_position
 func _process(delta):
 	if time2 > 1500:

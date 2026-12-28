@@ -362,3 +362,9 @@ func ivulnerabilidade(h):
 	ivulneravel = true
 	await get_tree().create_timer(h).timeout
 	ivulneravel = false
+func arcoo(direcao):
+	velocity = direcao.normalized() * -145
+func lentidao(tempo, potencia):
+	SPEED *= potencia
+	await get_tree().create_timer(tempo).timeout
+	SPEED /= potencia

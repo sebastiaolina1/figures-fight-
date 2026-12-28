@@ -22,5 +22,6 @@ func desativar():
 	
 func _on_body_entered(body):
 	if body.name == "PLAYER 1":
-		body.dano(40)
+		body.lentidao(10,0.5)
+		body.dano(30)
 		desativar()
