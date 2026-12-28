@@ -15,7 +15,11 @@ run/main_scene="uid://b0w36uufglovv"
 config/features=PackedStringArray("4.8", "Mobile")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/image="uid://cikokq1tejdvl"
-config/icon="res://icon.svg"
+config/icon="res://SCRIPTS/icon.svg"
+
+[audio]
+
+buses/default_bus_layout="res://SCRIPTS/default_bus_layout.tres"
 
 [autoload]
 

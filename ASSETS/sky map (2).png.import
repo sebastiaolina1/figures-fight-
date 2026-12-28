@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dsiogkaur6rjy"
-path="res://.godot/imported/teclado.png-4f18aaf7c7a57ce01f632510b1411c71.ctex"
+uid="uid://cy8xevk06vkmw"
+path="res://.godot/imported/sky map (2).png-b5f7834b63927cea8e35da829c045a7d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://SOUNDS/teclado.png"
-dest_files=["res://.godot/imported/teclado.png-4f18aaf7c7a57ce01f632510b1411c71.ctex"]
+source_file="res://ASSETS/sky map (2).png"
+dest_files=["res://.godot/imported/sky map (2).png-b5f7834b63927cea8e35da829c045a7d.ctex"]
 
 [params]
 
