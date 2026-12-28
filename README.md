@@ -5,8 +5,8 @@ A local 2-player battle game developed for the Taiyaki, inspired by the theme "B
 ## The Game
 Do you remember when you invited a friend to your house just to play video games together? When you had to share the same cellphone, sit next to each other, and compete on the same screen?
 That's the feeling I wanted to bring back with **Figure Fight** (beta test)
-Figure Fight is a local multiplayer battle game where two players fight against each other using the same keyboard and sharing the same screen.
-The idea behind this project is to bring back that classic childhood feeling of playing games with friends. No online multiplayer, no complicated setup, just two players, one computer, and a fun competition, the game was developed for the taiyaki Jams, following the theme **Better Together**. Even though it is a battle game, I believe that playing, competing, and having fun with someone is a great way to bring people together.
+Figure Fight is a local multiplayer battle game where two players fight against each other using the same phone and sharing the same screen.
+The idea behind this project is to bring back that classic childhood feeling of playing games with friends. No online multiplayer, no complicated setup, just two players, one phone, and a fun competition, the game was developed for the taiyaki Jams, following the theme **Better Together**. Even though it is a battle game, I believe that playing, competing, and having fun with someone is a great way to bring people together.
 
 ## Current Version
 Figure Fight is still in development!
