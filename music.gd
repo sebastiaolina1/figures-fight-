@@ -27,7 +27,7 @@ func _process(delta):
 			player.play()
 
 	if current == 3:
-		namee.text = "MONKEYS SPINNING MONKEYS"
+		namee.text = "MONKEYS SPINNING"
 		if player.stream != music3:
 			player.stream = music3
 			player.play()

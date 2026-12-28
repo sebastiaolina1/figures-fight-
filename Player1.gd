@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 var SPEED = 175.0
-const JUMP_VELOCITY = -300.0
+const JUMP_VELOCITY = -275.0
 var vida = 100
 var jumps = 0
 var afogado = false
@@ -14,6 +14,9 @@ var dan = 5
 @export var CABELUDO : Sprite2D
 @export var PALHAÇO : Sprite2D
 @export var SMILE : Sprite2D
+@export var SUPERMAN : Sprite2D
+@export var PIRATA : Sprite2D
+@export var GEOMETRY : Sprite2D
 @export var plataforma : AnimatableBody2D 
 @export var Barra : TextureProgressBar
 @export var HIT : AudioStreamPlayer2D
@@ -76,7 +79,7 @@ func _physics_process(delta: float) -> void:
 	if afogado:
 		dano(dan)
 	if not is_on_floor():
-		velocity += get_gravity() * delta *0.3
+		velocity += get_gravity() * delta *0.2
 	if velocity.y > 230:
 		velocity.y = 230
 	if Input.is_action_pressed("ui_accept"):
@@ -186,6 +189,18 @@ func tool(t):
 		SMILE.show()
 	else:
 		SMILE.hide()
+	if Global.skin1 == 7:
+		SUPERMAN.show()
+	else:
+		SUPERMAN.hide()
+	if Global.skin1 == 8:
+		PIRATA.show()
+	else:
+		PIRATA.hide()
+	if Global.skin1 == 9:
+		GEOMETRY.show()
+	else:
+		GEOMETRY.hide()
 	if t == 1:
 		t = randi_range(2, 9)
 		Global.player1 = t

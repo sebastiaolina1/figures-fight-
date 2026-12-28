@@ -60,12 +60,12 @@ func _process(delta: float) -> void:
 	else:
 		Input.action_release("ui_right")
 	
-	if direcao.y < -0.55:
+	if direcao.y < -0.4:
 		Input.action_press("ui_accept")
 	else:
 		Input.action_release("ui_accept")
 		
-	if direcao.y > 0.55:
+	if direcao.y > 0.4:
 		Input.action_press("ui_down")
 	else:
 		Input.action_release("ui_down")

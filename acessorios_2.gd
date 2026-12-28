@@ -16,6 +16,12 @@ var origem: Vector2
 @export var barra : Node2D
 @export var Smile : Sprite2D
 @export var chooseSmile : Sprite2D
+@export var Superman : Sprite2D
+@export var chooseSuperman :Sprite2D
+@export var Geometry: Sprite2D
+@export var chooseGeometry :Sprite2D
+@export var Pirata: Sprite2D
+@export var choosePirata :Sprite2D
 func _ready():
 	
 	origem = position
@@ -27,67 +33,154 @@ func _process(delta):
 		Nerd.hide()
 		chooseChapeu.hide()
 		chooseNerd.hide()
-		chooseCabeludo.hide()
 		Cabeludo.hide()
+		chooseCabeludo.hide()
 		Palhaço.hide()
 		choosePalhaço.hide()
 		Smile.hide()
 		chooseSmile.hide()
+		chooseGeometry.hide()
+		Geometry.hide()
+		choosePirata.hide()
+		Pirata.hide()
+		Superman.hide()
+		chooseSuperman.hide()
 	if Global.skin2 == 2:
 		chooseChapeu.show()
-		Chapeu.show()
 		chooseNerd.hide()
+		Chapeu.show()
 		Nerd.hide()
-		chooseCabeludo.hide()
 		Cabeludo.hide()
-		Palhaço.hide()
+		chooseCabeludo.hide()
 		choosePalhaço.hide()
+		Palhaço.hide()
 		Smile.hide()
 		chooseSmile.hide()
+		chooseGeometry.hide()
+		Geometry.hide()
+		choosePirata.hide()
+		Pirata.hide()
+		Superman.hide()
+		chooseSuperman.hide()
 	if Global.skin2 == 3:
 		chooseChapeu.hide()
 		chooseNerd.show()
-		Nerd.show()
 		Chapeu.hide()
-		chooseCabeludo.hide()
+		Nerd.show()
 		Cabeludo.hide()
+		chooseCabeludo.hide()
 		Palhaço.hide()
 		choosePalhaço.hide()
 		Smile.hide()
 		chooseSmile.hide()
+		chooseGeometry.hide()
+		Geometry.hide()
+		choosePirata.hide()
+		Pirata.hide()
+		Superman.hide()
+		chooseSuperman.hide()
 	if Global.skin2 == 4:
 		chooseChapeu.hide()
 		chooseNerd.hide()
-		chooseCabeludo.show()
+		Chapeu.hide()
+		Nerd.hide()
 		Cabeludo.show()
-		Chapeu.hide()
-		Nerd.hide()
+		chooseCabeludo.show()
 		Palhaço.hide()
 		choosePalhaço.hide()
 		Smile.hide()
 		chooseSmile.hide()
-	if Global.skin2== 5:
+		chooseGeometry.hide()
+		Geometry.hide()
+		choosePirata.hide()
+		Pirata.hide()
+		Superman.hide()
+		chooseSuperman.hide()
+	if Global.skin2 == 5:
 		chooseChapeu.hide()
-		Chapeu.hide()
-		chooseCabeludo.hide()
-		Cabeludo.hide()
-		Nerd.hide()
 		chooseNerd.hide()
-		Palhaço.show()
+		Chapeu.hide()
+		Nerd.hide()
+		Cabeludo.hide()
+		chooseCabeludo.hide()
 		choosePalhaço.show()
+		Palhaço.show()
 		Smile.hide()
 		chooseSmile.hide()
-	if Global.skin2== 6:
-		chooseChapeu.hide()
-		Chapeu.hide()
-		chooseCabeludo.hide()
-		Cabeludo.hide()
-		Nerd.hide()
-		chooseNerd.hide()
-		Palhaço.hide()
-		choosePalhaço.hide()
+		chooseGeometry.hide()
+		Geometry.hide()
+		choosePirata.hide()
+		Pirata.hide()
+		Superman.hide()
+		chooseSuperman.hide()
+	if Global.skin2 == 6:
 		Smile.show()
 		chooseSmile.show()
+		chooseChapeu.hide()
+		chooseNerd.hide()
+		Chapeu.hide()
+		Nerd.hide()
+		Cabeludo.hide()
+		chooseCabeludo.hide()
+		choosePalhaço.hide()
+		Palhaço.hide()
+		chooseGeometry.hide()
+		Geometry.hide()
+		choosePirata.hide()
+		Pirata.hide()
+		Superman.hide()
+		chooseSuperman.hide()
+	if Global.skin2 == 7:
+		Smile.hide()
+		chooseSmile.hide()
+		chooseChapeu.hide()
+		chooseNerd.hide()
+		Chapeu.hide()
+		Nerd.hide()
+		Cabeludo.hide()
+		chooseCabeludo.hide()
+		choosePalhaço.hide()
+		Palhaço.hide()
+		chooseGeometry.hide()
+		Geometry.hide()
+		choosePirata.hide()
+		Pirata.hide()
+		Superman.show()
+		chooseSuperman.show()
+	if Global.skin2 == 8:
+		chooseGeometry.hide()
+		Geometry.hide()
+		choosePirata.show()
+		Pirata.show()
+		Superman.hide()
+		chooseSuperman.hide()
+		Smile.hide()
+		chooseSmile.hide()
+		chooseChapeu.hide()
+		chooseNerd.hide()
+		Chapeu.hide()
+		Nerd.hide()
+		Cabeludo.hide()
+		chooseCabeludo.hide()
+		choosePalhaço.hide()
+		Palhaço.hide()
+	if Global.skin2 == 9:
+		chooseGeometry.show()
+		Geometry.show()
+		choosePirata.hide()
+		Pirata.hide()
+		Superman.hide()
+		chooseSuperman.hide()
+		Smile.hide()
+		chooseSmile.hide()
+		chooseChapeu.hide()
+		chooseNerd.hide()
+		Chapeu.hide()
+		Nerd.hide()
+		Cabeludo.hide()
+		chooseCabeludo.hide()
+		choosePalhaço.hide()
+		Palhaço.hide()
 	if Input.is_action_just_pressed("ui_cancel"):
 		OUT()
 	if arrastando:
@@ -148,3 +241,26 @@ func SMILE() -> void:
 		Global.skin2 = 1
 	else:
 		Global.skin2 = 6
+
+
+func SUPERMAN() -> void:
+	sound.play() 
+	if Global.skin2 == 7:
+		Global.skin2 = 1
+	else:
+		Global.skin2 = 7
+
+
+func PIRATA() -> void:
+	sound.play() 
+	if Global.skin2 == 8:
+		Global.skin2 = 1
+	else:
+		Global.skin2 = 8
+	
+func GEOMETRY() -> void:
+	sound.play() 
+	if Global.skin2 == 9:
+		Global.skin2 = 1
+	else:
+		Global.skin2 = 9
