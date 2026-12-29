@@ -173,6 +173,7 @@
 [ext_resource type="Script" uid="uid://drn8cqluhoiwv" path="res://SCRIPTS/teclado.gd" id="171_f78k7"]
 [ext_resource type="Script" uid="uid://orqk2ggcrdr5" path="res://SCRIPTS/areateclado.gd" id="172_yu6js"]
 [ext_resource type="Script" uid="uid://dlronf62xwnxi" path="res://SCRIPTS/katanas.gd" id="173_qky5c"]
+[ext_resource type="Texture2D" uid="uid://bbjqxvt0h2yl7" path="res://ASSETS/katana carregadA.png" id="174_nxi13"]
 [ext_resource type="Script" uid="uid://5nvm6suu2vg7" path="res://SCRIPTS/areakatana.gd" id="174_twxs0"]
 [ext_resource type="Script" uid="uid://bhsmv8rdunfxp" path="res://SCRIPTS/escudo2.gd" id="175_gox7s"]
 [ext_resource type="Script" uid="uid://82t3814w4gqv" path="res://SCRIPTS/arrow_2.gd" id="176_iu8i7"]
@@ -2101,7 +2102,6 @@ scale = Vector2(0.02, 0.02)
 texture = ExtResource("48_tqoa8")
 
 [node name="GAME" type="Node2D" parent="." unique_id=2060450028 node_paths=PackedStringArray("START", "MENU", "MAPA3", "MENUU", "sound", "GAME", "MAPA2", "MAPA5", "CLOUDS", "MAPA4", "PLAYER1", "PLAYER2", "plataforma")]
-visible = false
 script = ExtResource("51_nw61j")
 START = NodePath("Node2D")
 MENU = NodePath("MENU")
@@ -4499,11 +4499,12 @@ stream = ExtResource("144_jpu7w")
 [node name="nota7" type="AudioStreamPlayer2D" parent="PLAYER 2/PLAYER 2/TECLADO" unique_id=1726560671]
 stream = ExtResource("145_axj0b")
 
-[node name="KATANAS" type="Node2D" parent="PLAYER 2/PLAYER 2" unique_id=1573938326 node_paths=PackedStringArray("player2")]
-visible = false
+[node name="KATANAS" type="Node2D" parent="PLAYER 2/PLAYER 2" unique_id=1573938326 node_paths=PackedStringArray("player1", "player2", "charged")]
 position = Vector2(163.99995, -22.000061)
 script = ExtResource("146_cefnt")
+player1 = NodePath("../../../PLAYER 1/PLAYER 1")
 player2 = NodePath("..")
+charged = NodePath("charged")
 
 [node name="sprite" type="Sprite2D" parent="PLAYER 2/PLAYER 2/KATANAS" unique_id=1806989073]
 position = Vector2(-3.3334196, 13.000027)
@@ -4517,6 +4518,20 @@ position = Vector2(5.5326385, 374.99258)
 rotation = -3.1429598
 scale = Vector2(0.99999994, 0.99999994)
 texture = ExtResource("72_3kf57")
+flip_h = true
+
+[node name="charged" type="Sprite2D" parent="PLAYER 2/PLAYER 2/KATANAS" unique_id=1637440843]
+position = Vector2(-3.3334196, 13.000027)
+rotation = 1.572217
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("174_nxi13")
+flip_h = true
+
+[node name="sprite2" type="Sprite2D" parent="PLAYER 2/PLAYER 2/KATANAS/charged" unique_id=2141439205]
+position = Vector2(5.5326385, 374.99258)
+rotation = -3.1429598
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("174_nxi13")
 flip_h = true
 
 [node name="Area2D" type="Area2D" parent="PLAYER 2/PLAYER 2/KATANAS" unique_id=1309824707]
@@ -4715,6 +4730,7 @@ script = ExtResource("156_oypv6")
 domo = NodePath("Sprite2D4")
 
 [node name="Sprite2D4" type="Sprite2D" parent="PLAYER 2/PLAYER 2/ESCUDO" unique_id=588663089]
+visible = false
 scale = Vector2(0.65, 0.65)
 texture = ExtResource("157_jjhdn")
 
@@ -5321,11 +5337,13 @@ stream = ExtResource("144_jpu7w")
 [node name="nota7" type="AudioStreamPlayer2D" parent="PLAYER 1/PLAYER 1/TECLADO" unique_id=474286720]
 stream = ExtResource("145_axj0b")
 
-[node name="KATANAS" type="Node2D" parent="PLAYER 1/PLAYER 1" unique_id=727216949 node_paths=PackedStringArray("Player1")]
+[node name="KATANAS" type="Node2D" parent="PLAYER 1/PLAYER 1" unique_id=727216949 node_paths=PackedStringArray("Player1", "player2", "charged")]
 visible = false
 position = Vector2(163.33333, -15)
 script = ExtResource("173_qky5c")
 Player1 = NodePath("..")
+player2 = NodePath("../../../PLAYER 2/PLAYER 2")
+charged = NodePath("Charged")
 
 [node name="sprite" type="Sprite2D" parent="PLAYER 1/PLAYER 1/KATANAS" unique_id=491371540]
 position = Vector2(-1.3332963, 11.000032)
@@ -5339,6 +5357,21 @@ position = Vector2(-1.8879089, 370.02902)
 rotation = -3.1071723
 scale = Vector2(0.99999994, 0.99999994)
 texture = ExtResource("72_3kf57")
+flip_h = true
+
+[node name="Charged" type="Sprite2D" parent="PLAYER 1/PLAYER 1/KATANAS" unique_id=1883986152]
+visible = false
+position = Vector2(-1.3332963, 11.000032)
+rotation = 1.5521818
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("174_nxi13")
+flip_h = true
+
+[node name="sprite2" type="Sprite2D" parent="PLAYER 1/PLAYER 1/KATANAS/Charged" unique_id=661655600]
+position = Vector2(-1.8879089, 370.02902)
+rotation = -3.1071723
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("174_nxi13")
 flip_h = true
 
 [node name="Area2D" type="Area2D" parent="PLAYER 1/PLAYER 1/KATANAS" unique_id=932229452]
@@ -5388,6 +5421,7 @@ script = ExtResource("175_gox7s")
 domo = NodePath("Sprite2D4")
 
 [node name="Sprite2D4" type="Sprite2D" parent="PLAYER 1/PLAYER 1/ESCUDO" unique_id=1060486665]
+visible = false
 scale = Vector2(0.65, 0.65)
 texture = ExtResource("157_jjhdn")
 
@@ -5737,6 +5771,8 @@ texture = ExtResource("205_1v8hs")
 [node name="Sprite2D2" type="Sprite2D" parent="controls/JOYSTICK2" unique_id=887231155]
 position = Vector2(342, 334)
 texture = ExtResource("206_fnijx")
+
+[node name="Selection" type="AudioStreamPlayer2D" parent="." unique_id=128764866]
 
 [connection signal="body_entered" from="MENU/CLOUDS/Cloud/Area2D" to="MENU/CLOUDS/Cloud/Area2D" method="_on_body_entered"]
 [connection signal="body_exited" from="MENU/CLOUDS/Cloud/Area2D" to="MENU/CLOUDS/Cloud/Area2D" method="_on_body_exited"]

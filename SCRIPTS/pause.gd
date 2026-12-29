@@ -10,15 +10,10 @@ func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 func _process(delta):
-	if Input.is_action_just_pressed("ui_cancel"):
-		if PLAYER1.process_mode == Node.PROCESS_MODE_DISABLED:
-			return
-		if get_tree().paused:
-			menu.hide()
-			get_tree().paused = false
-		else:
-			menu.show()
-			get_tree().paused = true
+	if PLAYER1.process_mode == Node.PROCESS_MODE_INHERIT:
+		menu.show()
+	else:
+		menu.hide()
 
 func _on_button_pressed():
 	if SELECT == null:
