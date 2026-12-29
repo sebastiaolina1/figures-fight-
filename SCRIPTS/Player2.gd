@@ -7,6 +7,9 @@ var jumps = 0
 var afogado = false
 var impulsionado = false
 var dan = 5
+@export var marreta : Node2D
+@export var marreta_Area : Area2D
+@export var SPRITE3handma : Sprite2D
 @export var arco : Node2D
 @export var JOYSTICK2 : Control
 @export var PALHAÇO : Sprite2D
@@ -175,7 +178,7 @@ func tool(t):
 	else:
 		GEOMETRY.hide()
 	if t == 1:
-		t = randi_range(2, 9)
+		t = randi_range(2, 10)
 		Global.player2 = t
 	if t == 3:
 		if Global.color2 == 2:
@@ -191,6 +194,8 @@ func tool(t):
 		motosserra_Area.monitoring = false
 		espada_Area.monitoring = true
 		teclado_Area.monitoring = false
+		marreta.hide()
+		marreta_Area.monitoring = false
 		teclado.hide()
 		katana.hide()
 		katana_Area.monitoring = false
@@ -216,6 +221,8 @@ func tool(t):
 		katana_Area.monitoring = false
 		arco.hide()
 		varinha.hide()
+		marreta.hide()
+		marreta_Area.monitoring = false
 		varinha_Area.monitoring = false
 	if t == 4:
 		if Global.color2 == 2:
@@ -234,6 +241,8 @@ func tool(t):
 		teclado.hide()
 		katana.hide()
 		katana_Area.monitoring = false
+		marreta.hide()
+		marreta_Area.monitoring = false
 		arco.hide()
 		varinha.hide()
 		varinha_Area.monitoring = false
@@ -252,6 +261,8 @@ func tool(t):
 		espada_Area.monitoring = false
 		teclado_Area.monitoring = false
 		teclado.hide()
+		marreta.hide()
+		marreta_Area.monitoring = false
 		katana.hide()
 		katana_Area.monitoring = false
 		arco.hide()
@@ -273,6 +284,8 @@ func tool(t):
 		motosserra_Area.monitoring = false
 		espada_Area.monitoring = false
 		katana.hide()
+		marreta.hide()
+		marreta_Area.monitoring = false
 		katana_Area.monitoring = false
 		arco.hide()
 		varinha.hide()
@@ -287,6 +300,8 @@ func tool(t):
 		teclado.hide()
 		teclado_Area.monitoring = false
 		foice.hide()
+		marreta.hide()
+		marreta_Area.monitoring = false
 		foice_Area.monitoring = false
 		arma.hide()
 		arma_Area.monitoring = false
@@ -296,6 +311,8 @@ func tool(t):
 		espada_Area.monitoring = false
 		arco.hide()
 		varinha.hide()
+		marreta.hide()
+		marreta_Area.monitoring = false
 		varinha_Area.monitoring = false
 	if t == 8:
 		if Global.color2 == 2:
@@ -316,6 +333,8 @@ func tool(t):
 		motosserra_Area.monitoring = false
 		espada_Area.monitoring = false
 		varinha.hide()
+		marreta.hide()
+		marreta_Area.monitoring = false
 		varinha_Area.monitoring = false
 	if t == 9:
 		if Global.color2 == 2:
@@ -324,6 +343,30 @@ func tool(t):
 			SPRITE3handv.hide()
 		varinha.show()
 		varinha_Area.monitoring = true
+		arco.hide()
+		katana.hide()
+		katana_Area.monitoring = false
+		teclado.hide()
+		teclado_Area.monitoring = false
+		foice.hide()
+		foice_Area.monitoring = false
+		arma.hide()
+		arma_Area.monitoring = false
+		motosserra.hide()
+		espada.hide()
+		motosserra_Area.monitoring = false
+		marreta.hide()
+		marreta_Area.monitoring = false
+		espada_Area.monitoring = false
+	if t == 10:
+		if Global.color2 == 2:
+			SPRITE3handma.show()
+		else:
+			SPRITE3handma.hide()
+		marreta.show()
+		marreta_Area.monitoring = true
+		varinha.hide()
+		varinha_Area.monitoring = false
 		arco.hide()
 		katana.hide()
 		katana_Area.monitoring = false
