@@ -13,8 +13,8 @@ Figure Fight is still in development!
 this game updates all its files on itch io every day
 Currently, the game has:
 We have five types of looks: smile, clown, hat, hairy, and nerd
-We have 8 weapons: sword, scythe, chainsaw, pistol, piano, katana, bow and magical wand
-for playable map(the sky map, minecraft map,the water map and the plan map).
+We have 9 weapons: sword, scythe, chainsaw, pistol, piano, katana,sledgehammer, bow and magical wand
+six playable map(the sky map, minecraft map, airplane map, vulcan map, the water map and the plan map).
 Two playable characters with two skins, click in your character in the menu to chage color him.
 A local multiplayer battle system.
 ## Screenshots
@@ -74,6 +74,8 @@ Vodevil — sergequadrado
 Sneaky Snitch — Kevin MacLeod
 
 ### SOUNDS EFFECTS
+
+thunder clap — https://pixabay.com/users/u_q2hb2391vb-55487232/
 
 Chainsaw Cutting Long — bubba4827
 
