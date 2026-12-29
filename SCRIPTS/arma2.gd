@@ -45,6 +45,8 @@ func especial():
 	time2 = 0
 	pode = true
 func shoot():
+	if !pode:
+		return
 	sound.play()
 	bala.show()
 	bullet.global_rotation = spawn.global_rotation

@@ -7,6 +7,7 @@ extends Node2D
 @export var Watermap : Sprite2D
 @export var Planmap : Sprite2D
 @export var Vulcanmap : Sprite2D
+@export var Airplanemap : Sprite2D
 var map = 3
 func _on_button_pressed():
 	sound.play()
@@ -16,10 +17,10 @@ func _on_button_2_pressed() -> void:
 	sound.play()
 	map +=1
 func _process(_delta):
-	if map >=6:
+	if map >=7:
 		map = 1
 	if map <=0:
-		map = 5
+		map = 6
 	if map==1:
 		Skymap.show()
 		Global.map = 1
@@ -45,3 +46,8 @@ func _process(_delta):
 		Vulcanmap.show()
 	else:
 		Vulcanmap.hide()
+	if map == 6:
+		Global.map=6
+		Airplanemap.show()
+	else:
+		Airplanemap.hide()

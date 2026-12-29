@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c3a3xmekjd7dj"
-path="res://.godot/imported/bullet.png-7441680babe7710ab92332ce9b991e41.ctex"
+uid="uid://25opuyd2h2ca"
+path="res://.godot/imported/Branco helice.png-1fe793023e478ea1475b907161934635.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ASSETS/bullet.png"
-dest_files=["res://.godot/imported/bullet.png-7441680babe7710ab92332ce9b991e41.ctex"]
+source_file="res://ASSETS/Branco helice.png"
+dest_files=["res://.godot/imported/Branco helice.png-1fe793023e478ea1475b907161934635.ctex"]
 
 [params]
 

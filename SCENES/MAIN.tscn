@@ -34,10 +34,16 @@
 [ext_resource type="Script" uid="uid://bpnekjrpnktma" path="res://SCRIPTS/rockarea.gd" id="32_awarq"]
 [ext_resource type="Script" uid="uid://vo3k8f1o7yhl" path="res://SCRIPTS/rock_2.gd" id="33_houqf"]
 [ext_resource type="Script" uid="uid://bafjbwe4qh24l" path="res://SCRIPTS/rock_3.gd" id="34_5wphh"]
+[ext_resource type="Texture2D" uid="uid://jxv41ggnpkyo" path="res://ASSETS/plane.png" id="35_jesk1"]
+[ext_resource type="Script" uid="uid://1i2s3w0b1p2k" path="res://SCENES/mapa_6.gd" id="35_mar5y"]
+[ext_resource type="Script" uid="uid://qmut3pe1bvxv" path="res://SCENES/animatable_body_2d.gd" id="35_ydqsi"]
 [ext_resource type="Script" uid="uid://ddfc7n4ogy6m1" path="res://SCRIPTS/bullet.gd" id="35_yprwj"]
 [ext_resource type="Script" uid="uid://dn66q0ea1q3bc" path="res://SCRIPTS/bala.gd" id="36_xc3bt"]
-[ext_resource type="Texture2D" uid="uid://c3a3xmekjd7dj" path="res://ASSETS/bullet.png" id="37_y5om6"]
+[ext_resource type="Texture2D" uid="uid://b1bb4iiqq16s7" path="res://ASSETS/BALA.png" id="37_nxi13"]
+[ext_resource type="Texture2D" uid="uid://kugr3by18j7f" path="res://ASSETS/helice.png" id="38_egmqp"]
 [ext_resource type="Script" uid="uid://c0ukcj8kuhjln" path="res://SCRIPTS/bullet2.gd" id="38_psnci"]
+[ext_resource type="Script" uid="uid://dqiaet8jf14ut" path="res://SCENES/sprite_2d_2.gd" id="39_egmqp"]
+[ext_resource type="Script" uid="uid://1y0dgsxod08x" path="res://SCENES/limit4.gd" id="39_hyvi8"]
 [ext_resource type="Script" uid="uid://cdrk1f7j6qp8p" path="res://SCRIPTS/bala2.gd" id="39_luch4"]
 [ext_resource type="Script" uid="uid://dkqjatiyb45jt" path="res://SCRIPTS/armaespecial.gd" id="40_pppne"]
 [ext_resource type="Script" uid="uid://clv6tvmq04sm" path="res://SCRIPTS/bulletespecial.gd" id="41_st6d8"]
@@ -285,6 +291,15 @@ size = Vector2(888, 151)
 [sub_resource type="CircleShape2D" id="CircleShape2D_ntd66"]
 radius = 28.01785
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_03dmm"]
+size = Vector2(491, 186)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mar5y"]
+size = Vector2(176, 33)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ydqsi"]
+size = Vector2(198, 33)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5nayf"]
 size = Vector2(23.333618, 89.16666)
 
@@ -382,6 +397,9 @@ size = Vector2(34, 34)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fxvr3"]
 radius = 242.73
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jesk1"]
+load_path = "res://.godot/imported/bullet.png-7441680babe7710ab92332ce9b991e41.ctex"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v4143"]
 size = Vector2(146, 12)
@@ -1269,8 +1287,63 @@ shape = SubResource("CircleShape2D_ntd66")
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("31_auikb")
 
+[node name="MAPA6" type="Node2D" parent="." unique_id=1683347832]
+visible = false
+script = ExtResource("35_mar5y")
+
+[node name="Sprite2D" type="Sprite2D" parent="MAPA6" unique_id=2072846173]
+position = Vector2(598.00006, 341)
+scale = Vector2(1.4177966, 1.6919354)
+texture = ExtResource("29_hj2k4")
+
+[node name="PLANE" type="AnimatableBody2D" parent="MAPA6" unique_id=2072843205]
+position = Vector2(589, 555)
+script = ExtResource("35_ydqsi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MAPA6/PLANE" unique_id=40828975]
+position = Vector2(-3.5, -5)
+shape = SubResource("RectangleShape2D_03dmm")
+
+[node name="Sprite2D" type="Sprite2D" parent="MAPA6/PLANE" unique_id=22625700]
+position = Vector2(-1.4305115e-05, -22.000004)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("35_jesk1")
+
+[node name="Left" type="Area2D" parent="MAPA6/PLANE" unique_id=1215263090]
+position = Vector2(-171, -119)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MAPA6/PLANE/Left" unique_id=1064896818]
+position = Vector2(10, 31)
+shape = SubResource("RectangleShape2D_mar5y")
+
+[node name="right" type="Area2D" parent="MAPA6/PLANE" unique_id=1838196900]
+position = Vector2(114, -118)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MAPA6/PLANE/right" unique_id=1353437995]
+position = Vector2(28, 30)
+shape = SubResource("RectangleShape2D_ydqsi")
+
+[node name="Helice" type="Node2D" parent="MAPA6/PLANE" unique_id=365975524]
+position = Vector2(-17, 9)
+
+[node name="Sprite2D2" type="Sprite2D" parent="MAPA6/PLANE/Helice" unique_id=110976772]
+position = Vector2(-3.8146973e-06, 0)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("38_egmqp")
+script = ExtResource("39_egmqp")
+
+[node name="Area2D" type="Area2D" parent="MAPA6" unique_id=958191249 node_paths=PackedStringArray("player1", "player2")]
+position = Vector2(46, 38)
+script = ExtResource("39_hyvi8")
+player1 = NodePath("../../PLAYER 1/PLAYER 1")
+player2 = NodePath("../../PLAYER 2/PLAYER 2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MAPA6/Area2D" unique_id=1664902311]
+position = Vector2(746, 1628.5)
+shape = SubResource("RectangleShape2D_kgeht")
+
 [node name="BULLET" type="Node2D" parent="." unique_id=516725592]
-position = Vector2(2005, 254)
+position = Vector2(2000, 206)
 scale = Vector2(0.6, 0.6)
 script = ExtResource("35_yprwj")
 
@@ -1284,8 +1357,11 @@ position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
 [node name="Sprite2D" type="Sprite2D" parent="BULLET/Area2D" unique_id=1153961105]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+position = Vector2(3.333333, 0)
+rotation = 1.5707964
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("37_nxi13")
+flip_v = true
 
 [node name="BULLET2" type="Node2D" parent="." unique_id=1611810188]
 position = Vector2(2005, 254)
@@ -1297,15 +1373,16 @@ rotation = 1.5707964
 scale = Vector2(1, 0.62)
 script = ExtResource("39_luch4")
 
+[node name="Sprite2D2" type="Sprite2D" parent="BULLET2/Area2D" unique_id=1386476908]
+position = Vector2(3.3333435, -2.3841858e-07)
+rotation = 1.5707964
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("37_nxi13")
+flip_v = true
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BULLET2/Area2D" unique_id=574240968]
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
-
-[node name="Sprite2D" type="Sprite2D" parent="BULLET2/Area2D" unique_id=1539686761]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
-
-[node name="Area2D2" type="Area2D" parent="BULLET2" unique_id=899636490]
 
 [node name="arma especial" type="Node2D" parent="." unique_id=1241127186]
 position = Vector2(152, 10000)
@@ -1320,9 +1397,11 @@ script = ExtResource("41_st6d8")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial/Area2D" unique_id=992209757]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial/Area2D" unique_id=289123998]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D2" type="Area2D" parent="arma especial" unique_id=2029258695]
 position = Vector2(301, -243.99998)
@@ -1334,9 +1413,11 @@ script = ExtResource("42_8r5mm")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial/Area2D2" unique_id=894234012]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial/Area2D2" unique_id=879232966]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D3" type="Area2D" parent="arma especial" unique_id=1559147679]
 position = Vector2(717, -112)
@@ -1348,9 +1429,11 @@ script = ExtResource("42_8r5mm")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial/Area2D3" unique_id=1712300505]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial/Area2D3" unique_id=1479871847]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D4" type="Area2D" parent="arma especial" unique_id=1426535094]
 position = Vector2(834, -419.99997)
@@ -1362,9 +1445,11 @@ script = ExtResource("42_8r5mm")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial/Area2D4" unique_id=1240661002]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial/Area2D4" unique_id=1733637835]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D5" type="Area2D" parent="arma especial" unique_id=1635035985]
 position = Vector2(516.00006, -405.00003)
@@ -1376,9 +1461,11 @@ script = ExtResource("42_8r5mm")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial/Area2D5" unique_id=1707758618]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial/Area2D5" unique_id=1582345169]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D6" type="Area2D" parent="arma especial" unique_id=984380851]
 position = Vector2(66.00006, -444.00003)
@@ -1390,9 +1477,11 @@ script = ExtResource("42_8r5mm")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial/Area2D6" unique_id=1785192336]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial/Area2D6" unique_id=799576825]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D7" type="Area2D" parent="arma especial" unique_id=701941887]
 position = Vector2(198, -229.00002)
@@ -1404,9 +1493,11 @@ script = ExtResource("42_8r5mm")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial/Area2D7" unique_id=1150011207]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial/Area2D7" unique_id=1750781211]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D8" type="Area2D" parent="arma especial" unique_id=177049567]
 position = Vector2(-96, -253)
@@ -1418,9 +1509,11 @@ script = ExtResource("42_8r5mm")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial/Area2D8" unique_id=642826027]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial/Area2D8" unique_id=13690212]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D9" type="Area2D" parent="arma especial" unique_id=2074467022]
 position = Vector2(-28, -728)
@@ -1432,9 +1525,11 @@ script = ExtResource("42_8r5mm")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial/Area2D9" unique_id=934418260]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial/Area2D9" unique_id=168868765]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D10" type="Area2D" parent="arma especial" unique_id=445887219]
 position = Vector2(368, -694)
@@ -1446,9 +1541,11 @@ script = ExtResource("42_8r5mm")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial/Area2D10" unique_id=1092609212]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial/Area2D10" unique_id=729830041]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D11" type="Area2D" parent="arma especial" unique_id=444365084]
 position = Vector2(603, -890)
@@ -1460,9 +1557,11 @@ script = ExtResource("42_8r5mm")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial/Area2D11" unique_id=1817253304]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial/Area2D11" unique_id=376336372]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D12" type="Area2D" parent="arma especial" unique_id=1140276237]
 position = Vector2(798.99994, -973)
@@ -1474,9 +1573,11 @@ script = ExtResource("42_8r5mm")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial/Area2D12" unique_id=566092726]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial/Area2D12" unique_id=2064475629]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D13" type="Area2D" parent="arma especial" unique_id=725233557]
 position = Vector2(349, -988)
@@ -1488,9 +1589,11 @@ script = ExtResource("42_8r5mm")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial/Area2D13" unique_id=928099706]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial/Area2D13" unique_id=1731322082]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D14" type="Area2D" parent="arma especial" unique_id=1905791475]
 position = Vector2(46, -1183.9999)
@@ -1502,9 +1605,11 @@ script = ExtResource("42_8r5mm")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial/Area2D14" unique_id=1782230720]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial/Area2D14" unique_id=700563357]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D15" type="Area2D" parent="arma especial" unique_id=807645200]
 position = Vector2(550, -1389)
@@ -1516,9 +1621,11 @@ script = ExtResource("42_8r5mm")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial/Area2D15" unique_id=1965947399]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial/Area2D15" unique_id=211369284]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D16" type="Area2D" parent="arma especial" unique_id=766746829]
 position = Vector2(946, -1188.0001)
@@ -1530,9 +1637,11 @@ script = ExtResource("42_8r5mm")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial/Area2D16" unique_id=1826698993]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial/Area2D16" unique_id=1987645637]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D17" type="Area2D" parent="arma especial" unique_id=1925098345]
 position = Vector2(-145, -1139.0001)
@@ -1544,9 +1653,11 @@ script = ExtResource("42_8r5mm")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial/Area2D17" unique_id=1195655474]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial/Area2D17" unique_id=533752792]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D18" type="Area2D" parent="arma especial" unique_id=2043623091]
 position = Vector2(129, -982)
@@ -1558,9 +1669,11 @@ script = ExtResource("42_8r5mm")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial/Area2D18" unique_id=1491235929]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial/Area2D18" unique_id=301445073]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D19" type="Area2D" parent="arma especial" unique_id=507079733]
 position = Vector2(129, -982)
@@ -1572,9 +1685,11 @@ script = ExtResource("42_8r5mm")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial/Area2D19" unique_id=286399607]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial/Area2D19" unique_id=1479105994]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D20" type="Area2D" parent="arma especial" unique_id=1518887518]
 position = Vector2(668, -625.0001)
@@ -1586,9 +1701,11 @@ script = ExtResource("42_8r5mm")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial/Area2D20" unique_id=124194879]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial/Area2D20" unique_id=913861323]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D21" type="Area2D" parent="arma especial" unique_id=981080300]
 position = Vector2(668, -625.0001)
@@ -1600,9 +1717,11 @@ script = ExtResource("42_8r5mm")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial/Area2D21" unique_id=300359483]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial/Area2D21" unique_id=1537636740]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D22" type="Area2D" parent="arma especial" unique_id=1544404704]
 position = Vector2(177.00006, -1666.9999)
@@ -1614,9 +1733,11 @@ script = ExtResource("42_8r5mm")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial/Area2D22" unique_id=581548854]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial/Area2D22" unique_id=182019361]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D23" type="Area2D" parent="arma especial" unique_id=689440543]
 position = Vector2(-89, -1667)
@@ -1628,9 +1749,11 @@ script = ExtResource("42_8r5mm")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial/Area2D23" unique_id=1969592271]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial/Area2D23" unique_id=344987118]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D24" type="Area2D" parent="arma especial" unique_id=768704920]
 position = Vector2(708, -1933)
@@ -1642,9 +1765,11 @@ script = ExtResource("42_8r5mm")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial/Area2D24" unique_id=320769323]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial/Area2D24" unique_id=657478385]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D25" type="Area2D" parent="arma especial" unique_id=1355591618]
 position = Vector2(790, -1503.9998)
@@ -1656,9 +1781,11 @@ script = ExtResource("42_8r5mm")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial/Area2D25" unique_id=253180506]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial/Area2D25" unique_id=2118895058]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D26" type="Area2D" parent="arma especial" unique_id=1011042590]
 rotation = 1.5707964
@@ -1669,11 +1796,11 @@ script = ExtResource("36_xc3bt")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial/Area2D26" unique_id=1931745921]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
-
-[node name="Area2D27" type="Area2D" parent="arma especial" unique_id=2029638953]
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial/Area2D26" unique_id=1237042675]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="arma especial2" type="Node2D" parent="." unique_id=740321423]
 position = Vector2(152, 10000)
@@ -1688,9 +1815,11 @@ script = ExtResource("44_4opxh")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial2/Area2D" unique_id=17570597]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D" type="Sprite2D" parent="arma especial2/Area2D" unique_id=1750022165]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D2" type="Area2D" parent="arma especial2" unique_id=656055523]
 position = Vector2(301, -243.99998)
@@ -1702,9 +1831,11 @@ script = ExtResource("44_4opxh")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial2/Area2D2" unique_id=1659224898]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial2/Area2D2" unique_id=1853211326]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D3" type="Area2D" parent="arma especial2" unique_id=152774652]
 position = Vector2(717, -112)
@@ -1716,9 +1847,11 @@ script = ExtResource("44_4opxh")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial2/Area2D3" unique_id=1242412754]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial2/Area2D3" unique_id=1245591527]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D4" type="Area2D" parent="arma especial2" unique_id=409289371]
 position = Vector2(834, -419.99997)
@@ -1730,9 +1863,11 @@ script = ExtResource("44_4opxh")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial2/Area2D4" unique_id=837074786]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial2/Area2D4" unique_id=10980244]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D5" type="Area2D" parent="arma especial2" unique_id=1962988818]
 position = Vector2(516.00006, -405.00003)
@@ -1741,12 +1876,15 @@ scale = Vector2(1.5, 0.93)
 script = ExtResource("44_4opxh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="arma especial2/Area2D5" unique_id=1214482793]
-position = Vector2(0.00048828125, -4.5832825)
+position = Vector2(0.00048828125, -4.5839844)
+scale = Vector2(1, 0.99999994)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial2/Area2D5" unique_id=1860358969]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial2/Area2D5" unique_id=2129155030]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D6" type="Area2D" parent="arma especial2" unique_id=1606189598]
 position = Vector2(66.00006, -444.00003)
@@ -1758,9 +1896,11 @@ script = ExtResource("44_4opxh")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial2/Area2D6" unique_id=676450856]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial2/Area2D6" unique_id=1134055451]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D7" type="Area2D" parent="arma especial2" unique_id=1536135028]
 position = Vector2(198, -229.00002)
@@ -1772,9 +1912,11 @@ script = ExtResource("44_4opxh")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial2/Area2D7" unique_id=2051309394]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial2/Area2D7" unique_id=80303931]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D8" type="Area2D" parent="arma especial2" unique_id=696046492]
 position = Vector2(-96, -253)
@@ -1786,9 +1928,11 @@ script = ExtResource("44_4opxh")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial2/Area2D8" unique_id=1131818322]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial2/Area2D8" unique_id=405961926]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D9" type="Area2D" parent="arma especial2" unique_id=237940422]
 position = Vector2(-28, -728)
@@ -1800,9 +1944,11 @@ script = ExtResource("44_4opxh")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial2/Area2D9" unique_id=644394555]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial2/Area2D9" unique_id=578339897]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D10" type="Area2D" parent="arma especial2" unique_id=72390135]
 position = Vector2(368, -694)
@@ -1814,9 +1960,11 @@ script = ExtResource("44_4opxh")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial2/Area2D10" unique_id=294513531]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial2/Area2D10" unique_id=573890120]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D11" type="Area2D" parent="arma especial2" unique_id=2144067138]
 position = Vector2(603, -890)
@@ -1828,9 +1976,11 @@ script = ExtResource("44_4opxh")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial2/Area2D11" unique_id=61864888]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial2/Area2D11" unique_id=965198686]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D12" type="Area2D" parent="arma especial2" unique_id=612126443]
 position = Vector2(798.99994, -973)
@@ -1842,9 +1992,11 @@ script = ExtResource("44_4opxh")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial2/Area2D12" unique_id=608981210]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial2/Area2D12" unique_id=1064000311]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D13" type="Area2D" parent="arma especial2" unique_id=731157976]
 position = Vector2(349, -988)
@@ -1856,9 +2008,11 @@ script = ExtResource("44_4opxh")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial2/Area2D13" unique_id=915529759]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial2/Area2D13" unique_id=737145216]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D14" type="Area2D" parent="arma especial2" unique_id=1112536039]
 position = Vector2(46, -1183.9999)
@@ -1870,9 +2024,11 @@ script = ExtResource("44_4opxh")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial2/Area2D14" unique_id=1345452609]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial2/Area2D14" unique_id=1101857156]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D15" type="Area2D" parent="arma especial2" unique_id=1083873188]
 position = Vector2(550, -1389)
@@ -1884,9 +2040,11 @@ script = ExtResource("44_4opxh")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial2/Area2D15" unique_id=426414298]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial2/Area2D15" unique_id=954997334]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D16" type="Area2D" parent="arma especial2" unique_id=955222215]
 position = Vector2(946, -1188.0001)
@@ -1898,9 +2056,11 @@ script = ExtResource("44_4opxh")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial2/Area2D16" unique_id=1829427742]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial2/Area2D16" unique_id=29502832]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D17" type="Area2D" parent="arma especial2" unique_id=1687414384]
 position = Vector2(-145, -1139.0001)
@@ -1912,9 +2072,11 @@ script = ExtResource("44_4opxh")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial2/Area2D17" unique_id=18462442]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial2/Area2D17" unique_id=1346290478]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D18" type="Area2D" parent="arma especial2" unique_id=1704929682]
 position = Vector2(129, -982)
@@ -1926,9 +2088,11 @@ script = ExtResource("44_4opxh")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial2/Area2D18" unique_id=1728352175]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial2/Area2D18" unique_id=297872338]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D19" type="Area2D" parent="arma especial2" unique_id=1294635188]
 position = Vector2(129, -982)
@@ -1940,9 +2104,11 @@ script = ExtResource("44_4opxh")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial2/Area2D19" unique_id=1857728651]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial2/Area2D19" unique_id=2020850728]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D20" type="Area2D" parent="arma especial2" unique_id=260617267]
 position = Vector2(668, -625.0001)
@@ -1954,9 +2120,11 @@ script = ExtResource("44_4opxh")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial2/Area2D20" unique_id=2122075642]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial2/Area2D20" unique_id=498717438]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D21" type="Area2D" parent="arma especial2" unique_id=955334243]
 position = Vector2(668, -625.0001)
@@ -1968,9 +2136,11 @@ script = ExtResource("44_4opxh")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial2/Area2D21" unique_id=1067654424]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial2/Area2D21" unique_id=1584515048]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D22" type="Area2D" parent="arma especial2" unique_id=1207695117]
 position = Vector2(177.00006, -1666.9999)
@@ -1982,9 +2152,11 @@ script = ExtResource("44_4opxh")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial2/Area2D22" unique_id=776256991]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial2/Area2D22" unique_id=1466806551]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D23" type="Area2D" parent="arma especial2" unique_id=313166689]
 position = Vector2(-89, -1667)
@@ -1996,9 +2168,11 @@ script = ExtResource("44_4opxh")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial2/Area2D23" unique_id=928443662]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial2/Area2D23" unique_id=127913661]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D24" type="Area2D" parent="arma especial2" unique_id=946447934]
 position = Vector2(708, -1933)
@@ -2010,9 +2184,11 @@ script = ExtResource("44_4opxh")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial2/Area2D24" unique_id=906221767]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial2/Area2D24" unique_id=600495590]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D25" type="Area2D" parent="arma especial2" unique_id=1507398907]
 position = Vector2(790, -1503.9998)
@@ -2024,9 +2200,11 @@ script = ExtResource("44_4opxh")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial2/Area2D25" unique_id=755058485]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial2/Area2D25" unique_id=1948322346]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="Area2D26" type="Area2D" parent="arma especial2" unique_id=1552181654]
 rotation = 1.5707964
@@ -2037,11 +2215,11 @@ script = ExtResource("44_4opxh")
 position = Vector2(0.00048828125, -4.5832825)
 shape = SubResource("RectangleShape2D_5nayf")
 
-[node name="Sprite2D" type="Sprite2D" parent="arma especial2/Area2D26" unique_id=1041021300]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
-
-[node name="Area2D27" type="Area2D" parent="arma especial2" unique_id=1965738257]
+[node name="Sprite2D2" type="Sprite2D" parent="arma especial2/Area2D26" unique_id=143947495]
+position = Vector2(-3.333332, 0.3994794)
+rotation = 1.5707964
+scale = Vector2(0.57691723, 0.57566893)
+texture = ExtResource("37_nxi13")
 
 [node name="NOTA" type="Area2D" parent="." unique_id=2072705154 node_paths=PackedStringArray("seguir")]
 position = Vector2(2053, 330)
@@ -2101,11 +2279,13 @@ position = Vector2(-3.3333333, 1.6666666)
 scale = Vector2(0.02, 0.02)
 texture = ExtResource("48_tqoa8")
 
-[node name="GAME" type="Node2D" parent="." unique_id=2060450028 node_paths=PackedStringArray("START", "MENU", "MAPA3", "MENUU", "sound", "GAME", "MAPA2", "MAPA5", "CLOUDS", "MAPA4", "PLAYER1", "PLAYER2", "plataforma")]
+[node name="GAME" type="Node2D" parent="." unique_id=2060450028 node_paths=PackedStringArray("START", "MENU", "MAPA3", "MAPA6", "MENUU", "sound", "GAME", "MAPA2", "MAPA5", "CLOUDS", "MAPA4", "PLAYER1", "PLAYER2", "plataforma")]
+visible = false
 script = ExtResource("51_nw61j")
 START = NodePath("Node2D")
 MENU = NodePath("MENU")
 MAPA3 = NodePath("../MAPA3")
+MAPA6 = NodePath("../MAPA6")
 MENUU = NodePath("../MENU")
 sound = NodePath("HIT")
 GAME = NodePath("../MENU")
@@ -3451,7 +3631,7 @@ offset_right = 854.0
 offset_bottom = 440.0
 metadata/_edit_use_anchors_ = true
 
-[node name="maps" type="Node2D" parent="GAME/MENU" unique_id=793535206 node_paths=PackedStringArray("sound", "Skymap", "Lockedmap", "Watermap", "Planmap", "Vulcanmap")]
+[node name="maps" type="Node2D" parent="GAME/MENU" unique_id=793535206 node_paths=PackedStringArray("sound", "Skymap", "Lockedmap", "Watermap", "Planmap", "Vulcanmap", "Airplanemap")]
 script = ExtResource("90_h1u4y")
 sound = NodePath("../../HIT")
 Skymap = NodePath("SkyMap")
@@ -3459,6 +3639,7 @@ Lockedmap = NodePath("LockedMap")
 Watermap = NodePath("watermap")
 Planmap = NodePath("PlanMap")
 Vulcanmap = NodePath("VulcanMap")
+Airplanemap = NodePath("airplanemap")
 
 [node name="Sprite2D" type="Sprite2D" parent="GAME/MENU/maps" unique_id=2081911340]
 position = Vector2(774, 128)
@@ -3496,20 +3677,6 @@ position = Vector2(-2.000001, 4)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("19_m5qwr")
 
-[node name="Button" type="Button" parent="GAME/MENU/maps" unique_id=429594960]
-visibility_layer = 0
-offset_left = 366.0
-offset_top = 82.0
-offset_right = 412.0
-offset_bottom = 176.0
-
-[node name="Button2" type="Button" parent="GAME/MENU/maps" unique_id=1083630115]
-visibility_layer = 0
-offset_left = 749.0
-offset_top = 83.0
-offset_right = 795.0
-offset_bottom = 177.0
-
 [node name="watermap" type="Sprite2D" parent="GAME/MENU/maps" unique_id=656383386]
 position = Vector2(578, 125)
 scale = Vector2(0.15, 0.2)
@@ -3529,6 +3696,30 @@ texture = ExtResource("24_i4mcv")
 position = Vector2(-13.333293, -20)
 scale = Vector2(3.5, 1.5)
 texture = ExtResource("24_i4mcv")
+
+[node name="airplanemap" type="Sprite2D" parent="GAME/MENU/maps" unique_id=1822163686]
+position = Vector2(578, 125)
+scale = Vector2(0.26, 0.313)
+texture = ExtResource("29_hj2k4")
+
+[node name="Sprite2D" type="Sprite2D" parent="GAME/MENU/maps/airplanemap" unique_id=1829475185]
+position = Vector2(3.8461537, 188.49838)
+scale = Vector2(0.5, 0.429)
+texture = ExtResource("35_jesk1")
+
+[node name="Button" type="Button" parent="GAME/MENU/maps" unique_id=429594960]
+visibility_layer = 0
+offset_left = 366.0
+offset_top = 82.0
+offset_right = 412.0
+offset_bottom = 176.0
+
+[node name="Button2" type="Button" parent="GAME/MENU/maps" unique_id=1083630115]
+visibility_layer = 0
+offset_left = 749.0
+offset_top = 83.0
+offset_right = 795.0
+offset_bottom = 177.0
 
 [node name="using" type="Node2D" parent="GAME/MENU" unique_id=1973784647]
 
@@ -4755,7 +4946,7 @@ shape = SubResource("RectangleShape2D_5nayf")
 
 [node name="Sprite2D" type="Sprite2D" parent="PLAYER 2/Area2D" unique_id=830582259]
 scale = Vector2(0.05, 0.05)
-texture = ExtResource("37_y5om6")
+texture = SubResource("CompressedTexture2D_jesk1")
 
 [node name="PLAYER 1" type="Node2D" parent="." unique_id=543078313]
 position = Vector2(200, 400)
@@ -5797,6 +5988,11 @@ texture = ExtResource("206_fnijx")
 [connection signal="body_entered" from="MAPA5/ROCKS/ROCK1" to="MAPA5/ROCKS/ROCK1" method="_on_body_entered"]
 [connection signal="body_entered" from="MAPA5/ROCKS/ROCK2" to="MAPA5/ROCKS/ROCK2" method="_on_body_entered"]
 [connection signal="body_entered" from="MAPA5/ROCKS/ROCK3" to="MAPA5/ROCKS/ROCK3" method="_on_body_entered"]
+[connection signal="body_entered" from="MAPA6/PLANE/Left" to="MAPA6/PLANE" method="_on_left_body_entered"]
+[connection signal="body_exited" from="MAPA6/PLANE/Left" to="MAPA6/PLANE" method="_on_left_body_exited"]
+[connection signal="body_entered" from="MAPA6/PLANE/right" to="MAPA6/PLANE" method="_on_right_body_entered"]
+[connection signal="body_exited" from="MAPA6/PLANE/right" to="MAPA6/PLANE" method="_on_right_body_exited"]
+[connection signal="body_entered" from="MAPA6/Area2D" to="MAPA6/Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="BULLET/Area2D" to="BULLET/Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="BULLET2/Area2D" to="BULLET2/Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="arma especial/Area2D" to="arma especial/Area2D" method="_on_body_entered"]
