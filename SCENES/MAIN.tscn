@@ -35,15 +35,15 @@
 [ext_resource type="Script" uid="uid://vo3k8f1o7yhl" path="res://SCRIPTS/rock_2.gd" id="33_houqf"]
 [ext_resource type="Script" uid="uid://bafjbwe4qh24l" path="res://SCRIPTS/rock_3.gd" id="34_5wphh"]
 [ext_resource type="Texture2D" uid="uid://jxv41ggnpkyo" path="res://ASSETS/plane.png" id="35_jesk1"]
-[ext_resource type="Script" uid="uid://1i2s3w0b1p2k" path="res://SCENES/mapa_6.gd" id="35_mar5y"]
-[ext_resource type="Script" uid="uid://qmut3pe1bvxv" path="res://SCENES/animatable_body_2d.gd" id="35_ydqsi"]
+[ext_resource type="Script" uid="uid://1i2s3w0b1p2k" path="res://SCRIPTS/mapa_6.gd" id="35_mar5y"]
+[ext_resource type="Script" uid="uid://qmut3pe1bvxv" path="res://ASSETS/animatable_body_2d.gd" id="35_ydqsi"]
 [ext_resource type="Script" uid="uid://ddfc7n4ogy6m1" path="res://SCRIPTS/bullet.gd" id="35_yprwj"]
 [ext_resource type="Script" uid="uid://dn66q0ea1q3bc" path="res://SCRIPTS/bala.gd" id="36_xc3bt"]
 [ext_resource type="Texture2D" uid="uid://b1bb4iiqq16s7" path="res://ASSETS/BALA.png" id="37_nxi13"]
 [ext_resource type="Texture2D" uid="uid://kugr3by18j7f" path="res://ASSETS/helice.png" id="38_egmqp"]
 [ext_resource type="Script" uid="uid://c0ukcj8kuhjln" path="res://SCRIPTS/bullet2.gd" id="38_psnci"]
-[ext_resource type="Script" uid="uid://dqiaet8jf14ut" path="res://SCENES/sprite_2d_2.gd" id="39_egmqp"]
-[ext_resource type="Script" uid="uid://1y0dgsxod08x" path="res://SCENES/limit4.gd" id="39_hyvi8"]
+[ext_resource type="Script" uid="uid://dqiaet8jf14ut" path="res://SCRIPTS/sprite_2d_2.gd" id="39_egmqp"]
+[ext_resource type="Script" uid="uid://1y0dgsxod08x" path="res://SCRIPTS/limit4.gd" id="39_hyvi8"]
 [ext_resource type="Script" uid="uid://cdrk1f7j6qp8p" path="res://SCRIPTS/bala2.gd" id="39_luch4"]
 [ext_resource type="Script" uid="uid://dkqjatiyb45jt" path="res://SCRIPTS/armaespecial.gd" id="40_pppne"]
 [ext_resource type="Script" uid="uid://clv6tvmq04sm" path="res://SCRIPTS/bulletespecial.gd" id="41_st6d8"]
@@ -76,7 +76,7 @@
 [ext_resource type="Texture2D" uid="uid://clmdb0mi1qfig" path="res://ASSETS/DADO.png" id="68_3eaye"]
 [ext_resource type="Texture2D" uid="uid://b5rie5bdwcnk4" path="res://ASSETS/gun.png" id="69_5sfj3"]
 [ext_resource type="Texture2D" uid="uid://b54mdye0ursw2" path="res://ASSETS/foice.png" id="70_s3vey"]
-[ext_resource type="Script" uid="uid://dgee3ycus70cy" path="res://SCENES/player_22.gd" id="71_ek2kp"]
+[ext_resource type="Script" uid="uid://dgee3ycus70cy" path="res://SCRIPTS/player_22.gd" id="71_ek2kp"]
 [ext_resource type="Texture2D" uid="uid://1213k6e2ehq2" path="res://ASSETS/teclado.png" id="71_o0t0y"]
 [ext_resource type="Texture2D" uid="uid://c731ah6nli8s0" path="res://ASSETS/katana.png" id="72_3kf57"]
 [ext_resource type="Texture2D" uid="uid://bk4sp1k4mhj3p" path="res://ASSETS/arco carregado.png" id="73_s2b2u"]
@@ -85,7 +85,7 @@
 [ext_resource type="Script" uid="uid://2nyj135ix40o" path="res://SCRIPTS/player_1.gd" id="76_dcrjr"]
 [ext_resource type="Script" uid="uid://dhpe64rq3tvbt" path="res://SCRIPTS/acessorios.gd" id="77_da88h"]
 [ext_resource type="Texture2D" uid="uid://c4y7fmonh7xfr" path="res://ASSETS/nerd.png" id="78_it6e5"]
-[ext_resource type="Script" uid="uid://bhtfmngcavrp" path="res://SCENES/player_11.gd" id="79_anrgn"]
+[ext_resource type="Script" uid="uid://bhtfmngcavrp" path="res://SCRIPTS/player_11.gd" id="79_anrgn"]
 [ext_resource type="Texture2D" uid="uid://dkkfuk7qpfwk" path="res://ASSETS/cabeludo.png" id="79_fgpm3"]
 [ext_resource type="Texture2D" uid="uid://ligwykuujefy" path="res://ASSETS/palhaço.png" id="80_ag3qg"]
 [ext_resource type="Texture2D" uid="uid://ew3ku81mgdir" path="res://ASSETS/smile.png" id="81_88pd6"]
@@ -175,17 +175,23 @@
 [ext_resource type="Script" uid="uid://b0yn5a6xc140p" path="res://SCRIPTS/arco.gd" id="164_hrjaa"]
 [ext_resource type="Script" uid="uid://c0yu6qqe0p4l7" path="res://SCRIPTS/varinha.gd" id="165_fdthy"]
 [ext_resource type="Script" uid="uid://c7jtmlqp0l18i" path="res://SCRIPTS/areavarinha.gd" id="166_6n3pu"]
-[ext_resource type="Script" uid="uid://b1d2dw2qi6m30" path="res://SCENES/marreta2.gd" id="166_qp6nd"]
-[ext_resource type="Script" uid="uid://bc6ged03ojn7h" path="res://SCENES/areamarreta2.gd" id="167_bpw0t"]
+[ext_resource type="Script" uid="uid://b1d2dw2qi6m30" path="res://SCRIPTS/marreta2.gd" id="166_qp6nd"]
+[ext_resource type="Script" uid="uid://bc6ged03ojn7h" path="res://ASSETS/areamarreta2.gd" id="167_bpw0t"]
 [ext_resource type="Script" uid="uid://c3t8j3lx2ejf4" path="res://SCRIPTS/espada.gd" id="167_jy1ve"]
 [ext_resource type="Script" uid="uid://dbb1d7w6wlvnf" path="res://SCRIPTS/areaespada.gd" id="168_0xvfw"]
 [ext_resource type="Script" uid="uid://cq3n3vycewuvn" path="res://SCRIPTS/foice.gd" id="169_4ek55"]
+[ext_resource type="Texture2D" uid="uid://cswnlmqxwli3s" path="res://ASSETS/MARRETA CHARGED.png" id="169_qw4ls"]
 [ext_resource type="Script" uid="uid://dmciwiuvtemjb" path="res://SCRIPTS/areafoice.gd" id="170_3hl05"]
+[ext_resource type="Texture2D" uid="uid://q6hb3tfdj1rs" path="res://ASSETS/MARRETA rain1.png" id="170_wopld"]
 [ext_resource type="Script" uid="uid://drn8cqluhoiwv" path="res://SCRIPTS/teclado.gd" id="171_f78k7"]
+[ext_resource type="Texture2D" uid="uid://d33ec7nauyba3" path="res://ASSETS/MARRETA rain2.png" id="171_i4mcv"]
+[ext_resource type="Texture2D" uid="uid://ig5hwqc0ep1s" path="res://ASSETS/MARRETA rain3.png" id="172_2om0y"]
 [ext_resource type="Script" uid="uid://orqk2ggcrdr5" path="res://SCRIPTS/areateclado.gd" id="172_yu6js"]
 [ext_resource type="Script" uid="uid://dlronf62xwnxi" path="res://SCRIPTS/katanas.gd" id="173_qky5c"]
+[ext_resource type="Texture2D" uid="uid://nmy1bnn6ml6a" path="res://ASSETS/MARRETA rain4.png" id="173_rntw8"]
 [ext_resource type="Texture2D" uid="uid://bbjqxvt0h2yl7" path="res://ASSETS/katana carregadA.png" id="174_nxi13"]
 [ext_resource type="Script" uid="uid://5nvm6suu2vg7" path="res://SCRIPTS/areakatana.gd" id="174_twxs0"]
+[ext_resource type="AudioStream" uid="uid://2n0j24v7jw62" path="res://SONGS/u_q2hb2391vb-thunder-clap-521194.mp3" id="175_ft6wv"]
 [ext_resource type="Script" uid="uid://bhsmv8rdunfxp" path="res://SCRIPTS/escudo2.gd" id="175_gox7s"]
 [ext_resource type="Script" uid="uid://82t3814w4gqv" path="res://SCRIPTS/arrow_2.gd" id="176_iu8i7"]
 [ext_resource type="AudioStream" uid="uid://b1r0evrvexr8m" path="res://SONGS/dennish18-arrow-wood-impact-146418.mp3" id="177_78a06"]
@@ -195,8 +201,8 @@
 [ext_resource type="Script" uid="uid://bwj1uiamepseq" path="res://SCRIPTS/notas_3.gd" id="181_ro3nb"]
 [ext_resource type="Script" uid="uid://k1bx34s5sje7" path="res://SCRIPTS/notas_2.gd" id="182_u4o1e"]
 [ext_resource type="Script" uid="uid://dy5coi4bdqg1f" path="res://SCRIPTS/notas_4.gd" id="183_jeim0"]
-[ext_resource type="Script" uid="uid://bnkqb2r1k6y4k" path="res://SCENES/marreta.gd" id="183_y2466"]
-[ext_resource type="Script" uid="uid://cwqo4akmvonif" path="res://SCENES/areamarreta.gd" id="184_46ile"]
+[ext_resource type="Script" uid="uid://bnkqb2r1k6y4k" path="res://SCRIPTS/marreta.gd" id="183_y2466"]
+[ext_resource type="Script" uid="uid://cwqo4akmvonif" path="res://ASSETS/areamarreta.gd" id="184_46ile"]
 [ext_resource type="Script" uid="uid://d18s6bo74okhf" path="res://SCRIPTS/teclado_especial_2.gd" id="184_i0mva"]
 [ext_resource type="Script" uid="uid://b5svew23hoihl" path="res://SCRIPTS/notas11.gd" id="185_jb70r"]
 [ext_resource type="Script" uid="uid://cbhak5nkjjwhq" path="res://SCRIPTS/notas33.gd" id="186_o2fsq"]
@@ -221,8 +227,12 @@
 [ext_resource type="Texture2D" uid="uid://davhk77k1li1m" path="res://ASSETS/joystik centro.png" id="205_1v8hs"]
 [ext_resource type="Texture2D" uid="uid://caq61xwu361nf" path="res://ASSETS/joystick fora.png" id="206_fnijx"]
 [ext_resource type="Script" uid="uid://e1eftmxr036f" path="res://SCRIPTS/joystick_2.gd" id="207_pad6t"]
-[ext_resource type="Script" uid="uid://bu1qphmt43kw6" path="res://SCENES/end.gd" id="222_k2wba"]
+[ext_resource type="Script" uid="uid://bu1qphmt43kw6" path="res://ASSETS/end.gd" id="222_k2wba"]
+[ext_resource type="Script" uid="uid://my2ygakq0uaq" path="res://SCRIPTS/arearain.gd" id="222_wopld"]
 [ext_resource type="Texture2D" uid="uid://duenquo1mcvy4" path="res://ASSETS/FUNDO PRETO.jpg" id="223_qrl3v"]
+[ext_resource type="Texture2D" uid="uid://ddhmmb7i5ce2h" path="res://ASSETS/RAIN2.png" id="223_rntw8"]
+[ext_resource type="Texture2D" uid="uid://ctv52d4n0xbhj" path="res://ASSETS/RAIN.png" id="224_ft6wv"]
+[ext_resource type="Script" uid="uid://b8obk5h3jjvbp" path="res://ASSETS/arearain.gd" id="225_y40h2"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_q0ty2"]
 load_path = "res://.godot/imported/cloud pres.png-0999663f6577e7f8eadf2f00a1e967b8.ctex"
@@ -407,6 +417,26 @@ size = Vector2(34, 34)
 [sub_resource type="CircleShape2D" id="CircleShape2D_fxvr3"]
 radius = 242.73
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_ft6wv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("170_wopld")
+}, {
+"duration": 1.0,
+"texture": ExtResource("171_i4mcv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("172_2om0y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("173_rntw8")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cv0w3"]
 size = Vector2(64.945625, 138.08267)
 
@@ -453,6 +483,23 @@ scale_min = 0.049999997
 scale_max = 0.07
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fkors"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rntw8"]
+size = Vector2(189.9666, 84.919495)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hj2k4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("223_rntw8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("224_ft6wv")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="MAIN" type="Node2D" unique_id=2046274540 node_paths=PackedStringArray("PLAYER1", "PLAYER2")]
 script = ExtResource("1_yqhj2")
@@ -2298,6 +2345,7 @@ scale = Vector2(0.02, 0.02)
 texture = ExtResource("48_tqoa8")
 
 [node name="GAME" type="Node2D" parent="." unique_id=2060450028 node_paths=PackedStringArray("START", "MENU", "MAPA3", "MAPA6", "MENUU", "sound", "GAME", "MAPA2", "MAPA5", "CLOUDS", "MAPA4", "PLAYER1", "PLAYER2", "plataforma")]
+visible = false
 script = ExtResource("51_nw61j")
 START = NodePath("Node2D")
 MENU = NodePath("MENU")
@@ -5326,17 +5374,38 @@ texture = ExtResource("157_jjhdn")
 scale = Vector2(0.65, 0.65)
 shape = SubResource("CircleShape2D_fxvr3")
 
-[node name="MARRETA" type="Node2D" parent="PLAYER 2/PLAYER 2" unique_id=343895018 node_paths=PackedStringArray("player2", "JOYSTICK2")]
+[node name="MARRETA" type="Node2D" parent="PLAYER 2/PLAYER 2" unique_id=343895018 node_paths=PackedStringArray("player2", "JOYSTICK2", "sprite", "charged", "special_sprite", "thunder", "spawn", "rain", "rain_Area", "rainanime")]
+visible = false
 position = Vector2(96.000015, 0)
 script = ExtResource("166_qp6nd")
 player2 = NodePath("..")
 JOYSTICK2 = NodePath("../../../controls/JOYSTICK2")
+sprite = NodePath("sprite")
+charged = NodePath("charged")
+special_sprite = NodePath("Special")
+thunder = NodePath("thunder")
+spawn = NodePath("Spawn")
+rain = NodePath("../../../ESPECIALS/rain2")
+rain_Area = NodePath("../../../ESPECIALS/rain2/Area2D")
+rainanime = NodePath("../../../ESPECIALS/rain2/AnimatedSprite2D")
 
 [node name="sprite" type="Sprite2D" parent="PLAYER 2/PLAYER 2/MARRETA" unique_id=199043933]
 position = Vector2(71.84401, -2.1560345)
 rotation = 1.5521818
 texture = ExtResource("91_cv0w3")
 flip_h = true
+
+[node name="charged" type="Sprite2D" parent="PLAYER 2/PLAYER 2/MARRETA" unique_id=1875099575]
+position = Vector2(71.843994, -2.1560059)
+rotation = 1.5521818
+texture = ExtResource("169_qw4ls")
+flip_h = true
+
+[node name="Special" type="AnimatedSprite2D" parent="PLAYER 2/PLAYER 2/MARRETA" unique_id=1802959587]
+position = Vector2(70, 0)
+rotation = 1.5707964
+sprite_frames = SubResource("SpriteFrames_ft6wv")
+frame_progress = 0.2044664
 
 [node name="Area2D" type="Area2D" parent="PLAYER 2/PLAYER 2/MARRETA" unique_id=1695031768]
 position = Vector2(53.843983, -18.156012)
@@ -5379,7 +5448,10 @@ rotation = -3.1384394
 texture = ExtResource("127_8nu37")
 
 [node name="Spawn" type="Node2D" parent="PLAYER 2/PLAYER 2/MARRETA" unique_id=1481232929]
-position = Vector2(18.666687, 9)
+position = Vector2(123.99994, -4.000061)
+
+[node name="thunder" type="AudioStreamPlayer2D" parent="PLAYER 2/PLAYER 2/MARRETA" unique_id=830017683]
+stream = ExtResource("175_ft6wv")
 
 [node name="HIT2" type="AudioStreamPlayer2D" parent="PLAYER 2" unique_id=86711320]
 position = Vector2(0, 6.1035156e-05)
@@ -6062,17 +6134,38 @@ texture = ExtResource("127_8nu37")
 [node name="Spawn" type="Node2D" parent="PLAYER 1/PLAYER 1/KATANAS" unique_id=1181184388]
 position = Vector2(18.666687, 9)
 
-[node name="MARRETA" type="Node2D" parent="PLAYER 1/PLAYER 1" unique_id=1619446487 node_paths=PackedStringArray("player1", "JOYSTICK1")]
+[node name="MARRETA" type="Node2D" parent="PLAYER 1/PLAYER 1" unique_id=1619446487 node_paths=PackedStringArray("player1", "JOYSTICK1", "charged", "sprite", "spawn", "rain", "sprite_special", "rain_Area", "thunder", "rainanime")]
+visible = false
 position = Vector2(96.000015, 0)
 script = ExtResource("183_y2466")
 player1 = NodePath("..")
 JOYSTICK1 = NodePath("../../../controls/JOYSTICK1")
+charged = NodePath("charged")
+sprite = NodePath("sprite")
+spawn = NodePath("Spawn")
+rain = NodePath("../../../ESPECIALS/rain")
+sprite_special = NodePath("Special")
+rain_Area = NodePath("../../../ESPECIALS/rain/Area2D")
+thunder = NodePath("thunder")
+rainanime = NodePath("../../../ESPECIALS/rain/AnimatedSprite2D")
 
 [node name="sprite" type="Sprite2D" parent="PLAYER 1/PLAYER 1/MARRETA" unique_id=1316139543]
 position = Vector2(71.84401, -2.1560345)
 rotation = 1.5521818
 texture = ExtResource("91_cv0w3")
 flip_h = true
+
+[node name="charged" type="Sprite2D" parent="PLAYER 1/PLAYER 1/MARRETA" unique_id=1099662207]
+position = Vector2(71.84401, -2.1560345)
+rotation = 1.5521818
+texture = ExtResource("169_qw4ls")
+flip_h = true
+
+[node name="Special" type="AnimatedSprite2D" parent="PLAYER 1/PLAYER 1/MARRETA" unique_id=1229227083]
+position = Vector2(70, 0)
+rotation = 1.5707964
+sprite_frames = SubResource("SpriteFrames_ft6wv")
+frame_progress = 0.047059264
 
 [node name="Area2D" type="Area2D" parent="PLAYER 1/PLAYER 1/MARRETA" unique_id=1565540012]
 position = Vector2(53.843983, -18.156012)
@@ -6115,7 +6208,10 @@ rotation = -3.1384394
 texture = ExtResource("127_8nu37")
 
 [node name="Spawn" type="Node2D" parent="PLAYER 1/PLAYER 1/MARRETA" unique_id=1055402992]
-position = Vector2(18.666687, 9)
+position = Vector2(124, -4)
+
+[node name="thunder" type="AudioStreamPlayer2D" parent="PLAYER 1/PLAYER 1/MARRETA" unique_id=1385047912]
+stream = ExtResource("175_ft6wv")
 
 [node name="ESCUDO" type="Area2D" parent="PLAYER 1/PLAYER 1" unique_id=1718727771 node_paths=PackedStringArray("domo")]
 script = ExtResource("175_gox7s")
@@ -6442,6 +6538,44 @@ position = Vector2(0.00012207031, -7.6293945e-06)
 texture = ExtResource("200_8nure")
 process_material = SubResource("ParticleProcessMaterial_m2wt6")
 
+[node name="rain" type="Node2D" parent="ESPECIALS" unique_id=2069679981]
+position = Vector2(288.6283, -1823.7986)
+scale = Vector2(4, 4)
+
+[node name="Area2D" type="Area2D" parent="ESPECIALS/rain" unique_id=1716691508]
+position = Vector2(-85.01227, 4.7873025)
+script = ExtResource("222_wopld")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ESPECIALS/rain/Area2D" unique_id=1512930734]
+position = Vector2(-8.973602, -4.55249)
+scale = Vector2(1.0000012, 1.0000012)
+shape = SubResource("RectangleShape2D_rntw8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="ESPECIALS/rain" unique_id=1190151650]
+position = Vector2(-83.999756, -0.21017933)
+rotation = -1.5707964
+sprite_frames = SubResource("SpriteFrames_hj2k4")
+frame_progress = 0.40180138
+
+[node name="rain2" type="Node2D" parent="ESPECIALS" unique_id=380280861]
+position = Vector2(288.6283, -1823.7986)
+scale = Vector2(4, 4)
+
+[node name="Area2D" type="Area2D" parent="ESPECIALS/rain2" unique_id=1987684688]
+position = Vector2(-85.01227, 4.7873025)
+script = ExtResource("225_y40h2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ESPECIALS/rain2/Area2D" unique_id=1248534335]
+position = Vector2(-8.973602, -4.55249)
+scale = Vector2(1.0000012, 1.0000012)
+shape = SubResource("RectangleShape2D_rntw8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="ESPECIALS/rain2" unique_id=972510243]
+position = Vector2(-83.999756, -0.21017933)
+rotation = -1.5707964
+sprite_frames = SubResource("SpriteFrames_hj2k4")
+frame_progress = 0.47205245
+
 [node name="controls" type="CanvasLayer" parent="." unique_id=459655029 node_paths=PackedStringArray("player1")]
 visible = false
 script = ExtResource("203_4qgmq")
@@ -6696,3 +6830,5 @@ texture = ExtResource("223_qrl3v")
 [connection signal="body_entered" from="ESPECIALS/teleport2/dano" to="ESPECIALS/teleport2/dano" method="_on_body_entered"]
 [connection signal="body_entered" from="ESPECIALS/RED/Area2D" to="ESPECIALS/RED/Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="ESPECIALS/RED2/Area2D" to="ESPECIALS/RED2/Area2D" method="_on_body_entered"]
+[connection signal="body_entered" from="ESPECIALS/rain/Area2D" to="ESPECIALS/rain/Area2D" method="_on_body_entered"]
+[connection signal="body_entered" from="ESPECIALS/rain2/Area2D" to="ESPECIALS/rain2/Area2D" method="_on_body_entered"]
