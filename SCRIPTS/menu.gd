@@ -13,10 +13,12 @@ extends Node2D
 @export var choose7 : Sprite2D
 @export var choose8 : Sprite2D
 @export var choose9 : Sprite2D
+@export var choose10 : Sprite2D
 @export var choose7_sprite : Sprite2D
 @export var choose6_sprite : Sprite2D
 @export var choose8_sprite : Sprite2D
 @export var choose9_sprite : Sprite2D
+@export var choose10_sprite : Sprite2D
 @export var choose12 : Sprite2D
 @export var choose22 : Sprite2D
 @export var choose32 : Sprite2D
@@ -26,6 +28,7 @@ extends Node2D
 @export var choose72 : Sprite2D
 @export var choose82 : Sprite2D
 @export var choose92 : Sprite2D
+@export var choose102 : Sprite2D
 @export var GAME : Node2D
 @export var choose6_sprite2 : Sprite2D
 @export var choose7_sprite2 : Sprite2D
@@ -39,6 +42,7 @@ extends Node2D
 @export var choose5_sprite2 : Sprite2D
 @export var choose8_sprite2 : Sprite2D
 @export var choose9_sprite2 : Sprite2D
+@export var choose10_sprite2 : Sprite2D
 @export var sound : AudioStreamPlayer2D
 @export var Player1 : Script
 @export var Player2 : Script
@@ -112,6 +116,13 @@ func _on_button_pressed(extra_arg_0):
 		else:
 			choose9.hide()
 			choose9_sprite.hide()
+		if extra_arg_0 == -10:
+			chosed = 10
+			choose10.show()
+			choose10_sprite.show()
+		else:
+			choose10.hide()
+			choose10_sprite.hide()
 	if(extra_arg_0>10):
 		if(extra_arg_0 == 11):
 			choose12.show()
@@ -174,6 +185,13 @@ func _on_button_pressed(extra_arg_0):
 		else:
 			choose92.hide()
 			choose9_sprite2.hide()
+		if extra_arg_0 == 1010:
+			chosed2 = 10
+			choose102.show()
+			choose10_sprite2.show()
+		else:
+			choose102.hide()
+			choose10_sprite2.hide()
 func out():
 	Global.player1 = chosed
 	Global.player2 = chosed2

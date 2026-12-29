@@ -29,6 +29,9 @@ var dan = 5
 @export var SPRITE3handt : Sprite2D
 @export var SPRITE3handk : Sprite2D
 @export var SPRITE3handa : Sprite2D
+@export var SPRITE3handma : Sprite2D
+@export var marreta : Node2D
+@export var marreta_Area : Area2D
 @export var ENEMY : CharacterBody2D
 @export var CLOUDS : Node2D
 @export var PLACAR : Label
@@ -202,8 +205,9 @@ func tool(t):
 	else:
 		GEOMETRY.hide()
 	if t == 1:
-		t = randi_range(2, 9)
+		t = randi_range(2, 10)
 		Global.player1 = t
+		
 	if t == 3:
 		if Global.color1 == 2:
 			SPRITE3hands.show()
@@ -224,6 +228,8 @@ func tool(t):
 		arco.hide()
 		varinha_Area.monitoring = false
 		varinha.hide()
+		marreta.hide()
+		marreta_Area.monitoring = false
 	if t == 2:
 		if Global.color1 == 2:
 			SPRITE3handm.show()
@@ -244,6 +250,8 @@ func tool(t):
 		arco.hide()
 		varinha_Area.monitoring = false
 		varinha.hide()
+		marreta.hide()
+		marreta_Area.monitoring = false
 	if t == 4:
 		if Global.color1 == 2:
 			SPRITE3hand.show()
@@ -264,6 +272,8 @@ func tool(t):
 		arco.hide()
 		varinha_Area.monitoring = false
 		varinha.hide()
+		marreta.hide()
+		marreta_Area.monitoring = false
 	if t == 5:
 		if Global.color1 == 2:
 			SPRITE3handf.show()
@@ -284,6 +294,8 @@ func tool(t):
 		arco.hide()
 		varinha_Area.monitoring = false
 		varinha.hide()
+		marreta.hide()
+		marreta_Area.monitoring = false
 	if t == 6:
 		if Global.color1 == 2:
 			SPRITE3handt.show()
@@ -304,6 +316,8 @@ func tool(t):
 		arco.hide()
 		varinha_Area.monitoring = false
 		varinha.hide()
+		marreta.hide()
+		marreta_Area.monitoring = false
 	if t == 7:
 		if Global.color1 == 2:
 			SPRITE3handk.show()
@@ -324,6 +338,8 @@ func tool(t):
 		arco.hide()
 		varinha_Area.monitoring = false
 		varinha.hide()
+		marreta.hide()
+		marreta_Area.monitoring = false
 	if t == 8:
 		if Global.color1 == 2:
 			SPRITE3handa.show()
@@ -344,6 +360,10 @@ func tool(t):
 		espada_Area.monitoring = false
 		varinha_Area.monitoring = false
 		varinha.hide()
+		marreta.hide()
+		marreta_Area.monitoring = false
+		marreta.hide()
+		marreta_Area.monitoring = false
 	if t == 9:
 		if Global.color1 == 2:
 			SPRITE3handv.show()
@@ -351,6 +371,30 @@ func tool(t):
 			SPRITE3handv.hide()
 		varinha_Area.monitoring = true
 		varinha.show()
+		arco.hide()
+		katana.hide()
+		katana_Area.monitoring = false
+		teclado.hide()
+		teclado_Area.monitoring = false
+		foice.hide()
+		foice_Area.monitoring = false
+		arma.hide()
+		arma_Area.monitoring = false
+		motosserra.hide()
+		espada.hide()
+		motosserra_Area.monitoring = false
+		espada_Area.monitoring = false
+		marreta.hide()
+		marreta_Area.monitoring = false
+	if t == 10:
+		if Global.color1 == 2:
+			SPRITE3handma.show()
+		else:
+			SPRITE3handma.hide()
+		marreta.show()
+		marreta_Area.monitoring = true
+		varinha_Area.monitoring = false
+		varinha.hide()
 		arco.hide()
 		katana.hide()
 		katana_Area.monitoring = false
