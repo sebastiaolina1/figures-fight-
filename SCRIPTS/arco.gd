@@ -1,7 +1,7 @@
 extends Node2D
 
 const RAIO = 40
-const VELOCIDADE = 15.0
+const VELOCIDADE = 12.0
 var angulo_destino = 90.0
 @export var spawn : Node2D
 @export var flecha :Area2D 

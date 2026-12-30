@@ -6,11 +6,18 @@ var origem: Vector2
 @export var sound : AudioStreamPlayer2D
 @export var button : Button
 @export var barra : Node2D
+@export var chooses_laranja : Array[Sprite2D]
 func _ready():
 	origem = position
 	destino = position
 
 func _process(delta):
+	if Global.color2 == 1:
+		for h in chooses_laranja:
+			h.hide()
+	else:
+		for h in chooses_laranja:
+			h.show()
 	if Input.is_action_just_pressed("ui_cancel"):
 		OUT()
 	if arrastando:

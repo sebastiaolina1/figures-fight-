@@ -22,11 +22,18 @@ var origem: Vector2
 @export var chooseGeometry :Sprite2D
 @export var Pirata: Sprite2D
 @export var choosePirata :Sprite2D
+@export var chooses_laranja : Array[Sprite2D]
 func _ready():
 	origem = position
 	destino = position
 
 func _process(delta):
+	if Global.color1 == 1:
+		for h in chooses_laranja:
+			h.hide()
+	else:
+		for h in chooses_laranja:
+			h.show()
 	if Global.skin1 == 1:
 		Chapeu.hide()
 		Nerd.hide()
@@ -194,7 +201,7 @@ func _on_button_pressed() -> void:
 		Global.menu1 = 2
 		button.visible = true
 		sound.play()
-		destino = origem - Vector2(-425, 0)
+		destino = origem - Vector2(-435, 0)
 		arrastando = true
 func OUT() -> void:
 	if Global.menu1 == 2:
