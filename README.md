@@ -60,6 +60,8 @@ This project is still in development, and I'm REALLY happy with what I've manage
 # TO PLAY
 YouTube video for you to watch the game's gameplay (: https://youtu.be/n4z6qpMMU8c
 ahh, you want to play? REALLY? MY GOSHHH, PLAY HERE PLIS https://guilhermesantoss.itch.io/figures-fight
+## ANDROID VERSION DOWNLOAD
+APK:https://guilhermesantoss.itch.io/figures-fight-apk
 ## CREDITS!!
 ### MUSICS
 
