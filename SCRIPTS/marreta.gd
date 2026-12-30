@@ -15,6 +15,7 @@ var Player1 : CharacterBody2D = player1
 @export var rain_Area : Area2D
 @export var thunder : AudioStreamPlayer2D
 @export var rainanime : AnimatedSprite2D
+@export var area_marreta : Area2D
 var pode = true
 func _ready():
 	rain_Area.monitoring = false
@@ -27,6 +28,7 @@ func special():
 	thunder.play()
 	rain_Area.monitoring = true
 	rain.global_position = spawn.global_position
+	area_marreta.dano = 25
 	await get_tree().create_timer(0.5).timeout
 	rain_Area.monitoring = false
 	rain.hide()
@@ -38,6 +40,7 @@ func special():
 	sprite.hide()
 	scale *= 1.5
 	await get_tree().create_timer(10).timeout
+	area_marreta.dano = 20
 	scale /= 1.5
 	sprite.show()
 	sprite_special.hide()
