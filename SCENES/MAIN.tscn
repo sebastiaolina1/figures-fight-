@@ -107,7 +107,6 @@
 [ext_resource type="Texture2D" uid="uid://cucb75m2ih32j" path="res://ASSETS/Captura de tela 2026-12-20 195808.png" id="96_ychpr"]
 [ext_resource type="Script" uid="uid://bmqebcfkcn68n" path="res://SCRIPTS/div.gd" id="97_wygax"]
 [ext_resource type="Script" uid="uid://bj6fikpifarrc" path="res://SCRIPTS/div_2.gd" id="98_o1dbj"]
-[ext_resource type="Texture2D" uid="uid://taoh2j8jkffo" path="res://ASSETS/foice especial.png" id="99_a42sv"]
 [ext_resource type="Texture2D" uid="uid://b36c8r18cphwx" path="res://ASSETS/gota.png" id="100_g1mww"]
 [ext_resource type="Script" uid="uid://d4fexrgxm6p22" path="res://SCRIPTS/opcoes.gd" id="101_fkudp"]
 [ext_resource type="Script" uid="uid://de6pmbegevefh" path="res://SCRIPTS/menuoptions.gd" id="102_gy7f8"]
@@ -116,16 +115,24 @@
 [ext_resource type="Texture2D" uid="uid://bmt3d11uayjmj" path="res://ASSETS/music bar butom.png" id="105_n8hia"]
 [ext_resource type="Script" uid="uid://0kwden6kuxp7" path="res://SCRIPTS/collision.gd" id="106_20iyk"]
 [ext_resource type="Texture2D" uid="uid://fx8naxyomqi6" path="res://ASSETS/mute ye.png" id="107_wg262"]
+[ext_resource type="Script" uid="uid://bgmwq2kc7btv3" path="res://SCRIPTS/plane.gd" id="108_5wphh"]
 [ext_resource type="Texture2D" uid="uid://dm0idwg7coh45" path="res://ASSETS/mute no.png" id="108_ej2fo"]
 [ext_resource type="Script" uid="uid://cgyuwcce0dgnt" path="res://SCRIPTS/water_kill.gd" id="109_apk3d"]
 [ext_resource type="Script" uid="uid://cf4uwfgajroqv" path="res://SCRIPTS/music.gd" id="110_a35pe"]
+[ext_resource type="Texture2D" uid="uid://drq1s6hlywhse" path="res://ASSETS/foice1.png" id="110_houqf"]
+[ext_resource type="Texture2D" uid="uid://nlx6phr3d5fo" path="res://ASSETS/foice2.png" id="111_5wphh"]
 [ext_resource type="AudioStream" uid="uid://nbnh15rvr66" path="res://SONGS/monume-retro-arcade-game-music-629809.mp3" id="111_wyton"]
 [ext_resource type="AudioStream" uid="uid://b1jbs8jjljkvn" path="res://SONGS/Sneaky-Snitch(chosic.com).mp3" id="112_3p4ud"]
+[ext_resource type="Texture2D" uid="uid://bt8pgxe3bosma" path="res://ASSETS/foice3.png" id="112_yprwj"]
 [ext_resource type="AudioStream" uid="uid://bswssjvs84b52" path="res://SONGS/Monkeys-Spinning-Monkeys(chosic.com).mp3" id="113_8fbv5"]
+[ext_resource type="Texture2D" uid="uid://bpwhymmnqahfo" path="res://ASSETS/foice4.png" id="113_xc3bt"]
 [ext_resource type="AudioStream" uid="uid://djtdl4kuky6b6" path="res://SONGS/sergequadrado-vodevil-15550.mp3" id="114_g6v65"]
+[ext_resource type="Texture2D" uid="uid://brwkd2ah2t6wu" path="res://ASSETS/foice5.png" id="114_y5om6"]
 [ext_resource type="Script" uid="uid://qgei7k6ywnoy" path="res://SCRIPTS/get_out.gd" id="115_isdp8"]
+[ext_resource type="Texture2D" uid="uid://2gj44unn7lau" path="res://ASSETS/foice6.png" id="115_psnci"]
 [ext_resource type="Texture2D" uid="uid://cawbfpean08q8" path="res://ASSETS/options.png" id="116_mvu4l"]
 [ext_resource type="AudioStream" uid="uid://b5i2wuetd5f3t" path="res://ASSETS/universfield-gunshot-352466.mp3" id="117_vh80t"]
+[ext_resource type="Script" uid="uid://bic8c5l8vaita" path="res://SCRIPTS/animated_sprite_2d.gd" id="117_yprwj"]
 [ext_resource type="AudioStream" uid="uid://dvarwe812ymbq" path="res://SONGS/bubba4827-chainsaw-cutting-long-414979.mp3" id="118_l7j8p"]
 [ext_resource type="Texture2D" uid="uid://d1vx1yfxk7qbw" path="res://ASSETS/player test dano.png" id="119_6ek7a"]
 [ext_resource type="Script" uid="uid://fkf5mipm5ej5" path="res://SCRIPTS/mesh_instance_2d_2.gd" id="120_2t4qu"]
@@ -162,6 +169,7 @@
 [ext_resource type="Script" uid="uid://7u1jowrsygig" path="res://SCRIPTS/varinha2.gd" id="151_pocq4"]
 [ext_resource type="Texture2D" uid="uid://bhvxtfw0dqsm8" path="res://ASSETS/varinha_escudo.png" id="152_840fx"]
 [ext_resource type="Texture2D" uid="uid://msl0bg73u8tv" path="res://ASSETS/varinha_teleport.png" id="153_n0jnw"]
+[ext_resource type="Script" uid="uid://cax1ebjn867q5" path="res://SCENES/animated_sprite_2.gd" id="153_xc3bt"]
 [ext_resource type="Texture2D" uid="uid://be3wup2wku04i" path="res://ASSETS/varinha_tiro.png" id="154_wac0t"]
 [ext_resource type="Script" uid="uid://b1k1h0h2gg2fr" path="res://SCRIPTS/areavarinha2.gd" id="155_2gafj"]
 [ext_resource type="Script" uid="uid://dji8esc6q1ovg" path="res://SCRIPTS/escudo.gd" id="156_oypv6"]
@@ -216,6 +224,7 @@
 [ext_resource type="Script" uid="uid://cgkoqkjxpclpe" path="res://SCRIPTS/dano.gd" id="194_f5jx4"]
 [ext_resource type="Texture2D" uid="uid://cfx7hjlpd0sm5" path="res://ASSETS/teleport orb.png" id="195_sfiqw"]
 [ext_resource type="Script" uid="uid://dcyiwi1suiu87" path="res://SCRIPTS/teleport_2.gd" id="196_e50lu"]
+[ext_resource type="Script" uid="uid://b1c303n8oi521" path="res://SCENES/animated_sprite_2d.gd" id="196_xc3bt"]
 [ext_resource type="Script" uid="uid://diu1ab5f7vk0y" path="res://SCRIPTS/dano2.gd" id="197_x5wij"]
 [ext_resource type="Script" uid="uid://ccckfufqadqgk" path="res://SCRIPTS/red.gd" id="198_kj5sm"]
 [ext_resource type="Script" uid="uid://c3k0khevl8pdx" path="res://SCRIPTS/areared.gd" id="199_j84pp"]
@@ -344,6 +353,47 @@ height = 10.0
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3rrgw"]
 load_path = "res://.godot/imported/cloud pres.png-0999663f6577e7f8eadf2f00a1e967b8.ctex"
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_luch4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("110_houqf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("111_5wphh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("112_yprwj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("113_xc3bt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("114_y5om6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("115_psnci")
+}, {
+"duration": 1.0,
+"texture": ExtResource("115_psnci")
+}, {
+"duration": 1.0,
+"texture": ExtResource("114_y5om6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("113_xc3bt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("112_yprwj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("111_5wphh")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gqil8"]
 particle_flag_disable_z = true
 gravity = Vector3(0, 98, 0)
@@ -370,7 +420,7 @@ font_size = 55
 font_size = 25
 
 [sub_resource type="LabelSettings" id="LabelSettings_quo7n"]
-font_size = 65
+font_size = 80
 font_color = Color(1, 0.01015842, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_rloac"]
@@ -402,10 +452,54 @@ size = Vector2(189.5833, 29.999908)
 load_path = "res://.godot/imported/Espada.png-8f578ba0da77317466f344845ab4bd02.ctex"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s0s18"]
-size = Vector2(121.444855, 21.962013)
+size = Vector2(163.00552, 27.753956)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4sgve"]
 size = Vector2(20, 81.66663)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yprwj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("110_houqf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("111_5wphh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("112_yprwj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("113_xc3bt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("114_y5om6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("115_psnci")
+}, {
+"duration": 1.0,
+"texture": ExtResource("115_psnci")
+}, {
+"duration": 1.0,
+"texture": ExtResource("114_y5om6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("113_xc3bt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("112_yprwj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("111_5wphh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("110_houqf")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6utrd"]
 particle_flag_disable_z = true
@@ -2345,7 +2439,6 @@ scale = Vector2(0.02, 0.02)
 texture = ExtResource("48_tqoa8")
 
 [node name="GAME" type="Node2D" parent="." unique_id=2060450028 node_paths=PackedStringArray("START", "MENU", "MAPA3", "MAPA6", "MENUU", "sound", "GAME", "MAPA2", "MAPA5", "CLOUDS", "MAPA4", "PLAYER1", "PLAYER2", "plataforma")]
-visible = false
 script = ExtResource("51_nw61j")
 START = NodePath("Node2D")
 MENU = NodePath("MENU")
@@ -2367,6 +2460,7 @@ stream = ExtResource("52_fyb32")
 volume_db = 1.375
 
 [node name="MENU" type="Node2D" parent="GAME" unique_id=1627754064 node_paths=PackedStringArray("inicial", "player1", "player2", "choose1", "choose2", "choose3", "choose4", "choose5", "choose6", "choose7", "choose8", "choose9", "choose10", "choose7_sprite", "choose6_sprite", "choose8_sprite", "choose9_sprite", "choose10_sprite", "choose12", "choose22", "choose32", "choose42", "choose52", "choose62", "choose72", "choose82", "choose92", "choose102", "choose6_sprite2", "choose7_sprite2", "choose2_sprite", "choose3_sprite", "choose4_sprite", "choose5_sprite", "choose2_sprite2", "choose3_sprite2", "choose4_sprite2", "choose5_sprite2", "choose8_sprite2", "choose9_sprite2", "choose10_sprite2", "sound")]
+visible = false
 script = ExtResource("53_ivxnd")
 inicial = NodePath("../Node2D")
 player1 = NodePath("PlayerTest")
@@ -4259,7 +4353,6 @@ texture = ExtResource("84_byqbt")
 flip_h = true
 
 [node name="Node2D" type="Node2D" parent="GAME" unique_id=110742062]
-visible = false
 script = ExtResource("95_umu7q")
 
 [node name="CapturaDeTela20261220195808" type="Sprite2D" parent="GAME/Node2D" unique_id=51817546]
@@ -4273,6 +4366,23 @@ offset_left = 424.0
 offset_top = 469.0
 offset_right = 721.0
 offset_bottom = 573.0
+
+[node name="Plane" type="Sprite2D" parent="GAME/Node2D" unique_id=141874458]
+position = Vector2(74.99999, 546.00006)
+rotation = 0.39151
+scale = Vector2(0.6041907, 0.63593215)
+texture = ExtResource("35_jesk1")
+script = ExtResource("108_5wphh")
+
+[node name="Helice" type="Node2D" parent="GAME/Node2D/Plane" unique_id=1619468983]
+position = Vector2(-42.028786, 79.01637)
+scale = Vector2(2.5, 2.5)
+
+[node name="Sprite2D2" type="Sprite2D" parent="GAME/Node2D/Plane/Helice" unique_id=2005566925]
+position = Vector2(-3.8146973e-06, 0)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("38_egmqp")
+script = ExtResource("39_egmqp")
 
 [node name="ButtonStart" type="Sprite2D" parent="GAME/Node2D" unique_id=1094746812]
 position = Vector2(573, 520)
@@ -4312,6 +4422,16 @@ mesh = SubResource("SphereMesh_1wsn2")
 position = Vector2(253, 299)
 mesh = SubResource("SphereMesh_1wsn2")
 
+[node name="Handd" type="Sprite2D" parent="GAME/Node2D/div" unique_id=116368489]
+position = Vector2(346, 303)
+rotation = 1.9449582
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("126_8jklk")
+
+[node name="Palhaço" type="Sprite2D" parent="GAME/Node2D/div" unique_id=1749810971]
+position = Vector2(268, 297)
+texture = ExtResource("80_ag3qg")
+
 [node name="div2" type="Node2D" parent="GAME/Node2D" unique_id=405815671]
 script = ExtResource("98_o1dbj")
 
@@ -4344,19 +4464,6 @@ texture = ExtResource("62_3bmdp")
 position = Vector2(881, 365)
 texture = SubResource("CompressedTexture2D_3rrgw")
 
-[node name="Espada" type="Sprite2D" parent="GAME/Node2D/div2" unique_id=678782915]
-position = Vector2(729.99994, 309)
-rotation = -1.4577426
-scale = Vector2(0.8088351, 0.7546616)
-texture = ExtResource("99_a42sv")
-
-[node name="GPUParticles2D" type="GPUParticles2D" parent="GAME/Node2D/div2/Espada" unique_id=2125792981]
-position = Vector2(-80.68099, -56.862537)
-amount = 5
-texture = ExtResource("100_g1mww")
-lifetime = 10.0
-process_material = SubResource("ParticleProcessMaterial_gqil8")
-
 [node name="MeshInstance2D3" type="MeshInstance2D" parent="GAME/Node2D/div2" unique_id=586851137]
 position = Vector2(894, 308)
 mesh = SubResource("SphereMesh_1wsn2")
@@ -4364,6 +4471,28 @@ mesh = SubResource("SphereMesh_1wsn2")
 [node name="MeshInstance2D4" type="MeshInstance2D" parent="GAME/Node2D/div2" unique_id=532743231]
 position = Vector2(848, 307)
 mesh = SubResource("SphereMesh_1wsn2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GAME/Node2D/div2" unique_id=1181369197]
+position = Vector2(710, 311)
+rotation = -1.155301
+sprite_frames = SubResource("SpriteFrames_luch4")
+frame_progress = 0.9742502
+script = ExtResource("117_yprwj")
+
+[node name="Handd" type="Sprite2D" parent="GAME/Node2D/div2/AnimatedSprite2D" unique_id=1037362773]
+position = Vector2(19.617146, 66.76204)
+rotation = 1.7152356
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("126_8jklk")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="GAME/Node2D/div2/AnimatedSprite2D" unique_id=2125792981]
+position = Vector2(-80.45913, -58.50065)
+rotation = -1.4577426
+scale = Vector2(0.8088351, 0.7546616)
+amount = 5
+texture = ExtResource("100_g1mww")
+lifetime = 10.0
+process_material = SubResource("ParticleProcessMaterial_gqil8")
 
 [node name="Cloud" type="Sprite2D" parent="GAME/Node2D" unique_id=2085373268]
 position = Vector2(598, 137)
@@ -4459,7 +4588,7 @@ icon = ExtResource("64_0fqro")
 flat = true
 
 [node name="COLLISION" type="Node2D" parent="GAME/Node2D/OPCOES/menu" unique_id=250521126 node_paths=PackedStringArray("bala1", "bala2", "sound")]
-position = Vector2(308, 257)
+position = Vector2(302, 247)
 script = ExtResource("106_20iyk")
 bala1 = NodePath("../../../../../BULLET/Area2D")
 bala2 = NodePath("../../../../../BULLET2/Area2D")
@@ -4526,7 +4655,7 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("108_ej2fo")
 
 [node name="MUSIC" type="Node2D" parent="GAME/Node2D/OPCOES/menu" unique_id=1727346753 node_paths=PackedStringArray("player")]
-position = Vector2(337, 153)
+position = Vector2(321, 134)
 script = ExtResource("110_a35pe")
 player = NodePath("../../../../../MUSIC")
 music1 = ExtResource("111_wyton")
@@ -4579,7 +4708,7 @@ icon = ExtResource("91_8pxpq")
 flat = true
 
 [node name="contact" type="Node2D" parent="GAME/Node2D/OPCOES/menu" unique_id=2056343998]
-position = Vector2(799, 390)
+position = Vector2(679, 387)
 
 [node name="Label" type="Label" parent="GAME/Node2D/OPCOES/menu/contact" unique_id=2010614474]
 offset_left = -67.0
@@ -4590,35 +4719,36 @@ text = "Found a bug? Comment"
 label_settings = SubResource("LabelSettings_if1nl")
 
 [node name="LinkButton" type="LinkButton" parent="GAME/Node2D/OPCOES/menu/contact" unique_id=51251672]
-offset_left = 226.99997
-offset_top = 145.0
-offset_right = 274.33334
-offset_bottom = 178.33331
+offset_left = 232.99997
+offset_top = 146.0
+offset_right = 280.33334
+offset_bottom = 179.33331
 scale = Vector2(2, 2)
 text = "here"
 uri = "https://guilhermesantoss.itch.io/figures-fight"
 
 [node name="GET OUT" type="Node2D" parent="GAME/Node2D/OPCOES/menu" unique_id=1773249379 node_paths=PackedStringArray("really", "opcoes", "sound")]
+position = Vector2(-12, -9)
 script = ExtResource("115_isdp8")
 really = NodePath("CanvasLayer")
 opcoes = NodePath("../..")
 sound = NodePath("../../../../HIT")
 
 [node name="Label" type="Label" parent="GAME/Node2D/OPCOES/menu/GET OUT" unique_id=1610429873]
-offset_left = 514.0
-offset_top = 314.0
-offset_right = 1130.0
-offset_bottom = 497.0
-text = "Leave
+offset_left = 490.0
+offset_top = 319.0
+offset_right = 1106.0
+offset_bottom = 542.0
+text = "LEAVE
 "
 label_settings = SubResource("LabelSettings_quo7n")
 horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="GAME/Node2D/OPCOES/menu/GET OUT" unique_id=1523191181]
-offset_left = 695.0
-offset_top = 308.0
-offset_right = 950.0
-offset_bottom = 418.0
+offset_left = 677.0
+offset_top = 289.0
+offset_right = 997.0
+offset_bottom = 447.0
 flat = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="GAME/Node2D/OPCOES/menu/GET OUT" unique_id=331695407]
@@ -4671,10 +4801,10 @@ flat = true
 
 [node name="Button2" type="Button" parent="GAME/Node2D" unique_id=1022320987]
 visibility_layer = 0
-offset_left = 1020.0
-offset_top = 26.0
-offset_right = 1154.0
-offset_bottom = 164.0
+offset_left = 996.0
+offset_top = 28.0
+offset_right = 1130.0
+offset_bottom = 166.0
 scale = Vector2(0.8, 0.8)
 
 [node name="Options" type="Sprite2D" parent="GAME/Node2D" unique_id=850038405]
@@ -4986,7 +5116,7 @@ position = Vector2(-166.00005, 3.999939)
 rotation = 3.1415927
 script = ExtResource("135_s73xi")
 especiall = NodePath("../../../ESPECIALS/foice especial2")
-foice_especial = NodePath("espada2")
+foice_especial = NodePath("AnimatedSprite2D")
 carregado = NodePath("espada3")
 player2 = NodePath("..")
 
@@ -5003,15 +5133,17 @@ rotation = 1.9198622
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("136_pydm0")
 
-[node name="espada2" type="Sprite2D" parent="PLAYER 2/PLAYER 2/FOICE" unique_id=1026479898]
-visible = false
-position = Vector2(93.99997, -9.999987)
-rotation = 1.9198622
-scale = Vector2(1.2, 1.2)
-texture = ExtResource("99_a42sv")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PLAYER 2/PLAYER 2/FOICE" unique_id=2102803915]
+position = Vector2(94, -8)
+rotation = 1.9250561
+scale = Vector2(1.1999999, 1.1999999)
+sprite_frames = SubResource("SpriteFrames_yprwj")
+frame_progress = 0.14385746
+script = ExtResource("153_xc3bt")
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="PLAYER 2/PLAYER 2/FOICE/espada2" unique_id=123791830]
-position = Vector2(-80.00001, -60)
+[node name="GPUParticles2D" type="GPUParticles2D" parent="PLAYER 2/PLAYER 2/FOICE/AnimatedSprite2D" unique_id=403914371]
+position = Vector2(-79.91452, -57.51614)
+rotation = -0.010209452
 scale = Vector2(0.01, 0.01)
 amount = 3
 texture = ExtResource("100_g1mww")
@@ -5027,8 +5159,8 @@ script = ExtResource("137_dfass")
 PLAYER2 = NodePath("../..")
 
 [node name="LAMINA COL" type="CollisionShape2D" parent="PLAYER 2/PLAYER 2/FOICE/Area2D" unique_id=759748416]
-position = Vector2(3.9001465, -5.8568115)
-rotation = -1.6057029
+position = Vector2(3.7587218, -1.3680387)
+rotation = -1.7494853
 shape = SubResource("RectangleShape2D_s0s18")
 
 [node name="Sprite2D" type="Sprite2D" parent="PLAYER 2/PLAYER 2/FOICE" unique_id=1163505890]
@@ -5901,11 +6033,10 @@ scale = Vector2(0.2, 0.2)
 texture = ExtResource("127_8nu37")
 
 [node name="FOICE" type="Node2D" parent="PLAYER 1/PLAYER 1" unique_id=927664887 node_paths=PackedStringArray("especiall", "foice_especial", "carregado", "player1")]
-visible = false
 position = Vector2(163.33333, -15)
 script = ExtResource("169_4ek55")
 especiall = NodePath("../../../ESPECIALS/foice especial")
-foice_especial = NodePath("espada2")
+foice_especial = NodePath("AnimatedSprite2D")
 carregado = NodePath("espada3")
 player1 = NodePath("..")
 
@@ -5924,16 +6055,18 @@ scale = Vector2(1.2, 1.2)
 texture = ExtResource("136_pydm0")
 flip_h = true
 
-[node name="espada2" type="Sprite2D" parent="PLAYER 1/PLAYER 1/FOICE" unique_id=2044668755]
-visible = false
-position = Vector2(86.6667, 9.000029)
-rotation = 1.2217305
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PLAYER 1/PLAYER 1/FOICE" unique_id=1651478027]
+position = Vector2(86.66669, 9)
+rotation = 1.2319399
 scale = Vector2(1.2, 1.2)
-texture = ExtResource("99_a42sv")
+sprite_frames = SubResource("SpriteFrames_yprwj")
+frame_progress = 0.23231134
 flip_h = true
+script = ExtResource("196_xc3bt")
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="PLAYER 1/PLAYER 1/FOICE/espada2" unique_id=989284921]
-position = Vector2(79.99999, -61.666687)
+[node name="GPUParticles2D" type="GPUParticles2D" parent="PLAYER 1/PLAYER 1/FOICE/AnimatedSprite2D" unique_id=989284921]
+position = Vector2(83.27098, -60.77598)
+rotation = -0.010209452
 scale = Vector2(0.01, 0.01)
 amount = 3
 texture = ExtResource("100_g1mww")
@@ -6639,8 +6772,8 @@ scale = Vector2(8.48, 2.7125)
 texture = ExtResource("223_qrl3v")
 
 [node name="Sprite2D4" type="Sprite2D" parent="END" unique_id=576437294]
-position = Vector2(558, 1198.9999)
-scale = Vector2(7.9024997, 2.7125)
+position = Vector2(582.4999, 1198.9999)
+scale = Vector2(8.722499, 2.7125)
 texture = ExtResource("223_qrl3v")
 
 [connection signal="body_entered" from="MENU/CLOUDS/Cloud/Area2D" to="MENU/CLOUDS/Cloud/Area2D" method="_on_body_entered"]

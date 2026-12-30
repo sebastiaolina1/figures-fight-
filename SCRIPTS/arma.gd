@@ -33,6 +33,7 @@ func especial2():
 	shoot()
 	await get_tree().create_timer(0.5).timeout
 func especial():
+	time = -300
 	print("oioioi")
 	pode=false
 	especial2()
@@ -45,8 +46,6 @@ func especial():
 	time2=0
 	pode = true
 func shoot():
-	if !pode:
-		return
 	bala.show()
 	sound.play()
 	bullet.global_rotation = spawn.global_rotation
@@ -72,7 +71,6 @@ func _process(delta):
 	if direcao.length() > 0.1 && pode:
 		angulo_destino = direcao.angle()
 		rotation = rotate_toward(rotation, angulo_destino, VELOCIDADE * delta)
-		position = Vector2.RIGHT.rotated(rotation) * RAIO
 	if !pode:
 		rotation = rotate_toward(rotation, deg_to_rad(-90), VELOCIDADE * delta)
 	position = Vector2.RIGHT.rotated(rotation) * RAIO

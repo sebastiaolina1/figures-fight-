@@ -5,9 +5,11 @@ const VELOCIDADE = 12.0
 var angulo_destino = 90.0
 var time = 0
 @export var especiall : Area2D
-@export var foice_especial : Sprite2D
-@export var carregado :Sprite2D
+@export var foice_especial : AnimatedSprite2D
+@export var carregado : Sprite2D
 @export var player1 : CharacterBody2D
+func _ready():
+	foice_especial.hide()
 func especial():
 	especiall.ativar()
 	foice_especial.show()
