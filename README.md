@@ -4,15 +4,15 @@ A local 2-player battle game developed for the Taiyaki, inspired by the theme "B
 
 ## The Game
 Do you remember when you invited a friend to your house just to play video games together? When you had to share the same cellphone, sit next to each other, and compete on the same screen?
-That's the feeling I wanted to bring back with **Figure Fight** (beta test)
+That's the feeling I wanted to bring back with **Figures Fight** (beta test)
 Figure Fight is a local multiplayer battle game where two players fight against each other using the same phone and sharing the same screen.
 The idea behind this project is to bring back that classic childhood feeling of playing games with friends. No online multiplayer, no complicated setup, just two players, one phone, and a fun competition, the game was developed for the taiyaki Jams, following the theme **Better Together**. Even though it is a battle game, I believe that playing, competing, and having fun with someone is a great way to bring people together.
 
 ## Current Version
-Figure Fight is still in development!
+Figures Fight is still in development!
 this game updates all its files on itch io every day
 Currently, the game has:
-We have five types of looks: smile, clown, hat, hairy, and nerd
+We have eight types of looks: smile, clown, hat, hairy, superman, nerd, geometric dash and the pirate
 We have 9 weapons: sword, scythe, chainsaw, pistol, piano, katana,sledgehammer, bow and magical wand
 six playable map(the sky map, minecraft map, airplane map, vulcan map, the water map and the plan map).
 Two playable characters with two skins, click in your character in the menu to chage color him.
@@ -46,6 +46,8 @@ PIANO: When the piano turns gray you can sweat the special that generates 4 musi
 PISTOL: When the pistol turns red, you can he fires several shots upwards that explode causing a lot of damage
 
 MAGICAL WAND: It's a weapon made up only of specials, it has three: a red shot that deals considerable damage, a pink shot that after waiting 2 seconds teleports you to the shot's position, and a blue shield that makes you invincible to any kind of damage for a few seconds when used. When the Varinha is charged, it will change to the color of the special (random).
+
+SLEDGEHAMMER: Mutiply the size by 2.5, the damage by 1.5 and call a THUNDER
 
 ## Controls
 click on your character in the menu to change their color (:
